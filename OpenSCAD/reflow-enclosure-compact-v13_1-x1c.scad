@@ -1,9 +1,13 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.0, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.1, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
-//  Same parts, same wire list. What changed, and why:
+//  v13.1 (2026-12, pre-print review): a fourth cable-tie anchor in the display
+//  pocket, in line with the thermocouple hole, as the lead's strain relief.
+//  Bottom shell only; lid, front panel and coupons unchanged.
+//
+//  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
 //    is 12 mm deep: about a litre of air. It is now a POCKET behind the front
 //    panel (17 mm deep at the top, 31 mm at the floor), closed off from the
@@ -353,8 +357,8 @@ kp_bottom_z = shell_h - kp_body_z;
 
 // Front posts on the mains side: [x0, width]. They stand in the intake gap,
 // hs_clear in front of the heatsink, outside the span of the intake slots.
-post_ac_y0 = hs_y0 + hs_dep_y + hs_clear;                    // = 129.6
-post_ac_d  = fp_in - post_ac_y0;                             // = 7.4
+post_ac_y0 = hs_y0 + hs_dep_y + hs_clear;                    // = 127.6
+post_ac_d  = fp_in - post_ac_y0;                             // = 9.4
 intake_span = (intake_slot_count - 1) * intake_slot_gap + intake_slot_w;
 fp_post_ac = [[wall_t, 9], [vent_center_x + intake_span / 2 + 0.5, lv_x0 - (vent_center_x + intake_span / 2 + 0.5)]];
 fp_post_ac_sx = [wall_t + 4.5, (fp_post_ac[1][0] + lv_x0) / 2];    // panel-screw x in each post
@@ -397,8 +401,12 @@ kp_front_reach = kp_center_y + kp_screw_spacing / 2 + kp_capscrew_offset + kp_ca
 max_y0 = lv_y_low + 0.5 + max_lip_t;         // board edge nearest the pocket's rear wall
 max_saddle_len = 2 * max_pad_len + max_pad_gap;
 
-// Cable-tie anchors on the mains floor: [x, y, rotation]
-tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90]];
+// Cable-tie anchors: [x, y, rotation]. Three on the mains floor; v13.1 adds a
+// fourth in the display pocket, in line with the thermocouple hole, as the
+// thermocouple lead's strain relief (a tug on the lead from outside the box
+// lands on the anchor, not on the MAX6675's screw terminals).
+tc_anchor_x = dc_x_max - 5;          // tunnel along Y, 1 mm from the USB wall
+tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90], [tc_anchor_x, tc_gland_y, 0]];
 
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
@@ -426,6 +434,9 @@ assert(fp_post_dc[0][0] + fp_post_dc[0][1] <= bx(crow_conn_x0) - 2, "pocket post
 assert(max_y0 + max_pad_w + max_lip_t <= crow_pcb_back_y - crow_back_depth, "MAX6675 saddle reaches under the display's cable zone");
 assert(max_x0 + max_saddle_len + 10 <= dc_x_max, "no room to dress the thermocouple into the MAX6675 terminals");
 assert(ctrl_slot_z1 + ctrl_slot_w / 2 <= lv_step_z0 - lv_slope_drop - 3, "control slot runs into the sloped wall");
+assert(tc_anchor_x - 4.5 >= max_x0 + max_saddle_len + 4, "thermocouple anchor crowds the MAX6675 terminal end");
+assert(tc_anchor_x + 4.5 <= dc_x_max && floor_t + tie_h <= tc_gland_z - tc_gland_dia / 2 - 1, "thermocouple anchor hits the USB wall or the hole");
+assert(tc_gland_y + 2.5 <= fp_in - post_d - 1, "thermocouple anchor hits the pocket post");
 // --- KP200 against the pocket walls and the lid edge
 assert(kp_front_reach + 1 <= lv_ac_y_top, "KP200 front captive screw hits the pocket's upper wall");
 assert(kp_center_y + kp_body_y / 2 + 2 <= lv_ac_y_low, "KP200 body hits the pocket's lower wall");

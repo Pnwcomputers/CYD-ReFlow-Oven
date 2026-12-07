@@ -1,5 +1,5 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_0-x1c.scad
+#   S=OpenSCAD/reflow-enclosure-compact-v13_1-x1c.scad
 #   for p in bottom lid front_panel crowpanel_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
