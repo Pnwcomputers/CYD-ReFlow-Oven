@@ -1,4 +1,4 @@
-"""Generate the v13.0 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.1 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
@@ -328,7 +328,7 @@ def table(s, x, y, cols, rows, widths, size=13, rh=22, swatch=None):
 # ====================================================================== sheet 1
 def sheet_ac(path):
     s = Sheet(1800, 1500, "Sheet 1 of 3 — AC mains wiring (120 V)",
-              "Reflow oven controller v13.0. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. "
+              "Reflow oven controller v13.1. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. "
               "UNPLUG the cord before touching anything on this sheet.")
     flow(s, 30, 84, [("Wall outlet", "120 V AC"), ("Inlet", "15 A fuse + rocker"), ("HOT Wago", "splits the feed"),
                      ("Shelly relay", "safety cut-off"), ("SSR", "pulsed by the ESP32"), ("CT clamp", "meter reads amps"),
@@ -578,7 +578,7 @@ def sheet_lv(path):
 
 
 # ====================================================================== sheet 3
-# Model facts used below that are not keep-out boxes (all from the v13.0 SCAD)
+# Model facts used below that are not keep-out boxes (all from the v13.1 SCAD)
 BOX_W, BOX_D, BOX_H, SHELL_H, WALL = 184, 140, 83, 80, 3
 FP_IN = BOX_D - 3
 LV_X0, LV_SIDE = 92, 90                 # pocket interior starts / its side wall starts
@@ -586,7 +586,7 @@ LV_LOW, LV_TOP = (104, 106), (118, 120)  # pocket rear wall, lower and upper par
 LV_STEP = (58, 72)                      # the wall leans forward between these heights
 POSTS = [(3, 12, 127.6), (79, 92, 127.6), (92, 101, 127), (172, 181, 127)]
 LID_SCREWS = [(7.5, 132.3), (83.5, 132.3), (7.5, 7.5), (7.5, 68.5), (82, 7.5), (176.5, 7.5), (176.5, 50), (176.5, 115)]
-TIE_ANCHORS = [(48, 20), (80, 20), (100, 84)]
+TIE_ANCHORS = [(48, 20), (80, 20), (100, 84), (176, 116)]   # the last: thermocouple lead, display pocket (v13.1)
 VENT = dict(x0=14, x1=80, yc=105.3, n=6, gap=6, w=3)
 INTAKE = dict(x0=15.5, x1=78.5, z0=6, z1=30)
 HOLD = dict(x0=10, x1=86.4, y0=80.4, y1=82.8, yend=124, z=54.5)
@@ -598,7 +598,7 @@ SADDLE = (133, 106.5, 167, 125.3)
 
 def sheet_layout(path, ko):
     s = Sheet(1800, 2075, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.0, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
+              "Enclosure v13.1, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -650,10 +650,10 @@ def sheet_layout(path, ko):
     prect(*SADDLE, "#cfd8e3", "#555", 1)
     (x0, y0, z0), (x1, y1, z1) = k("max6675"); prect(x0, y0, x1, y1, "#1b4fa0", "#0d2a59", 2); plabel(x0, y0, x1, y1, ["MAX6675"], 12, "#fff")
     (x0, y0, z0), (x1, y1, z1) = k("crow_pcb"); prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["CrowPanel on the front panel"], 11.5, "#fff")
-    for ax, ay in TIE_ANCHORS:
-        prect(ax - 4.5, ay - 2.5, ax + 4.5, ay + 2.5, "#ffffff", "#1a8f3a", 1.5, rx=1)
     for bx_, by_ in LID_SCREWS:
         s.circ(px(bx_), py(by_), 4.0 * K, "#dfe4ea", "#555", 1.5); s.circ(px(bx_), py(by_), 1.6 * K, "#fff", "#555", 1)
+    for ax, ay in TIE_ANCHORS:   # on the floor; drawn over the wall-hung lid bosses above them
+        prect(ax - 4.5, ay - 2.5, ax + 4.5, ay + 2.5, "#ffffff", "#1a8f3a", 1.5, rx=1)
 
     # lid-mounted parts (dashed)
     (x0, y0, z0), (x1, y1, z1) = k("kp200_body"); prect(x0, y0, x1, y1, "#f1f1f1", "#555", 2, "7,4", 0.72); plabel(x0, y0 + 30, x1, y1, ["KP200 body", "hangs from the lid, z 35-80", "inlet wires run underneath"], 12)
@@ -899,7 +899,7 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad ... 2>&1 | grep "KO|"), v13.0
+# Keep-out boxes echoed by the SCAD model (openscad ... 2>&1 | grep "KO|"), v13.1 (same as v13.0)
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51
 KO|ssr_wiring_zone|16|40.1|6|78|54.1|51

@@ -1,6 +1,6 @@
-# Build Guide — v13.0
+# Build Guide — v13.1
 
-Build one controller from the v13.0 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+Build one controller from the v13.1 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
 
 **Wiring sheets** (in [`docs/wiring/`](wiring/), also as one [printable PDF](wiring/reflow-wiring-all-sheets.pdf)):
 
@@ -39,12 +39,12 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | ~15 cm | Heat-shrink tubing rated 600 V, to fit over the 4-wire Grove cable | Sleeves the SSR control cable through the mains bay; check the rating printed on the tubing |
 | small | Heat-shrink for the unused DuPont ends | 5 ends: J7 pins 1 and 4, J10 pins 2–4 |
 | 18 | M3 heat-set inserts for a 4.2 mm pocket, ≤ 4 mm long | Same kind as the CYD bosses. 8 lid, 6 front panel, 4 display |
-| 2 | Inserts matching the KP200's own screw thread | 4.5 mm pockets in the lid |
+| 2 | Inserts matching the KP200's own screw thread (most likely #6-32) | Lid pockets are 4.5 mm across and 5 mm deep: check your inserts fit before heat-setting |
 | 8 | M3 × 6 countersunk | Lid: 3 mm lid + 3 mm into the insert |
 | 6 | M3 × 8 countersunk | Front panel: 3 mm panel + 5 mm (pocket is 6 mm deep) |
 | 4 | M3 × 5 pan head | CrowPanel to standoffs: 1.6 mm PCB + 3.4 mm |
 | 4 | Self-adhesive rubber feet, ≤ 12 mm diameter | Recesses are 12 mm, 0.8 mm deep |
-| 6 | Small cable ties, about 2.5 mm wide | One for the MAX6675 on its saddle; the rest for the Wagos, the CT and the wiring at the three floor anchors |
+| 7 | Small cable ties, about 2.5 mm wide | One for the MAX6675 on its saddle, one for the thermocouple lead at its anchor in the display pocket; the rest for the Wagos, the CT and the wiring at the three mains-floor anchors |
 | 1 | Incandescent lamp in a plug-in holder | Test load for section 5, in place of the oven |
 | ~1 kg | ASA filament | Bottom shell, front panel, lid, coupons |
 
@@ -57,7 +57,7 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
    * Inlet coupon: the FILSHU inlet snaps in.
    * CrowPanel coupon: see section 3, step 4.
    * **DROK meter coupon** (`3MF/reflow-v12_1-drok-meter-coupon.3mf`, dimpled side up as exported): six cutouts. Columns are the cutout size (1, 2, 3 dimples on the bottom edge: 45.2 × 73.6, 45.6 × 74.0, 46.0 × 74.4 mm). The row with 1 dimple on its left edge is thinned to 2.0 mm around the hole; the row with 2 dimples is the full 3.0 mm lid thickness. Push the meter in from the smooth side. The lid is modelled on the middle cell of the 3.0 mm row. If another cell holds it better, set `drok_cut_w`, `drok_cut_l` and `drok_panel_t` near the top of the SCAD file to that cell's values and re-export the lid (`part = "lid"`).
-2. **Main parts:** `reflow-v13_0-bottom.stl` (floor down), `reflow-v13_0-front-panel.stl` (outer face down, as exported), `reflow-v13_0-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+2. **Main parts:** `reflow-v13_1-bottom.stl` (floor down), `reflow-v13_0-front-panel.stl` (outer face down, as exported), `reflow-v13_0-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). They are 184 mm wide, so a normal brim fits on the 256 mm plate.
    * The model is checked not to need supports, including against Bambu Studio's "floating cantilever" rule. If the slicer still shows a support warning on one of these files, don't print it with the warning: note which part and where.
    * The pocket wall in the bottom shell leans at 45° and the lid bosses hang from the walls on 45° undersides. Both print as they are.
 
@@ -105,7 +105,7 @@ The bench sketch was compiled and simulated on a PC against stub Arduino headers
 7. **Low-voltage wiring** ([sheet 2](wiring/reflow-wiring-low-voltage.png)):
    * Slide the 600 V heat-shrink over the J7 cable, thread its bare ends through the slot in the display pocket's rear wall (at the heatsink end of the pocket, 9 mm above the floor), and land IO32 (J7 pin 2) on `T4` and 3V3 (J7 pin 3) on `T3`. The heat-shrink covers the cable from the slot to the SSR. Grove wires are thin: fold the stripped end double before clamping, or crimp a ferrule.
    * Insulate the unused ends.
-   * Route J6/J10 to the MAX6675 on the pocket floor. Pass the thermocouple through the hole in the left side wall.
+   * Route J6/J10 to the MAX6675 on the pocket floor. Pass the thermocouple through the hole in the left side wall, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the MAX6675's terminals. A pull on the lead from outside then stops at the tie.
 8. **Close up:**
    * Front panel on (6 × M3 × 8).
    * Lid on (8 × M3 × 6; every screw is outside the KP200's faceplate). Lower it straight down: its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink, and its front rib into the top of the display pocket behind the board. Check that the meter's leads fold down behind the SSR and nothing is pinched: the meter body ends 7.5 mm above the SSR.

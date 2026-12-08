@@ -2,7 +2,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
 <rect width="1800" height="2075" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 3 of 3 — Where everything sits (to scale) and how to get at it</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.0, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.1, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
 <text x="70" y="136" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">A. Top view, lid removed (parts that hang from the lid are dashed)</text>
 <rect x="70.0" y="150.0" width="1214.3999999999999" height="924.0" rx="6" fill="#f3f5f7" stroke="#333" stroke-width="3"/>
 <rect x="89.8" y="169.8" width="1174.8" height="884.4" rx="3" fill="#ffffff" stroke="#999" stroke-width="1"/>
@@ -44,9 +44,6 @@
 <text x="299.35" y="918.9399999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">MAX6675</text>
 <rect x="98.05" y="979.9499999999999" width="565.62" height="47.19000000000003" rx="3" fill="#12233a" stroke="#0a1322" stroke-width="2"/>
 <text x="380.85999999999996" y="1007.5449999999998" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#fff">CrowPanel on the front panel</text>
-<rect x="937.9" y="265.5" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
-<rect x="726.6999999999999" y="265.5" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
-<rect x="594.6999999999999" y="687.9" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
 <circle cx="1234.8999999999999" cy="1023.1800000000001" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
 <circle cx="1234.8999999999999" cy="1023.1800000000001" r="10.56" fill="#fff" stroke="#555" stroke-width="1"/>
 <circle cx="733.3" cy="1023.1800000000001" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
@@ -63,6 +60,10 @@
 <circle cx="119.5" cy="480.0" r="10.56" fill="#fff" stroke="#555" stroke-width="1"/>
 <circle cx="119.5" cy="909.0" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
 <circle cx="119.5" cy="909.0" r="10.56" fill="#fff" stroke="#555" stroke-width="1"/>
+<rect x="937.9" y="265.5" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
+<rect x="726.6999999999999" y="265.5" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
+<rect x="594.6999999999999" y="687.9" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
+<rect x="93.1" y="899.0999999999999" width="59.4" height="33.0" rx="1" fill="#ffffff" stroke="#1a8f3a" stroke-width="1.5"/>
 <rect x="281.2" y="356.25" width="297.0" height="465.29999999999995" rx="3" fill="#f1f1f1" stroke="#555" stroke-width="2" stroke-dasharray="7,4" fill-opacity="0.72"/>
 <text x="429.7" y="675.9" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">KP200 body</text>
 <text x="429.7" y="691.9" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#111">hangs from the lid, z 35-80</text>
