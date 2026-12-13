@@ -1,6 +1,6 @@
 # Usage:
 #   S=OpenSCAD/reflow-enclosure-compact-v13_2-x1c.scad
-#   for p in bottom lid front_panel crowpanel_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon kp_insert_coupon; do
+#   for p in bottom lid front_panel crowpanel_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
 #   python3 tools/verify_enclosure.py OUT $S [CROW_STEP_PARTS_DIR]
@@ -71,7 +71,7 @@ def inter_vol(a, b):
 
 # ---------------------------------------------------------------- 1 + 2
 parts = ["bottom", "lid", "front_panel", "crowpanel_test_coupon", "oven_socket_coupon",
-         "iec_test_coupon", "kp200_test_coupon", "iec_trim_plate", "drok_meter_coupon", "kp_insert_coupon"]
+         "iec_test_coupon", "kp200_test_coupon", "iec_trim_plate", "drok_meter_coupon", "pilot_hole_coupon"]
 print(f"Box {BOX_W} x {BOX_D} x {BOX_H}, shell {SHELL_H}")
 print("== 1. Mesh health and bed fit ==")
 ok1 = True

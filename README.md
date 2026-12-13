@@ -75,8 +75,8 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 | **Splices** | [Wago](https://a.co/d/0g3QaYkX) 221-series lever nuts: **3 × 221-415** (5-port) | Hot, neutral and ground junctions (UL 486C: 600 V, 20 A, 24–12 AWG). The hot junction carries 4 wires since the meter was added, so the 3-port 221-413 used before v12.1 is too small |
 | **Internal AC wire** | 14 AWG stranded UL 1015 (600 V, 105 °C), black / white / green, ~1 m each | Plus a 14 AWG ring terminal for the heatsink ground bond |
 | **Sleeving** | 600 V heat-shrink over the SSR control cable, small heat-shrink for unused DuPont ends | The control cable runs a short way through the mains bay |
-| **Heat-set inserts** | 18 × M3 for 4.2 mm pockets + 2 × #6-32 for the KP200 | M3: 8 lid-screw (shell, pockets 6 mm deep), 6 front-panel (shell posts, horizontal, 6 mm deep), 4 display standoffs (front panel, **4 mm deep: inserts there must be ≤ 4 mm long**). KP200: pockets 6.5 mm deep; pick the diameter with the KP200 insert coupon |
-| **Screws** | 8 × M3 × 6 countersunk (lid), 6 × M3 × 8 countersunk (front panel), 4 × M3 × 5 pan head (display), 2 × #6-32 × 3/8"–5/8" (KP200) | Each M3 length stops short of the bottom of its insert pocket (lid 3 mm, panel 1 mm, display 0.6 mm). KP200: **not** longer than 5/8" (16 mm): a longer front screw hits the display pocket's sloped wall |
+| **Screw holes** | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic: M3 2.7 mm, KP200 2.8 mm. Snug by hand; refit a screw by turning it backwards into its old thread first |
+| **Screws** | 8 × M3 × 10 countersunk (lid), 6 × M3 × 10 countersunk (front panel), 4 × M3 × 6 pan head (display), 2 × #6-32 × 1/2" or M3 × 12 pan head (KP200) | Thread engagement: lid ~7 mm, panel 7 mm, display 4.4 mm, KP200 10 mm. M3 × 8 also works for the lid and panel (5 mm). KP200: **not** longer than 5/8" (16 mm): a longer front screw hits the display pocket's sloped wall |
 | **Cable ties** | 7, about 2.5 mm wide | One holds the MAX6675 on its stand, one the thermocouple lead at its anchor; the rest tie the Wagos, the CT and the wiring to the three mains-floor anchors |
 | **Enclosure Material** | **ASA**, about 1 kg | Glass transition ~100 °C vs PETG ~81 °C; the heatsink stands on the printed floor. **Do not use PLA** |
 
@@ -87,11 +87,12 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 ```text
 CYD-ReFlow-Oven/
 ├── 3MF/
-│   ├── reflow-v13_2-bottom.3mf                     # print files (same parts as the STLs): v13.2 bottom and lid,
-│   ├── reflow-v13_2-lid.3mf                        #   v13.0 front panel (unchanged since v13.0)
-│   ├── reflow-v13_0-front-panel.3mf
-│   ├── reflow-v13_2-kp-insert-coupon.3mf           # KP200 insert-fit coupon (4 pocket sizes) — print FIRST
-│   ├── reflow-v12_0-coupons.3mf                    # Socket + inlet + CrowPanel coupons, one plate — print FIRST (unchanged in v13)
+│   ├── reflow-v13_2-bottom.3mf                     # print files (same parts as the STLs): v13.2 bottom, lid
+│   ├── reflow-v13_2-lid.3mf                        #   and front panel
+│   ├── reflow-v13_2-front-panel.3mf
+│   ├── reflow-v13_2-pilot-hole-coupon.3mf          # 5 pilot-hole sizes for direct-threaded M3 screws — print FIRST
+│   ├── reflow-v13_2-crowpanel-coupon.3mf           # Display coupon with pilot holes — print FIRST
+│   ├── reflow-v12_0-coupons.3mf                    # Socket + inlet coupons (its CrowPanel coupon is superseded) — print FIRST
 │   ├── reflow-v12_1-drok-meter-coupon.3mf          # DROK meter cutout coupon — print FIRST (unchanged in v13)
 │   ├── legacy-v13_1/                               # v13.1 bottom (superseded before anyone printed it)
 │   ├── legacy-v13_0/                               # v13.0 bottom and lid (superseded before anyone printed them)
@@ -104,11 +105,12 @@ CYD-ReFlow-Oven/
 │   └── legacy-v11_0/                               # v11 source (230 mm box, CYD on the lid)
 ├── STL/
 │   ├── reflow-v13_2-bottom.stl                     # Bottom shell: floor, walls, display pocket, posts, lid bosses
-│   ├── reflow-v13_0-front-panel.stl                # Front panel with display window, printed face down
+│   ├── reflow-v13_2-front-panel.stl                # Front panel with display window, printed face down
 │   ├── reflow-v13_2-lid.stl                        # Lid: KP200 mount, DROK cutout, vents, ribs; pre-mirrored for printing
-│   ├── reflow-v13_2-kp-insert-coupon.stl           # 4 copies of the KP200 lid boss, pockets 4.3 / 4.5 / 4.7 / 5.0 mm
+│   ├── reflow-v13_2-pilot-hole-coupon.stl          # 5 bosses, pilot holes 2.5-2.9 mm
+│   ├── reflow-v13_2-crowpanel-coupon.stl           # Display region of the front panel, 1:1, pilot holes
 │   ├── reflow-v12_1-drok-meter-coupon.stl          # 3 meter cutout sizes × 2 panel thicknesses
-│   ├── reflow-v12_0-crowpanel-coupon.stl           # Display region of the front panel, 1:1
+│   ├── reflow-v12_0-crowpanel-coupon.stl           # superseded (insert pockets): use the v13_2 one
 │   ├── reflow-v12_0-oven-socket-coupon.stl         # 3 cut sizes × 3 panel thicknesses
 │   ├── reflow-v12_0-iec-coupon.stl                 # Inlet cutout + clip reliefs
 │   ├── legacy-v13_0/                               # v13.0 bottom (no thermocouple anchor)
@@ -157,12 +159,12 @@ CYD-ReFlow-Oven/
 > ⚠️ **Print the coupons first**, in ASA: `3MF/reflow-v12_0-coupons.3mf` and `3MF/reflow-v12_1-drok-meter-coupon.3mf`. They are unchanged in v13.0: every cutout and the display mount are the same, so coupons you already printed and fitted still count.
 > 1. **Oven-socket coupon:** 3 cut sizes (rows: 24.5 / 24.75 / 25.0 mm; dimples on the left edge = row) × 3 panel thicknesses (columns: 2.0 / 2.5 / 3.0 mm; dimples on the top edge = column). Pick the cell where the socket snaps in firmly; set `os_cut` / `os_panel_t` if they differ from 24.75 / 2.5.
 > 2. **Inlet coupon:** confirm the FILSHU inlet snaps in.
-> 3. **CrowPanel coupon:** fit 4 inserts, screw the bare board on (M3 × 5, connectors toward the notched edge), and check from the front that the whole active area shows and the glass does not touch the plastic (designed gap 0.6 mm).
+> 3. **CrowPanel coupon** (`reflow-v13_2-crowpanel-coupon`): screw the bare board straight into the standoffs (4 × M3 × 6 pan head, connectors toward the notched edge), and check from the front that the whole active area shows and the glass does not touch the plastic (designed gap 0.6 mm).
 > 4. **DROK meter coupon:** 3 cutout sizes (columns: 45.2 × 73.6 / 45.6 × 74.0 / 46.0 × 74.4 mm; dimples on the bottom edge) × 2 panel thicknesses (rows: 1 dimple on the left edge = 2.0 mm, 2 dimples = 3.0 mm). Push the meter in from the smooth side and pick the cell it clicks into. If it isn't the middle cell of the 3.0 mm row, set `drok_cut_w` / `drok_cut_l` / `drok_panel_t` and re-export the lid.
 >
-> 5. **KP200 insert coupon** (`reflow-v13_2-kp-insert-coupon`, v13.2): four copies of the lid's KP200 boss with 4.3 / 4.5 / 4.7 / 5.0 mm pockets (1–4 dimples). Heat-set one of your #6-32 inserts into each likely size; the right one goes in flush without bulging or cracking the boss and doesn't spin. The lid file is 4.5 mm; for another size print `reflow-v13_2-lid-kp4_3`, `-kp4_7` or `-kp5_0` (in the project's print folder) or set `kp_insert_dia` and re-export.
+> 5. **Pilot-hole coupon** (`reflow-v13_2-pilot-hole-coupon`, v13.2): five bosses with 10 mm deep pilot holes of 2.5–2.9 mm (1–5 dimples). Drive an M3 screw into each. The parts use 2.7 mm for M3 and 2.8 mm for the KP200's screws; if 2.7 is clearly too tight or too loose on your printer, set `boss_pilot_dia` / `fp_pilot_dia` / `crow_pilot_dia` and re-export.
 >
-> Then print `reflow-v13_2-bottom`, `reflow-v13_0-front-panel` and `reflow-v13_2-lid`. The parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
+> Then print `reflow-v13_2-bottom`, `reflow-v13_2-front-panel` and `reflow-v13_2-lid`. The parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
 
 ---
 
@@ -432,12 +434,12 @@ v12 gave the display a full-depth bay of its own, 89 mm wide, for a board stack 
 ### Assembly order
 Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
-1. Inserts: 8 lid-screw inserts (shell, vertical), 6 front-panel inserts (shell posts, horizontal), 4 display inserts (front-panel standoffs), 2 KP200 inserts (lid). Pierce the four thin skins in the lid's KP200 holes.
-2. Screw the CrowPanel to the front panel (4 × M3 × 5), connectors toward the floor. Plug the three Grove cables in now; the connectors face down.
+1. No inserts: every screw threads into a pilot hole. Pierce the four thin skins in the lid's KP200 holes.
+2. Screw the CrowPanel to the front panel (4 × M3 × 6 pan head), connectors toward the floor. Plug the three Grove cables in now; the connectors face down.
 3. Bench-wire the SSR (see SSR wiring), set the heatsink in its fence, fit the Shelly, inlet and socket. Cable-tie the MAX6675 to its stand: tie through the tunnel in the pad, board on the pad with its screw terminals toward the left side wall, then close the tie over the board's middle. Snap the DROK meter into the lid.
 4. AC wiring per sheet 1, including the CT clamp on the SSR `T2` → socket-hot wire and the meter's leads. Tie the Wagos and the CT to the floor anchors.
 5. Thread the J7 cable's bare ends through the slot in the pocket wall to `T3`/`T4`; J6/J10 go to the MAX6675 on its stand.
-6. Fit the front panel (6 × M3 × 8 countersunk).
+6. Fit the front panel (6 × M3 × 10 countersunk).
 7. Fit the lid. Its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink and its front rib into the top of the display pocket. Check that the meter's leads fold down behind the SSR and nothing is pinched. Plug the USB-C cable in through the side wall.
 
 ### Service access
@@ -457,13 +459,13 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * **v12.1:** DROK AC multimeter (face 76.5 × 48, body 73.4 × 45 × 21.5 mm, measured) snaps into a 45.6 × 74.0 mm cutout in the lid over the AC bay, above the inlet, long axis front-to-back. **Only the lid changed**; the bottom shell and front panel are the v12.0 parts. New `drok_meter_coupon` part, new keepouts for the meter body and its terminal zone, and asserts that keep it clear of the divider, the lid screw, the vent slots, the inlet and the SSR. The lid was re-exported in 2026-11 with one-layer skins over the four KP200 holes, after Bambu Studio warned about them (see Slicer Configurations).
 * **v13.0:** Compact layout, **184 × 140 × 83 mm** (was 250 × 155 × 83), same parts and wire list. The full-depth low-voltage bay became a display pocket behind the front panel with the KP200 above it; the inlet moved 12 mm down; the DROK meter turned crosswise so it reads from the front; the lid bosses hang from the walls; new lid ribs, front-panel bead, MAX6675 saddle and cable-tie anchors. All three big parts are new; the five coupons are unchanged. Printed volume drops from about 450 to 320 cm³. Details: *How the compact layout works* above.
 * **v13.1 (2026-12 pre-print review):** One change, bottom shell only: a cable-tie anchor on the display-pocket floor in line with the thermocouple hole, as the lead's strain relief.
-* **v13.2 (Current, 2026-12 pre-print audit):** (1) The MAX6675 saddle is replaced by a raised stand: on the old 4 mm saddle a pre-soldered module with its header pins pointing down would not sit, and its DuPont plugs had nowhere to go. (2) Lid-screw insert pockets 5 → 6 mm deep, so M3 inserts up to 5.7 mm long fit. (3) KP200 insert pockets 5 → 6.5 mm deep (a typical #6-32 insert is 6.35 mm long), a KP200 insert-fit coupon, and a maximum KP200 screw length (5/8"). The front panel is unchanged (0 mm³ difference), so it keeps its v13_0 name. The audit also ran the Elecrow STEP check on the v13 layout for the first time (pass).
+* **v13.2 (Current, 2026-12 pre-print audit):** (1) The MAX6675 saddle is replaced by a raised stand: on the old 4 mm saddle a pre-soldered module with its header pins pointing down would not sit, and its DuPont plugs had nowhere to go. (2) No heat-set inserts anywhere: every screw threads straight into a pilot hole (M3: 2.7 mm, lid holes 10 deep, front-panel holes 8 deep, display standoffs 5.5 deep; KP200: 2.8 mm through the lid and boss). Screws are M3 × 10 countersunk for the lid and front panel, M3 × 6 pan head for the display, #6-32 × 1/2" for the KP200 (not longer than 5/8"). A pilot-hole coupon checks the hole size. The bottom, lid, front panel and CrowPanel coupon all change. The audit also ran the Elecrow STEP check on the v13 layout for the first time (pass).
 
 ### Slicer Configurations
 * **Orientation:** All STL assets are pre-oriented for printing. No supports are required. The front panel and the lid print **outer face down**; the lid is already mirrored, so don't mirror it in the slicer. In the lid, the four KP200 holes are closed by a one-layer (0.2 mm) skin inside the two ear recesses: push a small screwdriver through each before fitting the KP200.
 * **v13.2 verification** (fresh OpenSCAD renders, `tools/verify_enclosure.py`; full output in [docs/VERIFY-v13_2.txt](docs/VERIFY-v13_2.txt); earlier runs in docs/VERIFY-v13_1.txt and VERIFY-v13_0.txt):
   * All ten parts, including the coupons, are watertight with consistent winding and fit the 256 × 256 mm bed.
-  * The downward-surface scan finds only bridges (48 mm inlet top edge, 24.75 mm socket edge, the 5 mm tie tunnel in the MAX6675 stand, 9 mm USB slot, 12 mm foot-recess ceilings at 0.8 mm, 5 mm cable-tie tunnels, and on the lid the two 22 × 15.5 mm roofs of the KP200 ear recesses, 1.2 mm above the bed), small round holes (insert pockets, thermocouple hole, control slot), and surfaces at 45° or steeper (the leaning part of the pocket wall, the undersides of the wall-hung bosses, lead-in chamfers, the front panel's window chamfer and countersinks).
+  * The downward-surface scan finds only bridges (48 mm inlet top edge, 24.75 mm socket edge, the 5 mm tie tunnel in the MAX6675 stand, 9 mm USB slot, 12 mm foot-recess ceilings at 0.8 mm, 5 mm cable-tie tunnels, and on the lid the two 22 × 15.5 mm roofs of the KP200 ear recesses, 1.2 mm above the bed), small round holes (screw pilot holes, thermocouple hole, control slot), and surfaces at 45° or steeper (the leaning part of the pocket wall, the undersides of the wall-hung bosses, lead-in chamfers, the front panel's window chamfer and countersinks).
   * **Slicer warning check.** The script also runs Bambu Studio's "floating cantilever" rule, re-implemented from Bambu Studio's source, on 0.2 mm slices of every part. The first v12.1 lid tripped the real warning in Bambu Studio: the KP200 screw holes passed through the ear-recess roofs, so the first roof layer had to draw the hole edges in mid-air. The lid closes those four holes with a one-layer skin, and the check flags no v13.2 part. The re-implementation reproduces the warning on the old lid, but no v13 part has been sliced in Bambu Studio itself yet.
   * There is zero volumetric interference between the shell, installed lid and installed front panel, and between them and 19 component keepouts (including the SSR wire zones, the Wago zone, the board, its cable and speaker plug zones, the USB-C plug, the MAX6675 with its DuPont plugs above or below, and the meter body and terminal zone). No two keepouts overlap.
   * 43,393 straight probe rays through every lid slot, front intake slot, the USB-C slot and the thermocouple hole: none reaches a live part. From v13.0 the meter's terminals, the Wago zone and the KP200's side terminals count as live as well as the SSR, inlet, socket and Shelly terminals.
@@ -501,8 +503,8 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [ ] Print the coupons (ASA, unchanged since v12); set `os_cut` / `os_panel_t`; confirm the inlet snaps in; fit the CrowPanel on its coupon.
 * [ ] Print the DROK meter coupon; note which cell fits; re-export the lid if it isn't the middle 3.0 mm cell.
 * [ ] Slice the three parts in Bambu Studio and confirm there is no support warning.
-* [ ] Print the KP200 insert coupon and pick the lid file that matches your #6-32 inserts.
-* [ ] Print the v13.2 bottom and lid and the v13.0 front panel in ASA.
+* [ ] Print the pilot-hole coupon and the v13.2 CrowPanel coupon.
+* [ ] Print the v13.2 bottom, front panel and lid in ASA.
 * [ ] Check the MAX6675 module (25–32.5 × ≤ 16 mm) and the meter's CT against the Wago zone (58 × 37 × 37 mm).
 
 **Bench (USB power only, no mains):**

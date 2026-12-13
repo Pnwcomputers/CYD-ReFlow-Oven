@@ -38,12 +38,11 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | 1 | 14 AWG ring terminal sized for a heatsink screw | Heatsink ground bond. Measure the screw first |
 | ~15 cm | Heat-shrink tubing rated 600 V, to fit over the 4-wire Grove cable | Sleeves the SSR control cable through the mains bay; check the rating printed on the tubing |
 | small | Heat-shrink for the unused DuPont ends | 5 ends: J7 pins 1 and 4, J10 pins 2–4 |
-| 18 | M3 heat-set inserts for a 4.2 mm pocket | 8 lid, 6 front panel, 4 display. The 4 display standoff pockets are 4 mm deep, so those 4 must be **≤ 4 mm long**; the lid and panel pockets are 6 mm deep and take inserts up to 5.7 mm |
-| 2 | #6-32 heat-set inserts, for the KP200 | Lid pockets are 6.5 mm deep in 9 mm bosses. Pick the pocket diameter with the KP200 insert coupon (section 2) |
-| 2 | #6-32 machine screws, 3/8" to 5/8" (10–16 mm) long | KP200 to the lid. **Not longer than 5/8"**: the front screw's tip would reach the display pocket's sloped wall. Don't use long wall-box screws |
-| 8 | M3 × 6 countersunk | Lid: 3 mm lid + 3 mm into the insert |
-| 6 | M3 × 8 countersunk | Front panel: 3 mm panel + 5 mm (pocket is 6 mm deep) |
-| 4 | M3 × 5 pan head | CrowPanel to standoffs: 1.6 mm PCB + 3.4 mm |
+| — | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic (M3: 2.7 mm; KP200: 2.8 mm). Drive each one in by hand, snug and no tighter: ASA threads strip if overtightened. To refit a screw, turn it backwards until it drops into its old thread before tightening |
+| 8 | M3 × 10 countersunk | Lid: 3 mm lid + about 7 mm of thread in the boss (holes are 10 mm deep). M3 × 8 also works (5 mm of thread); M3 × 6 is too short |
+| 6 | M3 × 10 countersunk | Front panel: 3 mm panel + 7 mm of thread in the post (holes are 8 mm deep). M3 × 8 also works (5 mm) |
+| 4 | M3 × 6 pan head | CrowPanel to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm |
+| 2 | #6-32 × 1/2" (or M3 × 12) pan head | KP200 to the lid: threads through the lid and its 7 mm boss. 3/8" to 5/8" all work; **not longer than 5/8" (16 mm)**: the front screw's tip would reach the display pocket's sloped wall. Don't use long wall-box screws |
 | 4 | Self-adhesive rubber feet, ≤ 12 mm diameter | Recesses are 12 mm, 0.8 mm deep |
 | 7 | Small cable ties, about 2.5 mm wide | One for the MAX6675 on its stand, one for the thermocouple lead at its anchor in the display pocket; the rest for the Wagos, the CT and the wiring at the three mains-floor anchors |
 | 1 | Incandescent lamp in a plug-in holder | Test load for section 5, in place of the oven |
@@ -53,13 +52,13 @@ Everything needed to build one from scratch. Product links for the main parts ar
 
 All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 perimeters, 30–40 % gyroid.
 
-1. **Coupons first:** `3MF/reflow-v12_0-coupons.3mf` (oven-socket, inlet and CrowPanel coupons on one plate). The coupons are unchanged in v13.0, so ones you have already printed and fitted still count.
+1. **Coupons first:** `3MF/reflow-v12_0-coupons.3mf` (oven-socket and inlet coupons; ignore its CrowPanel coupon, which had insert pockets) and `3MF/reflow-v13_2-crowpanel-coupon.3mf` (the display coupon with pilot holes). Oven-socket and inlet coupons you have already printed still count.
    * Oven-socket coupon: find the cell the socket snaps into firmly (rows: 24.5 / 24.75 / 25.0 mm cut, dimples on the left edge; columns: 2.0 / 2.5 / 3.0 mm panel, dimples on the top edge). If it isn't the centre cell (24.75 / 2.5), set `os_cut` / `os_panel_t` in the SCAD and re-export the bottom shell.
    * Inlet coupon: the FILSHU inlet snaps in.
    * CrowPanel coupon: see section 3, step 4.
-   * **KP200 insert coupon** (`3MF/reflow-v13_2-kp-insert-coupon.3mf`, new in v13.2): four copies of the lid's KP200 boss, pockets 4.3 / 4.5 / 4.7 / 5.0 mm (1–4 dimples). Heat-set one #6-32 insert into each size that looks close. The right pocket takes the insert flush and square, the boss doesn't bulge or split, and a screw through the 3 mm plate threads in without the insert spinning. `reflow-v13_2-lid` has 4.5 mm pockets; the project's print folder also has `reflow-v13_2-lid-kp4_3`, `-kp4_7` and `-kp5_0`, identical apart from those two pockets.
+   * **Pilot-hole coupon** (`3MF/reflow-v13_2-pilot-hole-coupon.3mf`, new in v13.2, a 10-minute print): five bosses like the lid-screw bosses, with 10 mm deep pilot holes of 2.5 / 2.6 / 2.7 / 2.8 / 2.9 mm (1–5 dimples). Drive an M3 screw into each. The model uses 2.7 for every M3 hole and 2.8 for the KP200. If the 2.7 hole is so tight the boss bulges, or so loose the screw doesn't bite, tell me which hole felt right and I'll re-export the parts at that size.
    * **DROK meter coupon** (`3MF/reflow-v12_1-drok-meter-coupon.3mf`, dimpled side up as exported): six cutouts. Columns are the cutout size (1, 2, 3 dimples on the bottom edge: 45.2 × 73.6, 45.6 × 74.0, 46.0 × 74.4 mm). The row with 1 dimple on its left edge is thinned to 2.0 mm around the hole; the row with 2 dimples is the full 3.0 mm lid thickness. Push the meter in from the smooth side. The lid is modelled on the middle cell of the 3.0 mm row. If another cell holds it better, set `drok_cut_w`, `drok_cut_l` and `drok_panel_t` near the top of the SCAD file to that cell's values and re-export the lid (`part = "lid"`).
-2. **Main parts:** `reflow-v13_2-bottom.stl` (floor down), `reflow-v13_0-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` or the `-kpN_N` variant your coupon picked (outer face down, pre-mirrored: don't mirror it in the slicer). The bottom and front panel don't depend on any coupon except the oven-socket and inlet ones, so they can print while you test the KP200 and meter coupons. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+2. **Main parts:** `reflow-v13_2-bottom.stl` (floor down), `reflow-v13_2-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
    * The model is checked not to need supports, including against Bambu Studio's "floating cantilever" rule. If the slicer still shows a support warning on one of these files, don't print it with the warning: note which part and where.
    * The pocket wall in the bottom shell leans at 45° and the lid bosses hang from the walls on 45° undersides. Both print as they are.
 
@@ -72,20 +71,17 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
    * `1` → SSR LED on for 3 s. Meter `T3`–`T4` while it is on: **≥ 3.0 V** (the SSR's minimum). Optionally the input current in series: expect well under 24 mA.
    * Press RESET and power-cycle a few times: the SSR LED must stay **off**.
    * `t` → temperature stream: room temperature, rising when you hold the probe tip.
-4. Fit the bare board to the CrowPanel coupon (4 inserts, 4 × M3 × 5, connectors toward the notched edge). The whole active area shows, the glass doesn't touch the plastic (designed gap 0.6 mm), and touch works at the edges.
+4. Fit the bare board to the CrowPanel coupon (4 × M3 × 6 pan head straight into the standoffs, connectors toward the notched edge). The whole active area shows, the glass doesn't touch the plastic (designed gap 0.6 mm), and touch works at the edges.
 5. Hold your USB-C cable's plug body against the size of the slot in the left side wall (15 × 9 mm): it must pass.
 
 The bench sketch was compiled and simulated on a PC against stub Arduino headers (checked: the MAX6675 bit decode, the open-thermocouple flag, the SSR on/auto-off sequence, and no `digitalWrite` before `pinMode`). It has not been built with the ESP32 toolchain; the Arduino IDE build is the first real compile.
 
 ## 4. Assemble
 
-1. **Inserts:**
-   * Bottom shell: 8 lid inserts (vertical: in the six bosses that hang from the walls and in the tops of the two tall front posts) and 6 front-panel inserts (horizontal: two in the front face of each tall post, one in each low post in the display pocket).
-   * Front panel: 4 display inserts in the standoffs.
-   * Lid: the 2 KP200 inserts, in the two bosses on the inside face.
+1. **Screw holes:** there are no inserts. Every hole is a pilot hole the screw cuts its own thread into, so nothing needs doing to them before assembly. If a hole has stringing or a blob in it, clear it with a 2.5 mm drill turned by hand.
 2. **Lid:**
    * On the outer face, inside the two shallow recesses beside the KP200 window, the four holes are closed by a paper-thin printed skin (it lets the recess roof print cleanly without supports). Push a small screwdriver through each one.
-   * Fit the KP200 into its window and screw it to its two inserts with the 3/8"–5/8" #6-32 screws (not longer).
+   * Fit the KP200 into its window and screw it down with the two #6-32 × 1/2" screws (or M3 × 12), straight into the lid's holes; not longer than 5/8".
    * Snap the DROK meter in from above (the outside face). Its long side runs left-to-right; turn it so the digits are upright from the front.
 3. **Display:**
    * If the acrylic case is fitted, take it off; it isn't used, and the board itself stays unmodified. Screw the board to the front panel, connectors toward the panel's bottom edge.
@@ -109,8 +105,8 @@ The bench sketch was compiled and simulated on a PC against stub Arduino headers
    * Insulate the unused ends.
    * Route J6/J10 to the MAX6675 on its stand. Land the thermocouple in its screw terminals now, before the front panel goes on: the pocket's sloped wall is above the board, so the screws are reached from the front at an angle. Pass the thermocouple through the hole in the left side wall, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the MAX6675's terminals. A pull on the lead from outside then stops at the tie.
 8. **Close up:**
-   * Front panel on (6 × M3 × 8).
-   * Lid on (8 × M3 × 6; every screw is outside the KP200's faceplate). Lower it straight down: its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink, and its front rib into the top of the display pocket behind the board. Check that the meter's leads fold down behind the SSR and nothing is pinched: the meter body ends 7.5 mm above the SSR.
+   * Front panel on (6 × M3 × 10 countersunk).
+   * Lid on (8 × M3 × 10 countersunk; every screw is outside the KP200's faceplate). Lower it straight down: its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink, and its front rib into the top of the display pocket behind the board. Check that the meter's leads fold down behind the SSR and nothing is pinched: the meter body ends 7.5 mm above the SSR.
    * Plug the USB cable into the KP200's adapter and in through the slot in the left side wall.
 
 ### AC terminal map
