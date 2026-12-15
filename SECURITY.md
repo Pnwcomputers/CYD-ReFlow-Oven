@@ -47,7 +47,7 @@ Please do not send your `secrets.h`, Wi-Fi password, or your network's addresses
 
 - Bugs in ESP32 Arduino core, TFT_eSPI, Shelly firmware or other third-party code. Please report those to their maintainers.
 - Builds that change the parts, wiring or safety chain from what the repository documents
-- Print quality, fit and non-safety firmware bugs. Please use [Issues](../../issues) for those.
+- Print quality, fit and non-safety firmware bugs. Please use [Issues](https://github.com/Pnwcomputers/CYD-ReFlow-Oven/issues) for those.
 
 ## Disclosure
 
