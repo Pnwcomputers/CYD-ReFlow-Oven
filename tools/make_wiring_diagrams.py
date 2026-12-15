@@ -1,4 +1,4 @@
-"""Generate the v13.1 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.2 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
@@ -328,7 +328,7 @@ def table(s, x, y, cols, rows, widths, size=13, rh=22, swatch=None):
 # ====================================================================== sheet 1
 def sheet_ac(path):
     s = Sheet(1800, 1500, "Sheet 1 of 3 — AC mains wiring (120 V)",
-              "Reflow oven controller v13.1. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. "
+              "Reflow oven controller v13.2. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. "
               "UNPLUG the cord before touching anything on this sheet.")
     flow(s, 30, 84, [("Wall outlet", "120 V AC"), ("Inlet", "15 A fuse + rocker"), ("HOT Wago", "splits the feed"),
                      ("Shelly relay", "safety cut-off"), ("SSR", "pulsed by the ESP32"), ("CT clamp", "meter reads amps"),
@@ -578,7 +578,7 @@ def sheet_lv(path):
 
 
 # ====================================================================== sheet 3
-# Model facts used below that are not keep-out boxes (all from the v13.1 SCAD)
+# Model facts used below that are not keep-out boxes (all from the v13.2 SCAD)
 BOX_W, BOX_D, BOX_H, SHELL_H, WALL = 184, 140, 83, 80, 3
 FP_IN = BOX_D - 3
 LV_X0, LV_SIDE = 92, 90                 # pocket interior starts / its side wall starts
@@ -593,12 +593,12 @@ HOLD = dict(x0=10, x1=86.4, y0=80.4, y1=82.8, yend=124, z=54.5)
 LID_RIBS = [(86.5, 180.5, 12.6, 15.0), (93, 180, 121.7, 124.1)]   # x0, x1, y0, y1; both 8 mm tall
 KP_FACE = (87, 2, 172, 131)
 DROK_FACE = (7.75, 14, 84.25, 62)
-SADDLE = (133, 106.5, 167, 125.3)
+STAND = (148, 106.5, 158, 125.3)   # MAX6675 stand (v13.2): one 24 mm column under the board's middle
 
 
 def sheet_layout(path, ko):
     s = Sheet(1800, 2075, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.1, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
+              "Enclosure v13.2, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -647,8 +647,8 @@ def sheet_layout(path, ko):
     plabel(x0, y0, x1, y0 + 28, ["FILSHU inlet", "z 5-33"], 12, "#fff")
     (x0, y0, z0), (x1, y1, z1) = k("oven_socket"); prect(x0, y0, x1, y1, "#2a2a2a", "#111", 2); plabel(x0, y0, x1, y1, ["Oven", "socket"], 12, "#fff")
     (x0, y0, z0), (x1, y1, z1) = k("shelly"); prect(x0, y0, x1, y1, "#1c3f6e", "#0d2240", 2); s.text(px((x0 + x1) / 2) + 4, py((y0 + y1) / 2), "Shelly 1PM", 12, "bold", "middle", "#fff", rot=-90)
-    prect(*SADDLE, "#cfd8e3", "#555", 1)
     (x0, y0, z0), (x1, y1, z1) = k("max6675"); prect(x0, y0, x1, y1, "#1b4fa0", "#0d2a59", 2); plabel(x0, y0, x1, y1, ["MAX6675"], 12, "#fff")
+    prect(*STAND, "none", "#cfd8e3", 2, "4,3")
     (x0, y0, z0), (x1, y1, z1) = k("crow_pcb"); prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["CrowPanel on the front panel"], 11.5, "#fff")
     for bx_, by_ in LID_SCREWS:
         s.circ(px(bx_), py(by_), 4.0 * K, "#dfe4ea", "#555", 1.5); s.circ(px(bx_), py(by_), 1.6 * K, "#fff", "#555", 1)
@@ -735,9 +735,9 @@ def sheet_layout(path, ko):
         "  boss behind it is clear of its way in.",
         "",
         "MAX6675",
-        "• Lay a cable tie under the saddle's bar first, set the",
-        "  board on the two pads, then close the tie over it.",
-        "  Fits boards 25 to 32.5 mm long, up to 16 mm wide.",
+        "• On a 24 mm stand: tie through the pad's tunnel,",
+        "  terminals toward the left wall, header end free",
+        "  (DuPont plugs below or above). 25-32.5 x 16 mm.",
         "",
         "Display",
         "• Four standoffs on the back of the front panel,",
@@ -833,8 +833,8 @@ def sheet_layout(path, ko):
     s.text(qy(45), qz(BOX_H + 4.2), "KP200 faceplate, 129 long", 11, "bold", "middle", "#444")
     for rx0, rx1, ry0, ry1 in LID_RIBS:
         qrect(ry0, 72, ry1, SHELL_H, "#f5c16c", "#a86a00", 1.2)
-    (a0, b0, c0), (a1, b1, c1) = k("max6675"); qrect(SADDLE[1], 3, SADDLE[3], 7, "#cfd8e3", "#555", 1); qrect(b0, c0, b1, c1, "#1b4fa0", "#0d2a59", 1.5)
-    s.text(qy((b0 + b1) / 2), qz(12.5), "MAX", 10.5, "bold", "middle", "#fff")
+    (a0, b0, c0), (a1, b1, c1) = k("max6675"); qrect(STAND[1], 3, STAND[3], c0 + 2, "#cfd8e3", "#555", 1); qrect(b0, c0, b1, c0 + 8, "#1b4fa0", "#0d2a59", 1.5)
+    s.text(qy((b0 + b1) / 2), qz(c0 + 2.5), "MAX", 10.5, "bold", "middle", "#fff"); s.text(qy((b0 + b1) / 2), qz(14), "stand", 10, anchor="middle", fill="#555")
     (a0, b0, c0), (a1, b1, c1) = k("crow_pcb"); qrect(b0, c0, b1 - 1.6, c1, "#31486b", "#0a1322", 1, "3,3", 0.45); qrect(b1 - 1.6, c0, b1, c1, "#12233a", "#0a1322", 1.5)
     (a0, b0, c0), (a1, b1, c1) = k("crow_lcm"); qrect(b0, c0, b1, c1, "#8fb8e8", "#0a1322", 1)
     s.text(qy(113), qz(44), "display", 11, "bold", "middle", BLUE); s.text(qy(113), qz(40), "pocket", 11, "bold", "middle", BLUE); s.text(qy(113), qz(36), "3.3 / 5 V", 10.5, anchor="middle", fill=BLUE)
@@ -899,7 +899,7 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad ... 2>&1 | grep "KO|"), v13.1 (same as v13.0)
+# Keep-out boxes echoed by the SCAD model (openscad ... 2>&1 | grep "KO|"), v13.2
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51
 KO|ssr_wiring_zone|16|40.1|6|78|54.1|51
@@ -915,7 +915,8 @@ KO|crow_pcb|94.05|125.75|18|179.75|132.9|72
 KO|crow_cable_zone|103.55|125.75|3|152.52|132.9|18
 KO|crow_spk_plug|118.76|125.75|72|128.76|131.3|79
 KO|usb_plug|179.75|126.92|27.65|209|133.42|40.05
-KO|max6675|133|107.9|7.05|165.5|123.9|21
+KO|max6675|133.5|107.9|27.05|166|123.9|50.6
+KO|max6675_plugs_below|133.5|107.9|5|146|123.9|27
 KO|drok_meter|9.315|15.5|58.53|82.685|60.5|80
 KO|drok_terminals|9.315|15.5|51.53|82.685|60.5|58.53""".splitlines()
 

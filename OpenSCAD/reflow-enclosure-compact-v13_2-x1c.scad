@@ -1,11 +1,26 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.1, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.2, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
 //  v13.1 (2026-12, pre-print review): a fourth cable-tie anchor in the display
 //  pocket, in line with the thermocouple hole, as the lead's strain relief.
 //  Bottom shell only; lid, front panel and coupons unchanged.
+//  v13.2 (2026-12, pre-print audit):
+//  - MAX6675: the low two-pad saddle is replaced by a raised stand. Modules
+//    sold "pre-soldered" have their header pins pointing DOWN (breadboard
+//    style); on the old saddle the header landed on a pad 4 mm above the
+//    floor and the DuPont plugs had nowhere to go. The board now sits 24 mm
+//    up on one pad under its middle, so plugs fit below (pins down) or above
+//    (pins up), and the header end hangs free for any board 25-32.5 long.
+//  - NO HEAT-SET INSERTS anywhere. Every screw threads straight into the
+//    plastic: M3 pilot holes 2.7 mm (lid screws 10 deep, front-panel screws
+//    8 deep, display standoffs 5.5 deep, running into the panel), KP200
+//    pilot 2.8 mm through lid and boss (10 mm of thread, #6-32 or M3).
+//    Screws lengthened to suit: lid and front panel M3 x 10 countersunk,
+//    display M3 x 6 pan head, KP200 #6-32 x 1/2" (or M3 x 12).
+//  - pilot_hole_coupon: five bosses, 2.5-2.9 mm pilots, to check the hole
+//    size on your printer before the big parts.
 //
 //  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
@@ -52,7 +67,7 @@
 // ============================================================================
 
 /* [Render selector] */
-part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","crowpanel_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon"]
+part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","crowpanel_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon"]
 
 /* [Wall thicknesses] */
 wall_t = 3;
@@ -76,8 +91,8 @@ crow_back_depth = 5.55;     // STEP: deepest back-side part (PH2.0 jacks) below 
 crow_glass_gap = 0.6;       // air gap glass -> panel; keeps the bezel off the resistive touch
 crow_standoff_h = crow_lcm_t + crow_glass_gap;
 crow_boss_dia = 8.5;
-crow_insert_dia = 4.2;
-crow_insert_depth = 4;
+crow_pilot_dia = 2.7;       // v13.2: M3 screw threads into the plastic (no insert)
+crow_pilot_depth = 5.5;     // from the standoff top: 4.1 standoff + 1.4 into the 3 mm panel; M3x6 through the 1.6 PCB engages 4.4
 // Window = touch active area (QD281801: 58.60 x 44.20, starting 2.40 mm from
 // the non-FPC end). In board x it spans -32.2 .. +26.4.
 crow_win_x0 = -32.2;
@@ -195,9 +210,7 @@ kp_capscrew_protrude = 6;
 kp_capscrew_clear_dia = 5;
 kp_lid_boss_h = 7;
 kp_lid_boss_dia = 9;
-kp_insert_dia = 4.5;
-kp_insert_depth = 5;
-kp_screw_clear_dia = 3.8;
+kp_pilot_dia = 2.8;         // v13.2: no insert. Pilot through the lid and the 7 mm boss: #6-32 (or M3) threads 10 mm of plastic
 kp_body_x = 45; kp_body_y = 70.5; kp_body_z = 45;   // MEASURED
 
 /* [Mains side: NEMA 5-15R oven socket, socket wall] */
@@ -226,21 +239,29 @@ jz_y1 = ssr_y0 - ssr_wire_zone;   // = 40.1; the SSR's terminal zone starts here
 jz_h  = 37;
 tie_h = 5;                  // cable-tie anchors: a 5 x 3 mm tunnel under a 2 mm bar
 
-/* [Low-voltage pocket: MAX6675 saddle on the floor] -- v13
-   Common modules are 25..32.5 mm long and 15..16 mm wide with one hole or
-   none, so the board is held by a cable tie around the centre bar instead of
-   screws. Two end pads with side lips locate it. */
-max_len = 32.5;             // longest common module (keepout)
+/* [Low-voltage pocket: MAX6675 stand] -- v13.2
+   Common modules are 25..32.5 mm long and 15..16 mm wide, with one hole or
+   none, a 5-pin header at one end and the thermocouple screw block at the
+   other. Pre-soldered modules usually have the header pins pointing DOWN.
+   The board sits on ONE pad under its middle, raised max_stand_h above the
+   floor, its terminal end at max_end_x (toward the USB wall), held by a cable
+   tie through a tunnel in the pad. The header end overhangs the pad, so the
+   DuPont plugs fit under the board (pins down) or on top (pins up). */
+max_len = 32.5;             // longest common module
+max_len_min = 25;           // shortest common module
 max_wid = 16;
 max_pad_w = 16.4;           // clear width between the lips
-max_pad_len = 8;
-max_pad_gap = 18;           // open span between the pads (cable tie goes here)
-max_pad_h = 4;              // board sits this far above the floor (solder tails)
+max_pad_len = 10;
+max_stand_h = 24;           // board underside above the floor: header pin (8.5) + DuPont housing + wire bend
 max_lip_t = 1.2;
 max_lip_h = 2;
-max_bar_w = 4;
-max_bar_t = 1.6;
-max_x0 = 133;               // the saddle starts here; terminal block toward the USB wall
+max_hdr_band = 4;           // header row + its solder joints, from the board's header end
+max_tblock_band = 8;        // screw block + its solder tails, from the terminal end
+max_end_x = 166;            // the board's terminal end
+max_pad_x0 = max_end_x - max_tblock_band - max_pad_len;   // = 148
+max_tie_w = 5;              // tie tunnel through the pad (along Y), 5 x 3 mm under a 2 mm roof
+max_tie_h = 3;
+max_dupont = 22;            // plugs + wire bend, above (pins up) or below (pins down) the board
 
 /* [Low-voltage pocket: thermocouple hole, USB wall] */
 tc_gland_dia = 8;
@@ -278,13 +299,13 @@ fence_h = 5;
 fence_stub = 8;
 
 /* [Front panel fixing]
-   Panel screws: M3 countersunk from the front into heat-set inserts in posts.
+   Panel screws: M3 countersunk from the front, threading into pilot holes in the posts.
    Mains side: two full-height posts standing in the intake gap, one on
    each side of the intake slots (they also carry lid screws). Pocket: two low
    posts under the board's cable zone. The lid holds the panel's top edge. */
 post_d = 10;                 // low pocket posts, depth (Y)
-fp_insert_dia = 4.2;
-fp_insert_depth = 6;           // M3x8 countersunk through the 3 mm panel leaves ~1 mm below the screw tip
+fp_pilot_dia = 2.7;
+fp_pilot_depth = 8;            // M3x10 countersunk through the 3 mm panel engages 7 mm, 1 mm short of the bottom
 fp_screw_clear = 3.4;
 fp_screw_csk = 6.4;
 fp_screw_csk_depth = 1.7;
@@ -292,10 +313,10 @@ fp_post_dc_h = 12;
 fp_top_chamfer = 1.5;        // 45-degree chamfer on the panel's top outer edge; a bead under the lid's front edge sits in it
 fp_bead_gap = 0.3;
 
-/* [Lid screws / M3 heat-set inserts] */
+/* [Lid screws: M3 straight into pilot holes, no inserts] */
 boss_outer_dia = 8;
-boss_insert_dia = 4.2;
-boss_insert_depth = 5;
+boss_pilot_dia = 2.7;
+boss_pilot_depth = 10;      // M3x10 countersunk through the 3 mm lid engages ~6.8 mm
 lid_screw_clear_dia = 3.4;
 lid_screw_csk_dia = 6.4;
 lid_screw_csk_depth = 2.0;
@@ -399,7 +420,7 @@ kp_screw_positions = [
 kp_front_reach = kp_center_y + kp_screw_spacing / 2 + kp_capscrew_offset + kp_capscrew_clear_dia / 2;   // front captive screw
 
 max_y0 = lv_y_low + 0.5 + max_lip_t;         // board edge nearest the pocket's rear wall
-max_saddle_len = 2 * max_pad_len + max_pad_gap;
+max_board_z = floor_t + max_stand_h;          // board underside
 
 // Cable-tie anchors: [x, y, rotation]. Three on the mains floor; v13.1 adds a
 // fourth in the display pocket, in line with the thermocouple hole, as the
@@ -410,7 +431,7 @@ tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90], [t
 
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
-echo("=== Compact bench enclosure v13.0 / X1C / CrowPanel 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
+echo("=== Compact bench enclosure v13.2 / X1C / CrowPanel 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
 echo(str("Box: ", box_w, " x ", box_d, " x ", box_h, " mm; shell ", shell_h, "; DC bay interior ", dc_w, " mm"));
 echo(str("CrowPanel centre X/Z ", crow_cx, "/", crow_cz, "; PCB X ", bx(-crow_pcb_w / 2), "-", bx(crow_pcb_w / 2),
          " Z ", bz(crow_pcb_h / 2), "-", bz(-crow_pcb_h / 2), "; PCB front Y ", crow_pcb_front_y));
@@ -431,10 +452,14 @@ assert(bx(crow_pcb_w / 2) <= dc_x_max, "CrowPanel PCB hits USB wall");
 assert(lv_top_d >= crow_standoff_h + crow_pcb_t + crow_back_depth + 4, "pocket too shallow for the display stack");
 assert(floor_t + fp_post_dc_h <= bz(crow_pcb_h / 2) - 2, "pocket post hits board");
 assert(fp_post_dc[0][0] + fp_post_dc[0][1] <= bx(crow_conn_x0) - 2, "pocket post blocks J7 cable");
-assert(max_y0 + max_pad_w + max_lip_t <= crow_pcb_back_y - crow_back_depth, "MAX6675 saddle reaches under the display's cable zone");
-assert(max_x0 + max_saddle_len + 10 <= dc_x_max, "no room to dress the thermocouple into the MAX6675 terminals");
+assert(max_y0 + max_pad_w + max_lip_t <= crow_pcb_back_y - crow_back_depth, "MAX6675 stand reaches under the display's cable zone");
+assert(max_end_x + 10 <= dc_x_max, "no room to dress the thermocouple into the MAX6675 terminals");
+assert(max_pad_x0 >= max_end_x - max_len_min + max_hdr_band, "a 25 mm module's header would land on the stand's pad");
+assert(max_end_x - max_len >= lv_x0 + 2, "a 32.5 mm module hits the pocket side wall");
+assert(max_board_z + 1.6 + max_dupont <= lv_step_z0 - lv_slope_drop + (max_y0 - lv_y_low) - 1, "pins-up DuPont plugs hit the pocket's sloped wall");
+assert(max_board_z - max_dupont >= floor_t, "pins-down DuPont plugs hit the floor");
 assert(ctrl_slot_z1 + ctrl_slot_w / 2 <= lv_step_z0 - lv_slope_drop - 3, "control slot runs into the sloped wall");
-assert(tc_anchor_x - 4.5 >= max_x0 + max_saddle_len + 4, "thermocouple anchor crowds the MAX6675 terminal end");
+assert(tc_anchor_x - 4.5 >= max_end_x + 4, "thermocouple anchor crowds the MAX6675 terminal end");
 assert(tc_anchor_x + 4.5 <= dc_x_max && floor_t + tie_h <= tc_gland_z - tc_gland_dia / 2 - 1, "thermocouple anchor hits the USB wall or the hole");
 assert(tc_gland_y + 2.5 <= fp_in - post_d - 1, "thermocouple anchor hits the pocket post");
 // --- KP200 against the pocket walls and the lid edge
@@ -447,7 +472,8 @@ assert(norm([max(0, kp_center_x - kp_wid_x / 2 - lid_post_sx[1]), max(0, lid_pos
        "the middle-post lid screw would be under the KP200 faceplate corner");
 assert(kp_center_x - kp_wid_x / 2 >= lid_corbels[2][0] + lid_screw_csk_dia / 2 + 0.5, "the rear-middle lid screw would be under the KP200 faceplate");
 assert(lid_corbels[4][1] + boss_outer_dia / 2 <= shelly_y0 - shelly_rib_t, "a lid-screw boss blocks the Shelly's drop-in path");
-assert(lid_post_sx[1] - boss_insert_dia / 2 - fp_post_ac[1][0] >= 2.2, "middle post: lid insert too close to the post's edge");
+assert(lid_post_sx[1] - boss_pilot_dia / 2 - fp_post_ac[1][0] >= 2.2, "middle post: lid screw hole too close to the post's edge");
+assert(shell_h - 15 + fp_pilot_dia / 2 + 3 <= shell_h - 0.2 - boss_pilot_depth, "front post: panel-screw hole runs into the lid-screw hole");
 assert(kp_center_y - kp_len_y / 2 >= 2 && kp_center_y + kp_len_y / 2 <= fp_in, "KP200 faceplate overhangs the lid");
 assert(kp_bottom_z >= inlet_center_z + inlet_cutout_h / 2 + 2, "KP200 body sits on the inlet's wiring");
 // --- inlet, socket, Shelly
@@ -462,9 +488,9 @@ assert(hs_x0 - hs_clear >= wall_t + 3, "no room for the socket-side fence strip"
 assert(hs_x0 + hs_len_x + hs_clear + fence_t <= lv_x0 - lv_wall_t + 0.5, "heatsink fence hits the pocket side wall");
 assert(ssr_x0 - wall_t >= 11.5, "SSR AC end: less than 11.5 mm to the wall for the wires");
 assert(shell_h - heatsink_top_z >= 5, "heatsink stack too tall for lid");
-assert(post_ac_d >= fp_insert_depth + 1.2 && post_ac_d >= boss_insert_dia + 2 * 2.4, "front posts too shallow for the inserts");
+assert(post_ac_d >= fp_pilot_depth + 1.2 && post_d >= fp_pilot_depth + 1.2 && post_ac_d >= boss_pilot_dia + 2 * 2.4, "front posts too shallow for the screw holes");
 assert(fp_post_ac[0][0] + fp_post_ac[0][1] <= vent_center_x - intake_span / 2 - 0.5, "socket-side post covers an intake slot");
-assert(fp_post_ac[1][1] >= 9, "middle post too narrow for an insert");
+assert(fp_post_ac[1][1] >= 9, "middle post too narrow for a screw hole");
 assert(vent_rear_edge >= ssr_y0 + 3 + (shell_h - (ssr_z0 + ssr_h_z)) + 1,
        "rearmost lid slot gives a 45-degree probe line to the SSR terminal face");
 assert(hs_y0 + hs_hold_y + hs_hold_t / 2 + 3 <= vent_rear_edge, "heatsink hold-down rib blocks a vent slot");
@@ -501,6 +527,7 @@ else if (part == "kp200_test_coupon") kp200_test_coupon();
 else if (part == "oven_socket_coupon") oven_socket_coupon();
 else if (part == "iec_trim_plate") iec_trim_plate();
 else if (part == "drok_meter_coupon") drok_meter_coupon();
+else if (part == "pilot_hole_coupon") pilot_hole_coupon();
 
 // ============================================================================
 //  Bottom shell — floor, rear and side walls, pocket walls, posts. Open front.
@@ -529,19 +556,19 @@ module bottom_shell() {
 
             heatsink_fence();
             shelly_pocket();
-            max_saddle();
+            max_stand();
             for (a = tie_anchors) translate([a[0], a[1], floor_t - eps]) rotate([0, 0, a[2]]) tie_anchor();
         }
 
-        // Lid insert pockets
+        // Lid-screw pilot holes
         for (p = boss_positions)
-            translate([p[0], p[1], shell_h - 0.2 - boss_insert_depth])
-                cylinder(d = boss_insert_dia, h = boss_insert_depth + eps);
+            translate([p[0], p[1], shell_h - 0.2 - boss_pilot_depth])
+                cylinder(d = boss_pilot_dia, h = boss_pilot_depth + eps);
 
-        // Front-panel insert pockets (horizontal, from the post front face)
+        // Front-panel pilot holes (horizontal, from the post front face)
         for (s = fp_screws)
             translate([s[0], fp_in + eps, s[1]])
-                rotate([90, 0, 0]) cylinder(d = fp_insert_dia, h = fp_insert_depth + eps);
+                rotate([90, 0, 0]) cylinder(d = fp_pilot_dia, h = fp_pilot_depth + eps);
 
         // FILSHU inlet cutout + clip reliefs, rear wall
         translate([inlet_center_x, 0, inlet_center_z]) inlet_cut(wall_t);
@@ -633,18 +660,21 @@ module tie_anchor() {
     }
 }
 
-// MAX6675 saddle: two end pads with side lips, joined by a bar the cable tie
-// goes around. Fits modules 25..32.5 mm long and up to 16 mm wide.
-module max_saddle() {
+// MAX6675 stand (v13.2): one column under the board's middle, side lips on
+// top, and a tunnel for the cable tie just under the top (a 5 mm bridge).
+// Fits modules 25..32.5 mm long and up to 16 mm wide, header pins up or down.
+module max_stand() {
     yo = max_y0 - max_lip_t;                     // outer edge
     wo = max_pad_w + 2 * max_lip_t;
-    for (x = [max_x0, max_x0 + max_pad_len + max_pad_gap]) {
-        translate([x, yo, floor_t - eps]) cube([max_pad_len, wo, max_pad_h + eps]);
-        for (y = [yo, yo + wo - max_lip_t])
-            translate([x, y, floor_t]) cube([max_pad_len, max_lip_t, max_pad_h + max_lip_h]);
+    difference() {
+        union() {
+            translate([max_pad_x0, yo, floor_t - eps]) cube([max_pad_len, wo, max_stand_h + eps]);
+            for (y = [yo, yo + wo - max_lip_t])
+                translate([max_pad_x0, y, floor_t]) cube([max_pad_len, max_lip_t, max_stand_h + max_lip_h]);
+        }
+        translate([max_pad_x0 + (max_pad_len - max_tie_w) / 2, yo - 1, max_board_z - 2 - max_tie_h])
+            cube([max_tie_w, wo + 2, max_tie_h]);
     }
-    translate([max_x0 + max_pad_len - eps, max_y0 + max_pad_w / 2 - max_bar_w / 2, floor_t + max_pad_h - max_bar_t])
-        cube([max_pad_gap + 2 * eps, max_bar_w, max_bar_t]);
 }
 
 // ============================================================================
@@ -664,6 +694,7 @@ module front_panel_print() {
 
         // Display window (touch active area) with a 45-degree outer chamfer
         crow_window_cut(fp_t);
+        for (p = crow_holes_xz) translate([p[0], p[1], 0]) crow_pilot();
 
         // Panel screws, countersunk on the outer face
         for (s = fp_screws) {
@@ -696,10 +727,11 @@ module crow_window_cut(t) {
 }
 
 module crow_boss(h) {
-    difference() {
-        cylinder(d = crow_boss_dia, h = h);
-        translate([0, 0, h - crow_insert_depth + eps]) cylinder(d = crow_insert_dia, h = crow_insert_depth + eps);
-    }
+    cylinder(d = crow_boss_dia, h = h);
+}
+// pilot hole for a display screw, cut after the standoff is joined to the plate
+module crow_pilot() {
+    translate([0, 0, fp_t + crow_standoff_h - crow_pilot_depth]) cylinder(d = crow_pilot_dia, h = crow_pilot_depth + 2 * eps);
 }
 
 module front_panel_installed() {
@@ -707,7 +739,7 @@ module front_panel_installed() {
 }
 
 // CrowPanel fit coupon: the panel's display region 1:1 (same plate, window,
-// chamfer, standoffs, insert pockets), printed the same way. Mount the board
+// chamfer, standoffs, pilot holes), printed the same way. Mount the board
 // on it before printing the full front panel.
 module crowpanel_test_coupon() {
     m = 6;
@@ -722,6 +754,7 @@ module crowpanel_test_coupon() {
                 translate([p[0], p[1], fp_t - eps]) crow_boss(crow_standoff_h + eps);
         }
         crow_window_cut(fp_t);
+        for (p = crow_holes_xz) translate([p[0], p[1], 0]) crow_pilot();
         // orientation mark: notch on the edge that faces the floor (connector edge)
         translate([(u0 + u1) / 2 - 3, v0 - eps, -eps]) cube([6, 2, fp_t + 2 * eps]);
     }
@@ -758,7 +791,7 @@ module lid_print_orientation() {
             cube([kp_window_x, kp_window_y, lid_t + kp_lid_boss_h + 2 * eps]);
         for (p = kp_screw_positions)
             translate([p[0], p[1], -eps])
-                cylinder(d = kp_screw_clear_dia, h = lid_t + kp_lid_boss_h + 2 * eps);
+                cylinder(d = kp_pilot_dia, h = lid_t + kp_lid_boss_h + 2 * eps);
         for (p = kp_screw_positions)
             translate([p[0], p[1], 0]) kp_tab_recess();
         for (dy = [-(kp_screw_spacing / 2 + kp_capscrew_offset), kp_screw_spacing / 2 + kp_capscrew_offset])
@@ -865,10 +898,31 @@ module kp_hole_skins(cx, cy) {
     if (kp_hole_skin > 0)
         for (s = [-1, 1]) {
             translate([cx, cy + s * kp_screw_spacing / 2, kp_ear_recess])
-                cylinder(d = kp_screw_clear_dia + 0.4, h = kp_hole_skin);
+                cylinder(d = kp_pilot_dia + 0.4, h = kp_hole_skin);
             translate([cx, cy + s * (kp_screw_spacing / 2 + kp_capscrew_offset), kp_ear_recess])
                 cylinder(d = kp_capscrew_clear_dia + 0.4, h = kp_hole_skin);
         }
+}
+
+// v13.2: pilot-hole coupon. Five 8 mm bosses, 10 mm tall on a 3 mm plate, with
+// 10 mm deep pilot holes of 2.5 / 2.6 / 2.7 / 2.8 / 2.9 mm (1-5 dimples), the
+// same as the lid-screw bosses. Drive an M3 screw into each: the right size
+// threads in firmly by hand with a screwdriver, holds when you pull, and does
+// not split or bulge the boss. The model uses 2.7 (M3) and 2.8 (KP200).
+pilot_coupon_dias = [2.5, 2.6, 2.7, 2.8, 2.9];
+module pilot_hole_coupon() {
+    pitch = 14;
+    n = len(pilot_coupon_dias);
+    difference() {
+        union() {
+            cube([n * pitch, 20, 3]);
+            for (i = [0 : n - 1]) translate([pitch / 2 + i * pitch, 12, 3 - eps]) cylinder(d = boss_outer_dia, h = 10 + eps);
+        }
+        for (i = [0 : n - 1]) {
+            translate([pitch / 2 + i * pitch, 12, 3]) cylinder(d = pilot_coupon_dias[i], h = 10 + eps);
+            for (k = [0 : i]) translate([pitch / 2 + i * pitch - 5 + k * 2.5, 3, 3 - 0.8]) cylinder(d = 1.6, h = 1, $fn = 16);
+        }
+    }
 }
 
 module kp200_test_coupon() {
@@ -888,7 +942,7 @@ module kp200_test_coupon() {
             cube([kp_window_x, kp_window_y, coupon_t + kp_lid_boss_h + 2 * eps]);
         for (dy = [-kp_screw_spacing / 2, kp_screw_spacing / 2])
             translate([cx, cy + dy, -eps])
-                cylinder(d = kp_screw_clear_dia, h = coupon_t + kp_lid_boss_h + 2 * eps);
+                cylinder(d = kp_pilot_dia, h = coupon_t + kp_lid_boss_h + 2 * eps);
         for (dy = [-kp_screw_spacing / 2, kp_screw_spacing / 2])
             translate([cx, cy + dy, 0]) kp_tab_recess();
         for (dy = [-(kp_screw_spacing / 2 + kp_capscrew_offset), kp_screw_spacing / 2 + kp_capscrew_offset])
@@ -1044,8 +1098,11 @@ keepouts = [
     ["usb_plug", [bx(crow_pcb_w / 2), crow_usb_cy - usb_plug_t / 2, crow_usb_cz - usb_plug_w / 2],
                  [box_w + 25, crow_usb_cy + usb_plug_t / 2, crow_usb_cz + usb_plug_w / 2]],
     // MAX6675 module on its saddle (longest common module, parts up to 14 mm tall)
-    ["max6675", [max_x0, max_y0 + (max_pad_w - max_wid) / 2, floor_t + max_pad_h + 0.05],
-                [max_x0 + max_len, max_y0 + (max_pad_w + max_wid) / 2, floor_t + max_pad_h + 14]],
+    // board and parts (and pins-up DuPont plugs) above the stand; pins-down plugs under the header end
+    ["max6675", [max_end_x - max_len, max_y0 + (max_pad_w - max_wid) / 2, max_board_z + 0.05],
+                [max_end_x, max_y0 + (max_pad_w + max_wid) / 2, max_board_z + 1.6 + max_dupont]],
+    ["max6675_plugs_below", [max_end_x - max_len, max_y0 + (max_pad_w - max_wid) / 2, max_board_z - max_dupont],
+                            [max_end_x - max_len_min + max_hdr_band + 1, max_y0 + (max_pad_w + max_wid) / 2, max_board_z]],
     // DROK meter body under the lid, and its terminal/wire zone below it
     ["drok_meter", [drok_center_x - drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d],
                    [drok_center_x + drok_body_l / 2, drok_center_y + drok_body_w / 2, shell_h]],
@@ -1062,11 +1119,7 @@ module component_keepouts() {
 //  Small helpers
 // ============================================================================
 module kp_lid_boss(h = 7) {
-    difference() {
-        cylinder(d = kp_lid_boss_dia, h = h);
-        translate([0, 0, h - kp_insert_depth + eps])
-            cylinder(d = kp_insert_dia, h = kp_insert_depth + eps);
-    }
+    cylinder(d = kp_lid_boss_dia, h = h);   // the pilot hole is cut through it with the lid's holes
 }
 
 

@@ -2,7 +2,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
 <rect width="1800" height="2075" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 3 of 3 — Where everything sits (to scale) and how to get at it</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.1, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.2, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
 <text x="70" y="136" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">A. Top view, lid removed (parts that hang from the lid are dashed)</text>
 <rect x="70.0" y="150.0" width="1214.3999999999999" height="924.0" rx="6" fill="#f3f5f7" stroke="#333" stroke-width="3"/>
 <rect x="89.8" y="169.8" width="1174.8" height="884.4" rx="3" fill="#ffffff" stroke="#999" stroke-width="1"/>
@@ -39,9 +39,9 @@
 <text x="1160.6499999999999" y="300.6" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#fff">socket</text>
 <rect x="93.75999999999996" y="536.76" width="105.6" height="277.19999999999993" rx="3" fill="#1c3f6e" stroke="#0d2240" stroke-width="2"/>
 <text x="150.55999999999995" y="675.3599999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff" transform="rotate(-90 150.55999999999995 675.3599999999999)">Shelly 1PM</text>
-<rect x="182.2" y="852.9" width="224.39999999999998" height="124.07999999999997" rx="3" fill="#cfd8e3" stroke="#555" stroke-width="1"/>
-<rect x="192.1" y="862.14" width="214.5" height="105.6" rx="3" fill="#1b4fa0" stroke="#0d2a59" stroke-width="2"/>
-<text x="299.35" y="918.9399999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">MAX6675</text>
+<rect x="188.8" y="862.14" width="214.5" height="105.6" rx="3" fill="#1b4fa0" stroke="#0d2a59" stroke-width="2"/>
+<text x="296.04999999999995" y="918.9399999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">MAX6675</text>
+<rect x="241.6" y="852.9" width="66.0" height="124.07999999999997" rx="3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-dasharray="4,3"/>
 <rect x="98.05" y="979.9499999999999" width="565.62" height="47.19000000000003" rx="3" fill="#12233a" stroke="#0a1322" stroke-width="2"/>
 <text x="380.85999999999996" y="1007.5449999999998" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#fff">CrowPanel on the front panel</text>
 <circle cx="1234.8999999999999" cy="1023.1800000000001" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
@@ -135,9 +135,9 @@
 <text x="1330" y="784" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  boss behind it is clear of its way in.</text>
 <text x="1330" y="803" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="822" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">MAX6675</text>
-<text x="1330" y="841" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Lay a cable tie under the saddle's bar first, set the</text>
-<text x="1330" y="860" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  board on the two pads, then close the tie over it.</text>
-<text x="1330" y="879" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  Fits boards 25 to 32.5 mm long, up to 16 mm wide.</text>
+<text x="1330" y="841" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• On a 24 mm stand: tie through the pad's tunnel,</text>
+<text x="1330" y="860" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  terminals toward the left wall, header end free</text>
+<text x="1330" y="879" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  (DuPont plugs below or above). 25-32.5 x 16 mm.</text>
 <text x="1330" y="898" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="917" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Display</text>
 <text x="1330" y="936" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Four standoffs on the back of the front panel,</text>
@@ -219,9 +219,10 @@
 <text x="1167.1" y="1235.1399999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#444">KP200 faceplate, 129 long</text>
 <rect x="995.38" y="1273.3" width="12.72" height="42.4" rx="2" fill="#f5c16c" stroke="#a86a00" stroke-width="1.2"/>
 <rect x="1573.6100000000001" y="1273.3" width="12.719999999999954" height="42.4" rx="2" fill="#f5c16c" stroke="#a86a00" stroke-width="1.2"/>
-<rect x="1493.05" y="1660.2" width="99.63999999999999" height="21.2" rx="2" fill="#cfd8e3" stroke="#555" stroke-width="1"/>
-<rect x="1500.47" y="1586.0" width="84.8" height="73.93499999999999" rx="2" fill="#1b4fa0" stroke="#0d2a59" stroke-width="1.5"/>
-<text x="1542.87" y="1631.05" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">MAX</text>
+<rect x="1493.05" y="1543.335" width="99.63999999999999" height="138.065" rx="2" fill="#cfd8e3" stroke="#555" stroke-width="1"/>
+<rect x="1500.47" y="1511.535" width="84.8" height="42.39999999999998" rx="2" fill="#1b4fa0" stroke="#0d2a59" stroke-width="1.5"/>
+<text x="1542.87" y="1540.685" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">MAX</text>
+<text x="1542.87" y="1623.1" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">stand</text>
 <rect x="1595.075" y="1315.7" width="29.41500000000006" height="286.2" rx="2" fill="#31486b" stroke="#0a1322" stroke-width="1" stroke-dasharray="3,3" fill-opacity="0.45"/>
 <rect x="1624.49" y="1315.7" width="8.47999999999997" height="286.2" rx="2" fill="#12233a" stroke="#0a1322" stroke-width="1.5"/>
 <rect x="1632.97" y="1326.3" width="18.55" height="265.0" rx="2" fill="#8fb8e8" stroke="#0a1322" stroke-width="1"/>
