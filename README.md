@@ -8,7 +8,7 @@ This is a custom-built, cost-conscious reflow toaster oven controller for solder
 
 The controller is housed in a standalone, 3D-printed bench enclosure next to the toaster oven. The touchscreen sits in **landscape on the front panel** (the long side). A panel meter in the lid shows what the oven is drawing.
 
-**Current version: v13.0** (compact enclosure, wiring sheets and firmware all in this repo).
+**Current version: v13.2** (compact enclosure, wiring sheets and firmware all in this repo).
 
 | If you want to… | Go to |
 | :--- | :--- |
@@ -38,7 +38,7 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 | **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, both boards). The first real compile is in the Arduino IDE |
 | **Shelly supervisor script** | 🟡 Written and PC-tested, not yet installed | `firmware/shelly/reflow_supervisor.js`: max on-time, over-temperature, power-while-idle, and a 5-minute lockout after any trip |
 | **Metering** | 🟡 Designed in | DROK AC multimeter ([B0B3WVG2V9](https://www.amazon.com/dp/B0B3WVG2V9)) snaps into the lid; its split-core CT goes on the oven hot wire |
-| **Enclosure** | 🟡 v13.0 modelled and checked, print pending | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test and probe-ray test (see [Slicer Configurations](#slicer-configurations)) |
+| **Enclosure** | 🟡 v13.2 modelled and checked, print pending | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test and probe-ray test (see [Slicer Configurations](#slicer-configurations)) |
 | **Wiring documentation** | ✅ Done | Three illustrated sheets with tagged wires and wire lists |
 
 **Carried forward from the CYD era (validated on the CYD):** resistive touch UI, MAX6675 reading with a live graph, SSR switching at 3.3 V drive.
@@ -142,7 +142,9 @@ CYD-ReFlow-Oven/
 │   │   ├── reflow-wiring-low-voltage.*             #    Sheet 2: display, sensor, SSR drive, USB, Wi-Fi link, D1–D7
 │   │   ├── reflow-layout-clearances.*              #    Sheet 3: to-scale layout, clearances, service access
 │   │   └── reflow-wiring-all-sheets.pdf            #    All three, for printing
-│   ├── VERIFY-v13_0.txt                            # Output of tools/verify_enclosure.py for v13.0
+│   ├── VERIFY-v13_2.txt                            # Output of tools/verify_enclosure.py for v13.2 (current)
+│   ├── VERIFY-v13_1.txt                            # Same, for v13.1
+│   ├── VERIFY-v13_0.txt                            # Same, for v13.0
 │   └── DESIGN-REVIEW-2026-10.md                    # Design re-review (Oct 2026) + v11, v12 and v13 updates
 ├── tools/
 │   ├── verify_enclosure.py                         # Mesh health, supports, slicer-warning rule, interference, probe rays, real-board fit
