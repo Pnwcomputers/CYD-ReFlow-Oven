@@ -2,7 +2,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
 <rect width="1800" height="2075" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 3 of 3 — Where everything sits (to scale) and how to get at it</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.2, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.3, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
 <text x="70" y="136" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">A. Top view, lid removed (parts that hang from the lid are dashed)</text>
 <rect x="70.0" y="150.0" width="1214.3999999999999" height="924.0" rx="6" fill="#f3f5f7" stroke="#333" stroke-width="3"/>
 <rect x="89.8" y="169.8" width="1174.8" height="884.4" rx="3" fill="#ffffff" stroke="#999" stroke-width="1"/>
@@ -42,8 +42,8 @@
 <rect x="188.8" y="862.14" width="214.5" height="105.6" rx="3" fill="#1b4fa0" stroke="#0d2a59" stroke-width="2"/>
 <text x="296.04999999999995" y="918.9399999999999" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">MAX6675</text>
 <rect x="241.6" y="852.9" width="66.0" height="124.07999999999997" rx="3" fill="none" stroke="#cfd8e3" stroke-width="2" stroke-dasharray="4,3"/>
-<rect x="98.05" y="979.9499999999999" width="565.62" height="47.19000000000003" rx="3" fill="#12233a" stroke="#0a1322" stroke-width="2"/>
-<text x="380.85999999999996" y="1007.5449999999998" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#fff">CrowPanel on the front panel</text>
+<rect x="94.75" y="979.9499999999999" width="567.6" height="47.19000000000003" rx="3" fill="#12233a" stroke="#0a1322" stroke-width="2"/>
+<text x="378.55" y="1007.5449999999998" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#fff">NM-CYD-C5 on the front panel</text>
 <circle cx="1234.8999999999999" cy="1023.1800000000001" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
 <circle cx="1234.8999999999999" cy="1023.1800000000001" r="10.56" fill="#fff" stroke="#555" stroke-width="1"/>
 <circle cx="733.3" cy="1023.1800000000001" r="26.4" fill="#dfe4ea" stroke="#555" stroke-width="1.5"/>
@@ -103,7 +103,7 @@
 <text x="1330" y="150" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111">What the dotted wire runs are</text>
 <text x="1330" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Black: inlet → Wagos · Shelly O → SSR 1 (along the floor,</text>
 <text x="1330" y="190" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  behind the SSR) · SSR 2 → CT → oven socket hot.</text>
-<text x="1330" y="208" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Blue: SSR 3 / 4 → slot in the pocket wall → J7 ·</text>
+<text x="1330" y="208" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Blue: SSR 3 / 4 → slot in the pocket wall → P1 ·</text>
 <text x="1330" y="226" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  thermocouple → hole in the left side wall → MAX6675.</text>
 <text x="1330" y="244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange bars: ribs on the underside of the lid.</text>
 <text x="1330" y="262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Green outlines on the floor: cable-tie anchors.</text>
@@ -141,7 +141,7 @@
 <text x="1330" y="898" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="917" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Display</text>
 <text x="1330" y="936" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Four standoffs on the back of the front panel,</text>
-<text x="1330" y="955" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  connectors down, USB-C toward the left side wall.</text>
+<text x="1330" y="955" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  CN1 / P1 edge up, USB-C toward the left side wall.</text>
 <rect x="1320" y="314" width="5" height="19" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 <rect x="1320" y="447" width="5" height="19" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 <rect x="1320" y="542" width="5" height="19" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
@@ -223,9 +223,9 @@
 <rect x="1500.47" y="1511.535" width="84.8" height="42.39999999999998" rx="2" fill="#1b4fa0" stroke="#0d2a59" stroke-width="1.5"/>
 <text x="1542.87" y="1540.685" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#fff">MAX</text>
 <text x="1542.87" y="1623.1" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">stand</text>
-<rect x="1595.075" y="1315.7" width="29.41500000000006" height="286.2" rx="2" fill="#31486b" stroke="#0a1322" stroke-width="1" stroke-dasharray="3,3" fill-opacity="0.45"/>
-<rect x="1624.49" y="1315.7" width="8.47999999999997" height="286.2" rx="2" fill="#12233a" stroke="#0a1322" stroke-width="1.5"/>
-<rect x="1632.97" y="1326.3" width="18.55" height="265.0" rx="2" fill="#8fb8e8" stroke="#0a1322" stroke-width="1"/>
+<rect x="1595.075" y="1342.2" width="29.41500000000006" height="265.0" rx="2" fill="#31486b" stroke="#0a1322" stroke-width="1" stroke-dasharray="3,3" fill-opacity="0.45"/>
+<rect x="1624.49" y="1342.2" width="8.47999999999997" height="265.0" rx="2" fill="#12233a" stroke="#0a1322" stroke-width="1.5"/>
+<rect x="1632.97" y="1342.2" width="18.55" height="265.0" rx="2" fill="#8fb8e8" stroke="#0a1322" stroke-width="1"/>
 <text x="1527.5" y="1464.1" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f5fa8">display</text>
 <text x="1527.5" y="1485.3" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#1f5fa8">pocket</text>
 <text x="1527.5" y="1506.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1f5fa8">3.3 / 5 V</text>
@@ -274,7 +274,7 @@
 <text x="620" y="1855.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  lid can lie on its back beside the box, still connected.</text>
 <text x="620" y="1874.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Front panel: 6 screws. With the lid on, swing the bottom edge out,</text>
 <text x="620" y="1894.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  then lower the panel out of the lid's bead. Refit top edge first.</text>
-<text x="620" y="1913.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Display and Grove cables: on the front panel, in the pocket.</text>
+<text x="620" y="1913.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Display and its two cables: on the front panel, in the pocket.</text>
 <text x="620" y="1933.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Nothing stands on the floor between the parts: the lid bosses hang</text>
 <text x="620" y="1952.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  from the walls, so a wire can be laid in from above anywhere.</text>
 <text x="620" y="1972.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Shelly, Wagos, inlet and socket terminals: lid off, all from above.</text>
@@ -287,8 +287,8 @@
 <text x="1210" y="1913.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  'floating cantilever' warning, no overlap between parts or</text>
 <text x="1210" y="1933.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  with a component, no straight probe path through any slot</text>
 <text x="1210" y="1952.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  to a live terminal.</text>
-<text x="1210" y="1972.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• The CrowPanel, inlet, socket, KP200 and meter coupons from</text>
-<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  v12 are unchanged and still valid.</text>
+<text x="1210" y="1972.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Inlet, socket, KP200 and meter coupons from v12 still hold;</text>
+<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the display coupon is new in v13.3 (NM-CYD-C5).</text>
 <rect x="610" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 <rect x="1200" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 </svg>

@@ -34,10 +34,10 @@ Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that
 
 ## What it does not check
 
-* **That the sketch compiles for an ESP32.** The Arduino core, TFT_eSPI, Wi-Fi and HTTP are replaced by the small stand-ins in `stubs/`, which only promise that the calls the sketch makes exist. The first real compile is in the Arduino IDE.
+* **That the sketch compiles for an ESP32.** The Arduino core, TFT_eSPI, LovyanGFX, Wi-Fi and HTTP are replaced by the small stand-ins in `stubs/`, which only promise that the calls the sketch makes exist. Compile it for the board separately (the firmware README has the IDE settings).
 * **The real oven.** The oven in `stubs/sim.h` is a guess (1150 W into a thermal mass with a lagging element). The peak temperatures it prints are there to catch a change in the control loop, not to predict your oven. Tune on real runs.
 * **The real Shelly.** The test Shelly answers the way Shelly's Gen2+ API documentation says (`Switch.Set`, `Switch.GetStatus`, `KVS.Set`). The lamp test in the build guide is where that meets the real device.
-* **Two cores.** The Shelly task and the control loop run in turns here, not at the same time.
+* **Real task timing.** The Shelly task and the control loop run in turns here. On the CrowPanel and Freenove they run on two cores; on the single-core ESP32-C5 they are time-sliced, closer to this test.
 
 ## Files
 
@@ -46,5 +46,5 @@ Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that
 | `run.sh` | Builds and runs everything |
 | `host_test.cpp` | The scenarios |
 | `stubs/sim.h` | The simulated clock, pins, thermocouple chip, oven and Shelly |
-| `stubs/*.h` | Stand-ins for the Arduino, TFT_eSPI, Wi-Fi, HTTP and flash-storage headers |
+| `stubs/*.h` | Stand-ins for the Arduino, TFT_eSPI, LovyanGFX, Wi-Fi, HTTP and flash-storage headers |
 | `shelly_script_test.js` | Runs `../shelly/reflow_supervisor.js` against a stand-in for the Shelly scripting API |
