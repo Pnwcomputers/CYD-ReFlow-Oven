@@ -1,10 +1,10 @@
-# 🌡️ DIY ESP32 Reflow Oven Controller (CrowPanel 2.8)
+# 🌡️ DIY ESP32 Reflow Oven Controller (NM-CYD-C5 2.8")
 
 > **⚠️ SAFETY WARNING:** This project involves mains AC voltage, appliance modification, and high heat. Incorrect wiring can cause electric shock, fire, equipment damage, or severe injury. Do not attempt this unless you are experienced and comfortable working with mains AC wiring. Always verify wiring with a meter, confirm current ratings, use proper strain relief, bond ground correctly, and never leave the oven unattended while operating.
 
 ## 📖 Overview
 
-This is a custom-built, cost-conscious reflow toaster oven controller for soldering Surface Mount Technology (SMT) printed circuit boards. It is a lower-cost alternative to reference designs like the [Adafruit EZ Make Oven](https://learn.adafruit.com/ez-make-oven/overview). It started on the "Cheap Yellow Display" (CYD, ESP32-2432S028R). **From v12 it uses the [Elecrow CrowPanel 2.8" ESP32 HMI](https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html)**, a CYD-class board that exposes enough I/O on keyed connectors to wire everything with **cables only, with no board modifications**. Elecrow sells the same board on Amazon as the "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack ([B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK)).
+This is a custom-built, cost-conscious reflow toaster oven controller for soldering Surface Mount Technology (SMT) printed circuit boards. It is a lower-cost alternative to reference designs like the [Adafruit EZ Make Oven](https://learn.adafruit.com/ez-make-oven/overview). It started on the "Cheap Yellow Display" (CYD, ESP32-2432S028R). v12 moved to the Elecrow CrowPanel 2.8; the Amazon "NerdMiner 2.8" pack bought for it ([B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK)) arrived as **[RockBase NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5)** boards (ESP32-C5, CYD footprint), and from v13.3 the enclosure, pin map, wiring and firmware are for that board. It too exposes enough I/O on keyed connectors to wire everything with **cables only, with no board modifications**. The CrowPanel stays supported in the firmware.
 
 The controller is housed in a standalone, 3D-printed bench enclosure next to the toaster oven. The touchscreen sits in **landscape on the front panel** (the long side). A panel meter in the lid shows what the oven is drawing.
 
@@ -32,10 +32,10 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 
 | Area | State | Notes |
 | :--- | :--- | :--- |
-| **Controller board** | 🔴 Board changed | The Amazon "NerdMiner 2.8" 2-pack (2026-11) arrived as RockBase **NM-CYD-C5** boards (ESP32-C5, CYD footprint), not the Elecrow CrowPanel 2.8 this repo was written for. v13.3 refits the enclosure to it from RockBase's STEP model. **The pin map, wiring sheets and firmware below are still for the CrowPanel and are being redone: don't wire the display yet** |
+| **Controller board** | 🟡 Ported, not yet on the bench | The Amazon "NerdMiner 2.8" 2-pack (2026-11) arrived as RockBase **NM-CYD-C5** boards (ESP32-C5, CYD footprint), not the Elecrow CrowPanel 2.8 this repo was written for. v13.3 refits the enclosure to it; the pin map, wiring sheets, firmware and bench test are now for it too (CN1 + P1, two 1.25 mm cables). Screen orientation and colours are to be confirmed on the bench |
 | **AC distribution** | ✅ Validated | Inlet → Shelly → KP200 branch energized and confirmed on the earlier build. Shelly joins Wi-Fi and reports metering; the KP200 powers the display through a USB adapter |
 | **Oven load path** | ⬜ Not yet wired | Shelly `O` → SSR → CT clamp → oven socket |
-| **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, both boards). The first real compile is in the Arduino IDE |
+| **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. Compiles with the real ESP32-C5 toolchain (no warnings). The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, each of the three boards) |
 | **Shelly supervisor script** | 🟡 Written and PC-tested, not yet installed | `firmware/shelly/reflow_supervisor.js`: max on-time, over-temperature, power-while-idle, and a 5-minute lockout after any trip |
 | **Metering** | 🟡 Designed in | DROK AC multimeter ([B0B3WVG2V9](https://www.amazon.com/dp/B0B3WVG2V9)) snaps into the lid; its split-core CT goes on the oven hot wire |
 | **Enclosure** | 🟡 v13.2 modelled and checked, print pending | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test and probe-ray test (see [Slicer Configurations](#slicer-configurations)) |
@@ -59,10 +59,10 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 | :--- | :--- | :--- |
 | **Microcontroller / UI** | **As delivered: [RockBase NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5)** (ESP32-C5, 2.8" ST7789 / XPT2046 touch, PCB 86 × 50, holes 78 × 42; the enclosure is drawn for this board from v13.3). Originally specified: [Elecrow CrowPanel 2.8" ESP32 HMI](https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html) (ESP32-WROOM-32-N4, ILI9341V, resistive touch). On Amazon: Elecrow "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack, [B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK) | Replaces the CYD in v12. Mounts on the front panel; its acrylic case is **not** used. **Not** the CrowPanel *Advance*, which is a different board. If it arrives running mining firmware, flashing the reflow sketch replaces it |
 | **Backup board (optional)** | Freenove ESP32-S3 Display 3.5" (FNK0104N) | Supported by the firmware (`BOARD_FREENOVE_S3_35`); different pins, SSR active-high, and it needs its own front panel. See the [firmware README](firmware/reflow_controller/README.md) |
-| **Cables to the display** | 3 × Grove / HY2.0-4P to female DuPont, ≥ 20 cm | One each for J7, J6 and J10. One end of the SSR cable is cut and stripped. Elecrow's retail kit includes one cable; check what your pack includes |
-| **USB cable + adapter** | USB-A to USB-C + 5 V USB adapter in the KP200 | The plug enters through the right-wall slot (15 × 9 mm); its overmold must be ≤ 13.5 × 7.5 mm |
+| **Cables to the display** | 2 × 1.25 mm 4-pin ("Micro JST MX1.25", the CYD cable) to female DuPont, ≥ 20 cm | One for CN1, one for P1. The P1 cable's pins 3 and 4 are cut and stripped for the SSR. Original CYDs (ESP32-2432S028R) usually come with one; otherwise search Amazon for "JST 1.25 4 pin to dupont". **Grove cables do not fit** (2.0 mm pitch) |
+| **USB cable + adapter** | USB-A to USB-C + 5 V USB adapter in the KP200 | The plug enters through the left-wall slot (15 × 9 mm); its overmold must be ≤ 13.5 × 7.5 mm |
 | **Toaster Oven** | [Black & Decker TO1313SBD](https://a.co/d/00ZCCpC5) | 1150 W @ 120 V = **9.6 A continuous** |
-| **Thermocouple Amp** | [MAX6675 Module + K-Type Thermocouple Probe](https://a.co/d/0htQOedm) | Runs from the CrowPanel's 3.3 V (MAX6675 supply range 3.0–5.5 V) |
+| **Thermocouple Amp** | [MAX6675 Module + K-Type Thermocouple Probe](https://a.co/d/0htQOedm) | Runs from the board's 3.3 V on CN1 (MAX6675 supply range 3.0–5.5 V) |
 | **Solid State Relay** | [Inkbird SSR-40DA + Aluminum Heatsink](https://a.co/d/078ydj3f) | Input 3–32 VDC per the listing. Wired with **bare wire under the clamp plates** (no lugs) |
 | **Smart Master Relay** | [Shelly 1PM Gen4](https://a.co/d/01A2Ngha) (`S4SW-001P16EU`) | 16 A resistive, power metering, in the oven's hot path |
 | **Panel Meter** | [DROK AC multimeter, 50–300 V, 0–100 A, with split-core ("open") current transformer](https://www.amazon.com/dp/B0B3WVG2V9) | Snaps into the lid. Measured: face 76.5 × 48 mm, body 73.4 × 45 mm, 21.5 mm deep. Voltage leads from the hot and neutral Wagos; CT around the oven hot wire |
@@ -118,7 +118,7 @@ CYD-ReFlow-Oven/
 │   ├── legacy-v11_0/                               # v11 230 mm box (CYD on the lid)
 │   └── legacy-v10_3/
 ├── firmware/
-│   ├── bench_test/bench_test.ino                   # CrowPanel bench test: SSR drive + MAX6675 over USB serial
+│   ├── bench_test/bench_test.ino                   # Bench test: SSR drive + MAX6675 over USB serial, screen check (NM-CYD-C5 or CrowPanel)
 │   ├── reflow_controller/                          # ✅ Reflow firmware
 │   │   ├── reflow_controller.ino                   #    State machine, PID, slow-PWM SSR, safety, UI, Shelly task
 │   │   ├── config.h                                #    Board choice, pins, PID gains, limits
@@ -126,7 +126,7 @@ CYD-ReFlow-Oven/
 │   │   ├── profiles.h                              #    Reflow profiles
 │   │   ├── types.h                                 #    Structs and enums (in a header so the Arduino IDE compiles them first)
 │   │   ├── board.h                                 #    Display and touch for each supported board
-│   │   ├── User_Setup_CrowPanel28.h                #    TFT_eSPI setup for the CrowPanel 2.8
+│   │   ├── User_Setup_CrowPanel28.h                #    TFT_eSPI setup for the CrowPanel 2.8 (not needed for the NM-CYD-C5)
 │   │   └── README.md                               #    Setup, run flow, aborts, bench order, tuning
 │   ├── shelly/reflow_supervisor.js                 # Supervisor script that runs on the Shelly itself
 │   └── host_test/                                  # ✅ Runs the real firmware on a PC against a simulated oven and Shelly
@@ -189,7 +189,7 @@ The line splits at the hot Wago. The oven path is switched twice; the accessory 
                             ↓                       ↓
                  [DROK CT clamp on this wire]  bottom socket
                             ↓                       ↓
-          [NEMA 5-15R socket, right side wall] [USB adapter] → USB-C → CrowPanel
+          [NEMA 5-15R socket, right side wall] [USB adapter] → USB-C → NM-CYD-C5
                             ↓                  (cable enters the left side wall)
           [Black & Decker Toaster Oven]
 ```
@@ -203,8 +203,8 @@ The line splits at the hot Wago. The oven path is switched twice; the accessory 
 ### Signal Flow
 
 ```text
-K thermocouple → MAX6675 → ESP32 (profile + PID) → IO32 pulls low → SSR input → oven heats
- (in the oven)   (°C every   (CrowPanel 2.8)        (2 s slow-PWM)   (LED on)
+K thermocouple → MAX6675 → ESP32-C5 (profile + PID) → IO26 drives high → SSR input → oven heats
+ (in the oven)   (°C every   (NM-CYD-C5)             (2 s slow-PWM)     (LED on)
                   250 ms)          │
                                    └─ Wi-Fi, every 15 s: "stay on for 30 s" → Shelly relay
                                                           (pings stop → relay opens by itself)
@@ -301,42 +301,39 @@ Three illustrated sheets in [`docs/wiring/`](docs/wiring/) (SVG, PNG, and one [P
 
 *Generated by `tools/make_wiring_diagrams.py` and `tools/render_diagrams.js`. Step-by-step build: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).*
 
-### Pin Configuration Mapping (CrowPanel 2.8, cables only)
+### Pin Configuration Mapping (NM-CYD-C5, cables only)
 
-> **Out of date for the boards actually delivered (NM-CYD-C5).** This section is for the Elecrow CrowPanel 2.8 and is being redone.
+**Source:** RockBase's schematic `SCH_NM-CYD-C5-v1.0.pdf` and pinout in [RockBase-lab/NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5) (`Documention/2-sch`). Everything goes on the two 1.25 mm 4-pin connectors on the board's long edge, **CN1** and **P1**, which face up in the enclosure. Nothing on the board is modified.
 
-**Source:** Elecrow's Eagle schematics in [Elecrow-RD/CrowPanel-2.8-ESP32-HMI-320x240](https://github.com/Elecrow-RD/CrowPanel-2.8-ESP32-HMI-320x240) (`Eagle_SCH&PCB`, revisions V1.0, V2.0 and V2.1). The three expansion connectors, their pin order and their pull-ups are identical in all three revisions. All three connectors carry **3.3 V**, not 5 V.
-
-| Connector (silkscreen) | Pin 1 | Pin 2 | Pin 3 | Pin 4 | On-board pull-ups |
+| Connector | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **J7 `GPIO_D`** | IO25 | IO32 | 3V3 | GND | **1 kΩ to 3.3 V on IO25 (R18) and IO32 (R1)** |
-| **J6 `IIC`** | IO21 (SCL) | IO22 (SDA) | 3V3 | GND | **1 kΩ to 3.3 V on both (R26, R27)** |
-| **J10 `UART1`** | IO16 (RX2) | IO17 (TX2) | 3V3 | GND | none |
+| **CN1** | 3.3 V | IO9 (SDA) | IO8 (SCL) | GND | I2C bus of the on-board AHT20 sensor: 4.7 kΩ pull-ups on IO8 and IO9 (R32, R33), plus 10 kΩ on IO9 (R18) |
+| **P1** | IO4 | IO8 | IO26 | GND | IO8 is the **same pin** as CN1 pin 3. IO26 also feeds the on-board speaker amplifier (`SPEAK_IN`). No power pin |
+| *P5 (not used)* | 5 V | IO4 (LP_RX) | IO5 (LP_TX) | GND | Beside the USB ports, on the short edge |
 
-Pin 1 is the end marked with the triangle on the connector symbol. On-board peripherals use IO12/13/14/15/2 (display), IO33 (touch CS), IO36 (touch IRQ), IO27 (backlight), IO18/19/23/5 (microSD, its own bus), IO26 (speaker amplifier), and IO1/IO3 (USB serial).
+On-board peripherals use IO6 / IO7 / IO2 (shared SPI bus: display, touch and microSD), IO23 (display CS), IO24 (display DC), IO25 (backlight), IO1 (touch CS), IO10 (microSD CS), IO27 (RGB LED), IO28 (BOOT button), IO11 / IO12 (UART0 to the CH340 USB-UART port) and IO13 / IO14 (the native USB port).
 
-| Function | ESP32 GPIO | Wire | Why this pin |
+| Function | ESP32-C5 GPIO | Wire | Why this pin |
 | :--- | :--- | :--- | :--- |
-| **SSR drive (active-low)** | **IO32** | J7 pin 2 → SSR `T4` (−) | The 1 kΩ pull-up holds it high whenever the ESP32 isn't driving it (reset, boot, flashing, crash with the pin released), so the SSR sees 0 V |
-| **SSR supply** | 3V3 | J7 pin 3 → SSR `T3` (+) | |
-| **MAX6675 CS** | **IO21** | J6 pin 1 | Pull-up keeps the MAX6675 deselected during boot |
-| **MAX6675 SCK** | **IO22** | J6 pin 2 | Bit-banged; firmware drives it, so the pull-up is harmless |
-| **MAX6675 VCC / GND** | 3V3 / GND | J6 pin 3 / pin 4 | |
-| **MAX6675 SO** | **IO16** | J10 pin 1 | No pull-up here. The MAX6675's output is specified at 1.6 mA sink; a 1 kΩ pull-up would ask it for 3.3 mA |
-| *Unused* | IO25, IO17 | J7 pin 1 & 4, J10 pins 2–4 | Insulate the loose DuPont ends |
+| **SSR drive (active-high)** | **IO26** | P1 pin 3 → SSR `T3` (+) | No pull-up or pull-down and not a strap in normal boot: through reset, boot, flashing and a crash-reset the pin floats and the SSR input holds it at 0 V, so the SSR is off |
+| **SSR return** | GND | P1 pin 4 → SSR `T4` (−) | |
+| **MAX6675 SCK** | **IO4** | P1 pin 1 | Bit-banged. Weak pull-up at reset is harmless: CS is high then |
+| **MAX6675 CS** | **IO8** | CN1 pin 3 | The board's 4.7 kΩ pull-up keeps the MAX6675 deselected during boot |
+| **MAX6675 SO** | **IO9** | CN1 pin 2 | Pull-ups total 3.2 kΩ: about 1 mA for the MAX6675 to sink (it is specified at 1.6 mA) |
+| **MAX6675 VCC / GND** | 3.3 V / GND | CN1 pin 1 / pin 4 | |
+| *Unused* | IO8 | P1 pin 2 | Duplicate of CN1 pin 3: insulate the loose end |
 
-> 🛑 **Never connect the SSR's `T4` to GND (J7 pin 4).** With `T3` on 3.3 V that would turn the SSR on whenever the board is powered. The Shelly would still be the backstop, but the controller would have lost control of the heat.
+**Sharing the AHT20's bus.** CS sits on the sensor's clock line (IO8) and SO on its data line (IO9). The MAX6675 only drives SO while CS is low, which is while the sensor sees its clock held low, so the data line never falls while the clock is high. That is the I2C start condition, so the AHT20 is never addressed and never drives the line. Don't swap the MAX6675 wires between CN1 and P1: other arrangements can make start conditions.
 
-**Drive margin.** The ESP32-WROOM-32 sinks 28 mA at 0.495 V (Espressif datasheet). The on-board pull-up adds 3.3 mA while the SSR is on. Inkbird does not publish the SSR's input current; generic SSR-DA datasheets give 3–25 mA across the full 3–32 V range, so at 3.3 V it should be well inside the limit. Measure it on the bench (below).
+> 🛑 **The SSR is active-high on this board**, the opposite of the CrowPanel: `T3` (+) on IO26, `T4` (−) on GND. Leave the board's speaker connector empty: IO26 also feeds the amplifier, and a speaker would click with every SSR pulse.
 
-**Bench checks when the CrowPanel arrives** (USB power only, no mains):
-1. Note the PCB revision on the silkscreen, and confirm the three connectors carry the names above (`GPIO_D`, `IIC`, `UART1`).
-2. With nothing plugged into the expansion connectors, meter J7 pin 3 → pin 4: 3.3 V. J7 pin 2 → pin 4 should also read 3.3 V (pull-up) while firmware leaves IO32 alone.
-3. Wire only the SSR (J7 pins 2 and 3) and flash `firmware/bench_test/bench_test.ino` (commands `1`, `0`, `t`, `s` over USB serial): the SSR's LED lights on `ssrOn()`. With it on, meter across `T3`–`T4` (expect ≥ 3.0 V, the SSR's minimum) and the input current in series (expect well under 24 mA).
-4. Power-cycle and press RESET a few times while watching the SSR LED: it must stay off.
-5. Fit the board on the CrowPanel coupon (window and glass gap), and check the USB-C cable's overmold fits the 15 × 9 mm slot.
+**Drive margin.** The ESP32-C5 sources 40 mA at ≥ 2.64 V with the strongest drive setting (Espressif datasheet, table 5-4), which the firmware sets on the SSR pin. Inkbird does not publish the SSR's input current; generic SSR-DA inputs draw a few mA at 3.3 V, which leaves the pin above 3.1 V. The SSR's minimum is 3.0 V, so measure it on the bench (below). If `T3`–`T4` reads under 3.0 V with the SSR on, stop: the SSR then needs a transistor stage from P5's 5 V.
 
-**Pocket crossing.** One closed slot (`ctrl_slot`, 6 × 18 mm, 9 mm above the floor) in the display pocket's rear wall, at the end nearest the SSR's DC terminals, for the J7 SSR pair only. Thread the cable's bare ends through from the pocket side. Low-voltage wiring never runs in the mains bay otherwise. USB and the thermocouple enter the pocket from outside.
+**Bench checks** (USB power only, no mains): [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md) section 3. In short: meter CN1 pin 1 → pin 4 (3.3 V); flash `firmware/bench_test/bench_test.ino`; check the screen's colour bars; the SSR LED lights on `1` with ≥ 3.0 V across `T3`–`T4`, and stays off through power-up, RESET and flashing; the thermocouple reads room temperature.
+
+**Pocket crossing.** One closed slot (`ctrl_slot`, 6 × 18 mm, 9 mm above the floor) in the display pocket's rear wall, at the end nearest the SSR's DC terminals, for the SSR pair (P1 pins 3 and 4) only. Thread the bare ends through from the pocket side. Low-voltage wiring never runs in the mains bay otherwise. USB and the thermocouple enter the pocket from outside.
+
+The CrowPanel 2.8 is still supported by the firmware (`BOARD_CROWPANEL_28`); its pin map (J7 / J6 / J10, SSR active-low on IO32) is in the [firmware README](firmware/reflow_controller/README.md).
 
 ---
 
@@ -344,13 +341,13 @@ Pin 1 is the end marked with the triangle on the connector symbol. On-board peri
 
 ### Reflow controller (`firmware/reflow_controller/`)
 
-> ⚠️ **Not yet run on hardware.** The sketch runs on a PC against a simulated oven, thermocouple chip and Shelly ([`firmware/host_test/`](firmware/host_test/README.md), 27 scenarios for each supported board). That tests the logic, not the hardware: the Arduino core, the display library and the real Shelly are stand-ins there. The first real compile is in the Arduino IDE, and the first runs belong on the bench with a lamp as the load.
+> ⚠️ **Not yet run on hardware.** It compiles with the real ESP32 toolchain (Arduino-ESP32 3.3.13 and 4.0.0 for the NM-CYD-C5, 3.3.13 for the CrowPanel, no warnings), and the sketch runs on a PC against a simulated oven, thermocouple chip and Shelly ([`firmware/host_test/`](firmware/host_test/README.md), 27 scenarios for each supported board). That tests the logic, not the hardware: the display, touch and the real Shelly are untested until the first runs, which belong on the bench with a lamp as the load.
 
 Setup, in short (the [firmware README](firmware/reflow_controller/README.md) has every step):
 
-1. Arduino IDE, Boards Manager: **esp32 by Espressif, 3.x**. Board: **ESP32 Dev Module**. Library: **TFT_eSPI**.
-2. Copy `User_Setup_CrowPanel28.h` over `Arduino/libraries/TFT_eSPI/User_Setup.h` (back up the original).
-3. Copy `secrets.example.h` to `secrets.h` in the same folder and set `WIFI_SSID`, `WIFI_PASSWORD` and `SHELLY_HOST` there, then upload. `secrets.h` is git-ignored, so the password stays out of this public repository.
+1. Arduino IDE, Boards Manager: **esp32 by Espressif, 3.3.5 or later** (built here with 3.3.13 and 4.0.0). Board: **ESP32C5 Dev Module**. Tools: **Flash Size 16MB**, **Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)"** (the sketch is 1.35 MB, too big for the default 1.2 MB app partition), **USB CDC On Boot: Disabled**.
+2. Library Manager: **LovyanGFX** (1.3.1 or later). Nothing to copy into the library: the display setup is in `board.h`.
+3. Copy `secrets.example.h` to `secrets.h` in the same folder and set `WIFI_SSID`, `WIFI_PASSWORD` and `SHELLY_HOST` there, then upload through the board's **USB-UART** port. `secrets.h` is git-ignored, so the password stays out of this public repository.
 4. First boot runs touch calibration. Hold a finger on the screen during boot to redo it later.
 
 **A run:** pick a profile with `<` `>` and press **START**. The controller checks the thermocouple and that the oven is below 60 °C, has the Shelly close its relay, does the 5-second stuck-SSR check, then follows the profile. It chases the setpoint 15 s ahead because the oven lags, and whenever the oven is more than 10 °C behind, the profile clock **holds** so a weak oven stretches the profile instead of missing the peak. At the end it stops heating, opens the Shelly relay, and tells you to open the door slowly.
@@ -381,24 +378,26 @@ Profiles are compiled in from `profiles.h`; check them against your paste's data
 | Controller stalled | The control loop stopped for 5 s; the Shelly task cut the heat |
 | Stopped by user / from serial | STOP button, or `x` on serial |
 
-**PC test.** `firmware/host_test/run.sh` builds the sketch with g++ and runs all of the above against a simulated oven and Shelly, for both boards, in a few seconds. Run it after any change to the firmware; [its README](firmware/host_test/README.md) says what it does and does not cover.
+**PC test.** `firmware/host_test/run.sh` builds the sketch with g++ and runs all of the above against a simulated oven and Shelly, for each supported board, in a few seconds. Run it after any change to the firmware; [its README](firmware/host_test/README.md) says what it does and does not cover.
 
 **Logging:** the serial port (115200) prints CSV lines `t_s,setpoint_c,temp_c,duty_pct,ssr,mode` for tuning the PID in a spreadsheet. Serial commands: `g` start, `x` abort.
 
 **Backup board:** the Freenove ESP32-S3 Display 3.5" (FNK0104N) is supported with `BOARD_FREENOVE_S3_35` in `config.h`. It uses different pins, drives the SSR active-high, and needs a different front panel. Pin table and IDE settings are in the firmware README.
 
 ### Display and touch
-Elecrow's bundled `TFT_eSPI/User_Setup.h` for this board: `ILI9341_DRIVER`, `TFT_MISO 12`, `TFT_MOSI 13`, `TFT_SCLK 14`, `TFT_CS 15`, `TFT_DC 2`, `TFT_RST -1`, `TFT_BL 27` (active high), `TOUCH_CS 33`, `SPI_FREQUENCY 15999999`, `SPI_TOUCH_FREQUENCY 600000`. These are what `User_Setup_CrowPanel28.h` contains. Touch is read with TFT_eSPI's `getTouch()`.
+The NM-CYD-C5 has an ST7789 panel (240 × 320, used in landscape) and an XPT2046 resistive touch controller, sharing one SPI bus with the microSD slot: SCK IO6, MOSI IO7, MISO IO2, display CS IO23, DC IO24, backlight IO25, touch CS IO1, microSD CS IO10 (held high, not used). The firmware drives it with **LovyanGFX**, which supports the ESP32-C5 as it comes; stock TFT_eSPI does not (RockBase's own route patches four of its files). Settings are RockBase's: inversion off, RGB order, 20 MHz.
 
-The board is mounted **connectors down**, upside down relative to how Elecrow's photos show it. Elecrow's examples use `setRotation(1)`; the firmware defaults to `TFT_ROTATION 3` for this mounting. If the image is upside down in the panel, change it in `config.h` and recalibrate touch. The microSD card is on its own SPI bus (IO18/19/23/5) and is not used.
+The board is mounted with its CN1 / P1 edge **up**. `TFT_ROTATION` in `config.h` defaults to 1 for that. Not yet confirmed on the real panel: if the picture is upside down, change it to 3. Touch follows the rotation, so it does not need recalibrating. If the bench test's colour bars come out wrong, `C5_PANEL_INVERT` and `C5_PANEL_BGR` in `config.h` fix inverted or red/blue-swapped colours.
 
-### SSR drive (active-low, release = off)
+### SSR drive (active-high, low = off)
 
 ```cpp
-constexpr int SSR_PIN = 32;          // J7 pin 2; 1 kΩ pull-up on board; SSR + on J7 pin 3 (3V3)
+static const int SSR_PIN = 26;       // P1 pin 3 -> SSR T3 (+); SSR T4 (-) on P1 pin 4 (GND)
 
-void ssrOff() { pinMode(SSR_PIN, INPUT); }                            // released: pull-up -> SSR sees 0 V
-void ssrOn()  { pinMode(SSR_PIN, OUTPUT); digitalWrite(SSR_PIN, LOW); } // sink -> SSR sees ~3.3 V
+void ssrOff() { pinMode(SSR_PIN, OUTPUT); digitalWrite(SSR_PIN, LOW); }
+void ssrOn()  { pinMode(SSR_PIN, OUTPUT);
+                gpio_set_drive_capability((gpio_num_t)SSR_PIN, GPIO_DRIVE_CAP_3);
+                digitalWrite(SSR_PIN, HIGH); }
 
 void setup() {
   ssrOff();                          // first thing in setup()
@@ -406,13 +405,13 @@ void setup() {
 }
 ```
 
-Why this pattern: in the current Arduino-ESP32 core, `digitalWrite()` on a pin that `pinMode()` has not set up is ignored (it only logs an error), and `pinMode()` does not set the output level. So "write HIGH, then set OUTPUT" does not work as a glitch-free start. Releasing the pin to `INPUT` for off avoids the problem entirely: the board's pull-up does the work, and the pin is never driven high.
+Until `setup()` runs, IO26 floats (no internal pull at reset, 50 nA leakage) and the SSR's input holds it at 0 V. On the CrowPanel the same functions release the pin to `INPUT` for off instead, because there the SSR hangs from 3.3 V with a pull-up.
 
 ### Flashing
-The USB-C port is reachable from outside the box (the side wall on your left, facing the front). GPIO1 is not used for the SSR, so flashing and `Serial` logging do not touch the heater. Keep the Shelly off while flashing anyway.
+Use the board's **USB-UART** port (the one the enclosure's slot lines up with, reachable from outside the box on the side wall to your left as you face the front). Serial logging runs on the same port at 115200. None of the SSR or MAX6675 pins is used by flashing. Keep the Shelly off while flashing anyway.
 
 ### Startup & Shutdown Order
-* **Power up:** rocker on → controller boots (SSR released = off) → the firmware turns the Shelly on when a run starts.
+* **Power up:** rocker on → controller boots (SSR pin low = off) → the firmware turns the Shelly on when a run starts.
 * **Power down:** Shelly off (the firmware does this at the end of a run) → *then* rocker off.
 
 ---
@@ -439,17 +438,17 @@ v12 gave the display a full-depth bay of its own, 89 mm wide, for a board stack 
 Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
 1. No inserts: every screw threads into a pilot hole. Pierce the four thin skins in the lid's KP200 holes.
-2. Screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall. (Cabling for the NM-CYD-C5 is being redone; see the Controller board status above.)
+2. Plug the two 1.25 mm cables into CN1 and P1, then screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall.
 3. Bench-wire the SSR (see SSR wiring), set the heatsink in its fence, fit the Shelly, inlet and socket. Cable-tie the MAX6675 to its stand: tie through the tunnel in the pad, board on the pad with its screw terminals toward the left side wall, then close the tie over the board's middle. Snap the DROK meter into the lid.
 4. AC wiring per sheet 1, including the CT clamp on the SSR `T2` → socket-hot wire and the meter's leads. Tie the Wagos and the CT to the floor anchors.
-5. Thread the J7 cable's bare ends through the slot in the pocket wall to `T3`/`T4`; J6/J10 go to the MAX6675 on its stand.
+5. Thread the P1 cable's two bare ends (pins 3 and 4) through the slot in the pocket wall: pin 3 (IO26) to `T3`, pin 4 (GND) to `T4`. The CN1 cable and P1 pin 1 go to the MAX6675 on its stand; P1 pin 2 is capped.
 6. Fit the front panel (6 × M3 × 10 countersunk).
 7. Fit the lid. Its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink and its front rib into the top of the display pocket. Check that the meter's leads fold down behind the SSR and nothing is pinched. Plug the USB-C cable in through the side wall.
 
 ### Service access
 * Everything in the mains bay is reached by taking the lid off (8 screws, all visible). The meter and KP200 lift with it; with the slack left on their wires the lid lies on its back beside the box.
 * DROK meter out: lid off, squeeze the clips on its two long sides, push it up and out.
-* Display, Grove cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the lid's bead. Refit top edge first.
+* Display, its two cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the lid's bead. Refit top edge first.
 * Fuse: in the inlet's drawer, from outside, cord unplugged.
 
 ### Enclosure Revision Milestones
@@ -495,7 +494,8 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [x] ~~SSR on GPIO 1 / R16 pad mod.~~ v12 drives the SSR from the CrowPanel's GPIO_D cable connector, active-low, no board mods.
 * [x] ~~Decide the screen orientation.~~ Landscape on the front panel (v12).
 * [x] ~~Redraw the wiring diagram.~~ Three illustrated sheets in `docs/wiring/` (redrawn for v13.0).
-* [x] ~~Commit SSR / MAX6675 test sketches.~~ `firmware/bench_test/` for the CrowPanel pins.
+* [x] ~~Commit SSR / MAX6675 test sketches.~~ `firmware/bench_test/`, NM-CYD-C5 or CrowPanel pins.
+* [x] Firmware ported to the NM-CYD-C5 (ESP32-C5, LovyanGFX), compiled with the real toolchain; wiring sheet 2 redrawn (2026-12).
 * [x] Reflow firmware written: UI, profiles, PID, safety aborts, Shelly heartbeat and `KVS.Set` state publishing (`firmware/reflow_controller/`), plus the Shelly supervisor script (`firmware/shelly/`).
 * [x] Firmware review (2026-11): heartbeat tolerates short Wi-Fi dropouts, never re-closes a relay the Shelly opened, stuck-SSR check, control-loop watchdog, script lockout after a trip, Wi-Fi password moved to a git-ignored `secrets.h`. PC test in `firmware/host_test/` (logic only, not hardware).
 * [x] DROK panel meter designed into the lid, with a cutout coupon (v12.1).
@@ -505,7 +505,7 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 ### Open Action Items 🛠️
 
 **Print:**
-* [ ] Print the coupons (ASA, unchanged since v12); set `os_cut` / `os_panel_t`; confirm the inlet snaps in; fit the CrowPanel on its coupon.
+* [ ] Print the coupons (ASA, unchanged since v12); set `os_cut` / `os_panel_t`; confirm the inlet snaps in.
 * [ ] Print the DROK meter coupon; note which cell fits; re-export the lid if it isn't the middle 3.0 mm cell.
 * [ ] Slice the three parts in Bambu Studio and confirm there is no support warning.
 * [ ] Print the pilot-hole coupon and the v13.3 display coupon (NM-CYD-C5).
@@ -513,8 +513,8 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [ ] Check the MAX6675 module (25–32.5 × ≤ 16 mm) and the meter's CT against the Wago zone (58 × 37 × 37 mm).
 
 **Bench (USB power only, no mains):**
-* [ ] CrowPanel bench checks 1–5 (Pin Configuration section).
-* [ ] First real compile and flash of `firmware/reflow_controller/` in the Arduino IDE.
+* [ ] NM-CYD-C5 bench checks (build guide section 3): colour bars and orientation, SSR drive voltage, SSR off through reset, thermocouple reading.
+* [ ] First flash of `firmware/reflow_controller/` from the Arduino IDE; confirm `TFT_ROTATION` and touch calibration.
 * [ ] SSR wired, no mains, `SHELLY_REQUIRED false`: START, watch the SSR LED pulse and the CSV output; pull the thermocouple plug and confirm it aborts. Set `SHELLY_REQUIRED true` again afterwards.
 
 **Wire:**
@@ -544,7 +544,7 @@ Do not connect the device to wall power until every item below is explicitly che
 - [ ] **Shelly Default State:** Confirm power-on default is set to **off** before energizing.
 - [ ] **Shelly Script:** `reflow_supervisor.js` is installed, running, and set to run on startup.
 - [ ] **Firmware Safety Setting:** `SHELLY_REQUIRED` is `true` in `config.h` (it is only set `false` for the no-mains bench test).
-- [ ] **SSR Drive:** `T3` on J7 pin 3 (3V3), `T4` on J7 pin 2 (IO32); **nothing** on J7 pin 4 (GND). SSR LED stays off through power-up, RESET and flashing.
+- [ ] **SSR Drive:** `T3` on P1 pin 3 (IO26), `T4` on P1 pin 4 (GND). SSR LED stays off through power-up, RESET and flashing.
 - [ ] **Ground Path Bonding:** Confirm solid earth ground continuity from the inlet ground pin to the KP200, the SSR heatsink, and the oven socket ground.
 - [ ] **Isolation Separation:** Low-voltage lines leave the display pocket only through the control slot and are sleeved in 600 V heat-shrink from there to the SSR.
 - [ ] **Panel Meter:** The CT clamp is around the oven hot wire only and tied to it; the meter's voltage leads are 600 V rated, fully under their screws, and routed clear of the heatsink and vent slots. Nothing is pinched under the lid.

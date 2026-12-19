@@ -1,4 +1,4 @@
-"""Generate the v13.2 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.3 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
@@ -231,56 +231,68 @@ def usb_adapter(s, x, y):
     s.text(x + 35, y + 36, "USB", 11, anchor="middle", fill="#444")
 
 
-def crowpanel(s, x, y):
-    """CrowPanel 2.8 / NerdMiner 2.8, seen from the back, connectors down."""
-    w, h = 520, 330
-    s.rect(x, y, w, h, "#12233a", "#0a1322", 3, 10)
-    for cx, cy in ((x + 22, y + 22), (x + w - 22, y + 22), (x + 22, y + h - 22), (x + w - 22, y + h - 22)):
-        s.circ(cx, cy, 9, "#ffffff", "#c9a23a", 3)
-    s.rect(x + 60, y + 36, 400, 200, "none", "#3f5f8a", 1.5, 4, dash="6,5")
-    s.text(x + 260, y + 58, '2.8" display on the other side (320 x 240, touch)', 12, anchor="middle", fill="#8fb0dd")
-    s.rect(x + 300, y + 86, 130, 110, "#c0c5cb", "#555", 2, 4)
-    s.rect(x + 310, y + 96, 110, 68, "#8d949c", "#555", 1, 2)
-    s.text(x + 365, y + 128, "ESP32", 14, "bold", "middle")
-    s.text(x + 365, y + 146, "WROOM-32", 11, anchor="middle")
-    s.raw(f'<path d="M{x + 312},{y + 186} h14 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h14" fill="none" stroke="#333" stroke-width="2"/>')
-    s.text(x + 150, y + 120, "Elecrow CrowPanel 2.8", 17, "bold", "middle", "#fff")
-    s.text(x + 150, y + 142, '(sold as "NerdMiner 2.8")', 13, anchor="middle", fill="#cfe0f5")
-    s.text(x + 150, y + 166, "back view, as mounted:", 12, anchor="middle", fill="#cfe0f5")
-    s.text(x + 150, y + 183, "connectors point DOWN", 12, "bold", "middle", "#ffd24d")
-    # USB-C on the right edge
-    s.rect(x + w - 30, y + 150, 34, 44, "#c9ced4", "#555", 2, 6)
-    s.text(x + w - 40, y + 177, "USB-C", 12, "bold", "end", "#fff")
+def nm_cyd_c5(s, x, y, w=440, h=290):
+    """RockBase NM-CYD-C5, seen from the back as mounted: CN1 / P1 edge UP,
+    USB-C ports on the right (toward the left side wall seen from the front)."""
+    s.rect(x, y, w, h, "#e0a21a", "#8a5a00", 3, 10)
+    for cx, cy in ((x + 20, y + 20), (x + w - 20, y + 20), (x + 20, y + h - 20), (x + w - 20, y + h - 20)):
+        s.circ(cx, cy, 9, "#ffffff", "#8a5a00", 3)
+    # ESP32-C5 module (bottom-left in this view)
+    s.rect(x + 40, y + 190, 120, 76, "#c0c5cb", "#555", 2, 4)
+    s.text(x + 100, y + 224, "ESP32-C5", 13, "bold", "middle")
+    s.text(x + 100, y + 241, "WROOM-1", 11, anchor="middle")
+    s.text(x + w / 2 - 20, y + 120, "RockBase NM-CYD-C5", 17, "bold", "middle", "#2b1a00")
+    s.text(x + w / 2 - 20, y + 140, '(Amazon "NerdMiner 2.8")', 12.5, anchor="middle", fill="#5a3a00")
+    s.text(x + w / 2 - 20, y + 162, "back view, as mounted: CN1 / P1 edge UP", 12, "bold", "middle", "#7a1d00")
+    s.text(x + w / 2 + 70, y + 230, '2.8" touch screen on the', 11.5, anchor="middle", fill="#5a3a00")
+    s.text(x + w / 2 + 70, y + 246, "other side, facing the front", 11.5, anchor="middle", fill="#5a3a00")
+    # microSD on the top edge, right of CN1
+    s.rect(x + 330, y - 4, 60, 40, "#9aa2ab", "#555", 1.5, 3)
+    s.text(x + 360, y + 22, "microSD", 10.5, anchor="middle", fill="#fff")
+    # two USB-C ports on the right edge, the USB-UART one nearer the top
+    s.rect(x + w - 30, y + 34, 34, 40, "#c9ced4", "#555", 2, 6)
+    s.text(x + w - 38, y + 52, "USB-UART", 11, "bold", "end", "#2b1a00")
+    s.text(x + w - 38, y + 66, "(use this one)", 10.5, anchor="end", fill="#2b1a00")
+    s.rect(x + w - 30, y + 86, 34, 40, "#c9ced4", "#555", 2, 6)
+    s.text(x + w - 38, y + 110, "USB (not used)", 10.5, anchor="end", fill="#5a3a00")
+    # P5 beside the ports
+    s.rect(x + w - 22, y + 146, 24, 54, "#f5f0df", "#555", 1.5, 3)
+    s.text(x + w - 28, y + 176, "P5 (not used)", 10.5, anchor="end", fill="#5a3a00")
     return w, h
 
 
-def hy_conn(s, x, y, name, silk, pins):
-    """HY2.0-4P socket on the board's bottom edge. Returns pin x positions."""
-    s.rect(x, y - 42, 116, 44, "#f5f0df", "#555", 2, 4)
-    s.text(x + 58, y - 52, f"{name}  {silk}", 13, "bold", "middle", "#fff")
-    xs = []
-    for i, p in enumerate(pins):
-        px = x + 16 + 28 * i
-        xs.append(px)
-        s.rect(px - 5, y - 20, 10, 20, "#c9a23a", "#7a6220", 1, 1)
-        s.text(px, y - 26, str(i + 1), 11, "bold", "middle", "#333")
+def jst_conn(s, x, y, name, labels):
+    """1.25 mm 4-pin socket on the board's top edge. labels: pin 1..4 names.
+    Seen from the back with the edge up, pin 1 is on the RIGHT. Returns the
+    x position of pins 1..4."""
+    s.rect(x, y - 2, 104, 30, "#f5f0df", "#555", 2, 3)
+    s.text(x + 52, y + 84, name, 13, "bold", "middle", "#2b1a00")
+    xs = {}
+    for i in range(4):
+        pin = 4 - i                       # left to right: 4, 3, 2, 1
+        px = x + 16 + 24 * i
+        xs[pin] = px
+        s.rect(px - 4, y - 2, 8, 14, "#c9a23a", "#7a6220", 1, 1)
+        s.text(px, y + 24, str(pin), 10.5, "bold", "middle", "#333")
+        s.text(px + 4, y + 34, labels[pin - 1], 10.5, "bold", "end", "#2b1a00", rot=-90)
     return xs
 
 
-def max6675(s, x, y):
-    """MAX6675 breakout: 5-pin header on top, thermocouple screw block below."""
+def max6675(s, x, y, header_down=False):
+    """MAX6675 breakout: 5-pin header on one long side, thermocouple screw block
+    on the other (header on top, or at the bottom with header_down)."""
     s.rect(x, y, 240, 130, "#1b4fa0", "#0d2a59", 2.5, 6)
     s.rect(x + 86, y + 44, 60, 40, "#222", "#000", 1.5, 2)
     s.text(x + 116, y + 69, "MAX6675", 11, "bold", "middle", "#eee")
     s.text(x + 200, y + 70, "K-type", 11, anchor="middle", fill="#cfe0f5")
-    s.rect(x + 20, y + 96, 80, 40, "#2e9e4f", "#14592a", 2, 3)
+    s.rect(x + 20, y - 6 if header_down else y + 96, 80, 40, "#2e9e4f", "#14592a", 2, 3)
     names = ["SO", "CS", "SCK", "VCC", "GND"]
     xs = {}
     for i, n in enumerate(names):
         px = x + 40 + 40 * i
         xs[n] = px
-        s.rect(px - 6, y - 8, 12, 22, "#c9a23a", "#7a6220", 1, 1)
-        s.text(px, y + 30, n, 12, "bold", "middle", "#fff")
+        s.rect(px - 6, y + 116 if header_down else y - 8, 12, 22, "#c9a23a", "#7a6220", 1, 1)
+        s.text(px, y + 106 if header_down else y + 30, n, 12, "bold", "middle", "#fff")
     return xs
 
 
@@ -447,13 +459,13 @@ def sheet_ac(path):
 
 # ====================================================================== sheet 2
 def sheet_lv(path):
-    s = Sheet(1800, 1400, "Sheet 2 of 3 — Low-voltage and signal wiring (3.3 V / 5 V)",
+    s = Sheet(1800, 1400, "Sheet 2 of 3 — Low-voltage and signal wiring (3.3 V / 5 V), NM-CYD-C5",
               "Controller, temperature sensor, SSR drive, USB power and the Wi-Fi safety link. Tags D1…D7 match the table. "
-              "Grove cable colours shown are the usual ones: confirm each wire against the pin with a meter.")
-    flow(s, 30, 84, [("K thermocouple", "in the oven"), ("MAX6675", "reads °C every 250 ms"), ("ESP32", "profile + PID"),
-                     ("IO32 pulls low", "2 s slow-PWM"), ("SSR input", "LED on = heating")],
+              "Cable colours vary: confirm each wire against the pin with a meter before landing it.")
+    flow(s, 30, 84, [("K thermocouple", "in the oven"), ("MAX6675", "reads °C every 250 ms"), ("ESP32-C5", "profile + PID"),
+                     ("IO26 drives HIGH", "2 s slow-PWM"), ("SSR input", "LED on = heating")],
          color="#1f5fa8", fill="#eef5ff")
-    flow(s, 1040, 84, [("ESP32 Wi-Fi", "every 15 s: stay on 30 s"), ("Shelly relay", "opens if the pings stop")],
+    flow(s, 1040, 84, [("ESP32-C5 Wi-Fi", "every 15 s: stay on 30 s"), ("Shelly relay", "opens if the pings stop")],
          color="#1f5fa8", fill="#eef5ff")
 
     # enclosure
@@ -462,20 +474,18 @@ def sheet_lv(path):
     s.rect(446, 600, 12, 448, "#6b7480", "#444", 1, 0)
     s.text(60, 196, "MAINS BAY (sheet 1)", 14, "bold", fill="#b22222")
     s.text(480, 196, "DISPLAY POCKET (3.3 / 5 V)", 14, "bold", fill=BLUE)
-    s.text(372, 531, "Slot in the pocket wall (the only crossing)", 12, "bold", fill="#333")
-    s.text(1372, 1040, "left side wall (seen from the front)", 12, "bold", "end", "#555")
+    s.text(1360, 1040, "left side wall (seen from the front)", 12, "bold", "end", "#555")
+    s.rect(1364, 474, 14, 40, "#fff", "#555", 2, 3)           # USB slot in the left side wall
 
-    # CrowPanel
-    X, Y = 720, 230
-    w, h = crowpanel(s, X, Y)
-    by = Y + h
-    j7 = hy_conn(s, X + 30, by, "J7", "GPIO_D", [1, 2, 3, 4])
-    j10 = hy_conn(s, X + 200, by, "J10", "UART1", [1, 2, 3, 4])
-    j6 = hy_conn(s, X + 370, by, "J6", "IIC", [1, 2, 3, 4])
-    s.note(X, Y - 32, ["Find J7 / J10 / J6 by the names printed on the board (GPIO_D, UART1, IIC).", "Their order along the edge may differ from this drawing."], 12, "#444", 16)
+    # NM-CYD-C5
+    X, Y = 600, 440
+    w, h = nm_cyd_c5(s, X, Y)
+    p1 = jst_conn(s, X + 40, Y, "P1", ["IO4", "IO8", "IO26", "GND"])
+    cn1 = jst_conn(s, X + 200, Y, "CN1", ["3.3V", "IO9", "IO8", "GND"])
+    s.note(X, Y + h + 26, ["Find CN1 and P1 by the names printed beside them. Pin 1 of each is marked on the board;",
+                           "in this back view, with the edge up, pin 1 is the right-hand pin."], 12, "#444", 16)
 
     # SSR in the AC bay (DC end toward the divider)
-    t = ssr(s, 150, 470, heatsink=False)
     s.rect(100, 450, 260, 230, "url(#fins)", "#6f7780", 2, 4)
     t = ssr(s, 150, 470, heatsink=False)
     s.term(*t["T3"], "3 +", "t"); s.term(*t["T4"], "4 −", "t")
@@ -483,96 +493,91 @@ def sheet_lv(path):
     s.text(230, 702, "SSR control end (3 / 4) faces the display pocket", 12, "bold", "middle")
     s.text(230, 720, "terminals 1 / 2 are mains: sheet 1", 12, anchor="middle", fill="#666")
 
-    # MAX6675
-    mx = max6675(s, 1026, 760)
-    s.text(1282, 800, "MAX6675 module", 14, "bold")
-    s.text(1282, 818, "pocket floor, cable-tied", 12, fill="#444")
-    s.term(1066, 880, "", "b"); s.term(1106, 880, "", "b")
-    s.text(1046, 912, "+", 16, "bold", "middle"); s.text(1126, 912, "−", 16, "bold", "middle")
-
-    # Oven with probe
-    oven(s, 1500, 760)
-    s.wire([(1066, 880), (1066, 970), (1420, 970), (1420, 846), (1560, 846)], YEL, 3.5)
-    s.wire([(1106, 880), (1106, 958), (1408, 958), (1408, 834), (1560, 834)], RED, 3.5)
-    s.rect(1560, 828, 60, 24, "#b9c0c8", "#555", 1.5, 10)
-    s.circ(1624, 840, 7, "#e9e9e9", "#555", 2)
-    s.text(1240, 946, "K thermocouple: yellow +, red −", 12.5, "bold", "middle")
-    s.text(1240, 992, "passes through the round hole in the left side wall", 12, anchor="middle", fill="#444")
-    s.text(1640, 960, "Probe tip in the middle of the", 12, anchor="middle", fill="#444")
-    s.text(1640, 976, "oven, next to the board, in air.", 12, anchor="middle", fill="#444")
-
-    # SSR drive wires through the U-slot
-    s.wire([(j7[1], by), (j7[1], 680), (520, 680), (520, 574), (400, 574), (400, t["T4"][1] + 40), (t["T4"][0], t["T4"][1] + 40), t["T4"]],
-           WHT, 4, tag="D1", tagpos=(640, 680))
-    s.wire([(j7[2], by), (j7[2], 656), (540, 656), (540, 556), (380, 556), (380, t["T3"][1]), t["T3"]],
-           RED, 4, tag="D2", tagpos=(690, 656))
+    # SSR drive: P1 pin 3 (IO26) -> T3 (+), P1 pin 4 (GND) -> T4 (-)
+    s.wire([(p1[3], Y), (p1[3], 396), (540, 396), (540, 556), (390, 556), (390, t["T3"][1]), t["T3"]],
+           RED, 4, tag="D1", tagpos=(540, 470))
+    s.wire([(p1[4], Y), (p1[4], 410), (560, 410), (560, 574), (410, 574), (410, t["T4"][1] + 40), (t["T4"][0], t["T4"][1] + 40), t["T4"]],
+           BLK, 4, tag="D2", tagpos=(560, 500))
     s.rect(392, 540, 140, 48, "none", "#e67e22", 3, 10, dash="7,4")
-    s.text(462, 606, "", 11)
-    s.note(470, 712, ["Sleeve D1 + D2 in 600 V", "heat-shrink from the slot", "to the SSR."], 12, "#b85c00", weight="bold")
-    for px, lab in ((j7[0], "IO25"), (j7[3], "GND")):
-        s.line(px, by, px, by + 26, "#999", 3)
-        s.rect(px - 7, by + 22, 14, 22, "#555", "#222", 1, 3)
-    s.text(j7[0] - 20, by + 50, "J7: cap pins 1 and 4.", 12, "bold", "end", "#b22222")
-    s.text(j7[0] - 20, by + 66, "Pin 4 (GND) never on the SSR.", 12, "bold", "end", "#b22222")
-    s.text(j7[1] - 8, by + 74, "IO32", 11, "bold", "end", "#333")
-    s.text(j7[2] + 9, by + 74, "3V3", 11, "bold", fill="#333")
+    s.note(470, 612, ["Slot in the pocket", "wall: the only", "crossing. Sleeve", "D1 + D2 in 600 V", "heat-shrink from", "the slot to the SSR."], 12, "#b85c00", weight="bold")
+    # P1 pin 2 is IO8 again (same pin as CN1 pin 3): cap it
+    s.line(p1[2], Y, p1[2], Y - 26, "#999", 3)
+    s.rect(p1[2] - 7, Y - 46, 14, 22, "#555", "#222", 1, 3)
+    s.text(p1[2], Y - 52, "cap", 11, "bold", "middle", "#b22222")
 
-    # MAX6675 wires
-    s.wire([(j10[0], by), (j10[0], 705), (mx["SO"], 705), (mx["SO"], 752)], YEL, 4, tag="D7", tagpos=(1000, 705))
-    for px in j10[1:]:
-        s.line(px, by, px, by + 26, "#999", 3)
-        s.rect(px - 7, by + 22, 14, 22, "#555", "#222", 1, 3)
-    s.text(j10[2], by + 62, "pins 2-4: cap", 12, "bold", "middle", "#b22222")
-    lv = [(j6[0], "CS", YEL, "D3", 690), (j6[1], "SCK", WHT, "D4", 670), (j6[2], "VCC", RED, "D5", 645), (j6[3], "GND", BLK, "D6", 620)]
-    for px, n, col, tag, lvl in lv:
-        s.wire([(px, by), (px, lvl), (mx[n] + 0, lvl), (mx[n], 752)] if abs(px - mx[n]) > 2 else [(px, by), (px, 752)],
-               col, 4, tag=tag, tagpos=(mx[n], 726))
-    s.text(j6[3] + 26, by + 24, "1 IO21 · 2 IO22", 12, "bold", fill="#333")
-    s.text(j6[3] + 26, by + 40, "3 3V3 · 4 GND", 12, "bold", fill="#333")
-    s.text(j10[0] - 10, by + 74, "IO16", 11, "bold", "end", "#333")
+    # MAX6675, header down, to the right of the board, above the USB cable
+    mx = max6675(s, 1090, 200, header_down=True)
+    s.text(1076, 250, "MAX6675 module", 14, "bold", "end")
+    s.text(1076, 268, "on its stand on the pocket floor,", 11.5, anchor="end", fill="#444")
+    s.text(1076, 284, "cable-tied (drawn beside the", 11.5, anchor="end", fill="#444")
+    s.text(1076, 300, "board here for clarity)", 11.5, anchor="end", fill="#444")
+    lanes = [  # (pin x, MAX pin, colour, tag, lane height)
+        (p1[1], "SCK", WHT, "D3", 352, 760),
+        (cn1[4], "GND", BLK, "D4", 366, 960),
+        (cn1[3], "CS", YEL, "D5", 380, 1000),
+        (cn1[2], "SO", "#2e7d32", "D6", 394, 1040),
+        (cn1[1], "VCC", RED, "D7", 408, 1080),
+    ]
+    for px, n, col, tag, lvl, tx in lanes:
+        s.wire([(px, Y), (px, lvl), (mx[n], lvl), (mx[n], 338)], col, 4, tag=tag, tagpos=(tx, lvl))
 
-    # USB power from the KP200 (outside the box)
-    kp200(s, 150, 228, 150, 170)
-    s.text(225, 222, "KP200 in the lid (mains: sheet 1)", 12, "bold", "middle")
-    usb_adapter(s, 318, 318)
-    s.wire([(353, 318), (353, 156), (1420, 156), (1420, Y + 172), (X + w + 4, Y + 172)], "#555", 5, tag="USB", tagpos=(600, 156))
-    s.text(640, 148, "USB-A to USB-C cable, 5 V. Runs OUTSIDE the box and enters through the slot in the left side wall.", 12.5, fill="#333")
-    s.rect(1364, Y + 152, 14, 40, "#fff", "#555", 2, 3)
+    # Oven with probe (top right, outside the box)
+    oven(s, 1480, 210)
+    tb = (1110 + 20, 194)          # thermocouple screw block (top of the module)
+    s.term(1130, 194, "", "t"); s.term(1170, 194, "", "t")
+    s.text(1130, 182, "+", 16, "bold", "middle"); s.text(1170, 182, "−", 16, "bold", "middle")
+    s.wire([(1130, 194), (1130, 176), (1440, 176), (1440, 296), (1540, 296)], YEL, 3.5)
+    s.wire([(1170, 194), (1170, 186), (1428, 186), (1428, 284), (1540, 284)], RED, 3.5)
+    s.rect(1540, 278, 60, 24, "#b9c0c8", "#555", 1.5, 10)
+    s.circ(1604, 290, 7, "#e9e9e9", "#555", 2)
+    s.text(1605, 410, "K thermocouple: yellow +, red −,", 12.5, "bold", "middle")
+    s.text(1605, 428, "through the round hole in the left side wall.", 12, anchor="middle", fill="#444")
+    s.text(1605, 446, "Probe tip in the middle of the oven, in air.", 12, anchor="middle", fill="#444")
+
+    # USB power from the KP200 (outside the box, drawn bottom right)
+    kp200(s, 1500, 640, 150, 170)
+    s.text(1575, 632, "KP200 in the lid (mains: sheet 1)", 12, "bold", "middle")
+    usb_adapter(s, 1670, 700)
+    s.wire([(1705, 700), (1705, Y + 54), (X + w + 4, Y + 54)], "#555", 5, tag="USB", tagpos=(1240, Y + 54))
+    s.text(1070, 528, "USB-A to C cable, 5 V, into the USB-UART port.", 12, fill="#333")
+    s.text(1070, 544, "Runs outside the box, in through the left-wall slot.", 12, fill="#333")
 
     # Wi-Fi link to the Shelly
     s.rect(110, 800, 200, 150, "#1c3f6e", "#0d2240", 2.5, 22)
     s.text(210, 862, "Shelly", 22, "bold", "middle", "#fff")
     s.text(210, 886, "1PM Gen4", 15, "bold", "middle", "#cfe0f5")
     s.text(210, 912, "runs reflow_supervisor.js", 11.5, anchor="middle", fill="#cfe0f5")
-    wifi(s, 330, 800); wifi(s, X - 34, Y + 60)
-    s.raw(f'<path d="M352,780 C470,700 560,420 {X - 50},{Y + 62}" fill="none" stroke="{BLUE}" stroke-width="3" stroke-dasharray="3,9" stroke-linecap="round"/>')
-    s.note(470, 850, ["Wi-Fi (no wire):", "ESP32 → Shelly, every 15 s:", "Switch.Set on, toggle_after=30", "Board hangs → relay opens", "by itself 30 s later."], 12.5, BLUE, weight="bold")
+    wifi(s, 330, 800); wifi(s, X + 60, Y + h + 80)
+    s.raw(f'<path d="M352,790 C430,860 520,{Y + h + 120} {X + 40},{Y + h + 84}" fill="none" stroke="{BLUE}" stroke-width="3" stroke-dasharray="3,9" stroke-linecap="round"/>')
+    s.note(480, 880, ["Wi-Fi (no wire):", "ESP32-C5 → Shelly, every 15 s:", "Switch.Set on, toggle_after=30", "Board hangs → relay opens", "by itself 30 s later."], 12.5, BLUE, weight="bold")
 
     # table
-    cols = ["Tag", "Wire", "CrowPanel pin", "Signal", "Goes to", "Typical Grove colour"]
-    wd = [50, 58, 190, 200, 280, 200]
+    cols = ["Tag", "Wire", "NM-CYD-C5 pin", "Signal", "Goes to", "Note"]
+    wd = [50, 58, 150, 210, 230, 250]
     rows = [
-        ["D1", (WHT, True), "J7 pin 2", "IO32 (pulls LOW = heat)", "SSR terminal 4 (−)", "white"],
-        ["D2", (RED, True), "J7 pin 3", "3V3", "SSR terminal 3 (+)", "red"],
-        ["D3", (YEL, True), "J6 pin 1", "IO21 → CS", "MAX6675 CS", "yellow"],
-        ["D4", (WHT, True), "J6 pin 2", "IO22 → SCK", "MAX6675 SCK", "white"],
-        ["D5", (RED, True), "J6 pin 3", "3V3", "MAX6675 VCC", "red"],
-        ["D6", (BLK, True), "J6 pin 4", "GND", "MAX6675 GND", "black"],
-        ["D7", (YEL, True), "J10 pin 1", "IO16 ← SO", "MAX6675 SO", "yellow"],
-        ["USB", ("#555", True), "USB-C", "5 V power + programming", "USB adapter in the KP200", "USB-A to C cable"],
+        ["D1", (RED, True), "P1 pin 3", "IO26 (HIGH = heat)", "SSR terminal 3 (+)", "through the slot, sleeved"],
+        ["D2", (BLK, True), "P1 pin 4", "GND", "SSR terminal 4 (−)", "through the slot, sleeved"],
+        ["D3", (WHT, True), "P1 pin 1", "IO4 → SCK", "MAX6675 SCK", ""],
+        ["D4", (BLK, True), "CN1 pin 4", "GND", "MAX6675 GND", ""],
+        ["D5", (YEL, True), "CN1 pin 3", "IO8 → CS", "MAX6675 CS", "AHT20 SCL line"],
+        ["D6", ("#2e7d32", True), "CN1 pin 2", "IO9 ← SO", "MAX6675 SO", "AHT20 SDA line"],
+        ["D7", (RED, True), "CN1 pin 1", "3.3 V", "MAX6675 VCC", ""],
+        ["—", ("#999", True), "P1 pin 2", "IO8 (same as CN1 3)", "nothing: cap it", ""],
+        ["USB", ("#555", True), "USB-UART", "5 V power + programming", "USB adapter in the KP200", "USB-A to C cable"],
     ]
     s.text(40, 1100, "Wire list", 18, "bold")
     table(s, 40, 1112, cols, rows, wd, swatch=1)
-    s.note(1050, 1128, [
-        "• Three Grove (HY2.0-4P) to DuPont cables: one each for J7, J6, J10.",
-        "• The SSR is switched on its − side: 3V3 goes to terminal 3 (+) and IO32",
-        "  sinks terminal 4 (−). A 1 kΩ pull-up on the board keeps it OFF at reset.",
-        "• Grove wires are thin: fold the stripped end double or crimp a ferrule",
-        "  before clamping it under an SSR screw.",
-        "• Unused ends (J7 pins 1, 4 and J10 pins 2-4): heat-shrink each one.",
+    s.note(1010, 1128, [
+        "• Two 1.25 mm 4-pin to female DuPont cables (CYD style), one for CN1, one",
+        "  for P1. Cut the DuPont ends off P1 pins 3 and 4 and strip them for the SSR.",
+        "• The SSR is switched on its + side: IO26 drives terminal 3 (+) HIGH, and",
+        "  terminal 4 (−) goes to GND. IO26 floats at reset: the SSR stays OFF.",
+        "• Thin wires: fold the stripped end double or crimp a ferrule before",
+        "  clamping it under an SSR screw.",
         "• Bench test with USB power only, no mains: the SSR LED must stay off",
         "  through reset, and light when the firmware calls for heat.",
         "• MAX6675 header order differs between modules: go by its printed labels.",
+        "• Leave the speaker connector empty (IO26 also feeds the amplifier).",
     ], 13, lh=21)
     s.save(path)
 
@@ -598,7 +603,7 @@ STAND = (148, 106.5, 158, 125.3)   # MAX6675 stand (v13.2): one 24 mm column und
 
 def sheet_layout(path, ko):
     s = Sheet(1800, 2075, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.2, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
+              "Enclosure v13.3, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -649,7 +654,7 @@ def sheet_layout(path, ko):
     (x0, y0, z0), (x1, y1, z1) = k("shelly"); prect(x0, y0, x1, y1, "#1c3f6e", "#0d2240", 2); s.text(px((x0 + x1) / 2) + 4, py((y0 + y1) / 2), "Shelly 1PM", 12, "bold", "middle", "#fff", rot=-90)
     (x0, y0, z0), (x1, y1, z1) = k("max6675"); prect(x0, y0, x1, y1, "#1b4fa0", "#0d2a59", 2); plabel(x0, y0, x1, y1, ["MAX6675"], 12, "#fff")
     prect(*STAND, "none", "#cfd8e3", 2, "4,3")
-    (x0, y0, z0), (x1, y1, z1) = k("crow_pcb"); prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["CrowPanel on the front panel"], 11.5, "#fff")
+    (x0, y0, z0), (x1, y1, z1) = k("crow_pcb"); prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["NM-CYD-C5 on the front panel"], 11.5, "#fff")
     for bx_, by_ in LID_SCREWS:
         s.circ(px(bx_), py(by_), 4.0 * K, "#dfe4ea", "#555", 1.5); s.circ(px(bx_), py(by_), 1.6 * K, "#fff", "#555", 1)
     for ax, ay in TIE_ANCHORS:   # on the floor; drawn over the wall-hung lid bosses above them
@@ -701,7 +706,7 @@ def sheet_layout(path, ko):
     s.note(nx, 172, [
         "Black: inlet → Wagos · Shelly O → SSR 1 (along the floor,",
         "  behind the SSR) · SSR 2 → CT → oven socket hot.",
-        "Blue: SSR 3 / 4 → slot in the pocket wall → J7 ·",
+        "Blue: SSR 3 / 4 → slot in the pocket wall → P1 ·",
         "  thermocouple → hole in the left side wall → MAX6675.",
         "Orange bars: ribs on the underside of the lid.",
         "Green outlines on the floor: cable-tie anchors.",
@@ -741,7 +746,7 @@ def sheet_layout(path, ko):
         "",
         "Display",
         "• Four standoffs on the back of the front panel,",
-        "  connectors down, USB-C toward the left side wall.",
+        "  CN1 / P1 edge up, USB-C toward the left side wall.",
     ], 12.5, lh=19)
     for row in (0, 7, 12, 17, 22, 26, 31):
         s.rect(nx - 10, 328 + row * 19 - 14, 5, 19, "#b22222", "#b22222", 0, 1)
@@ -866,7 +871,7 @@ def sheet_layout(path, ko):
         "  lid can lie on its back beside the box, still connected.",
         "• Front panel: 6 screws. With the lid on, swing the bottom edge out,",
         "  then lower the panel out of the lid's bead. Refit top edge first.",
-        "• Display and Grove cables: on the front panel, in the pocket.",
+        "• Display and its two cables: on the front panel, in the pocket.",
         "• Nothing stands on the floor between the parts: the lid bosses hang",
         "  from the walls, so a wire can be laid in from above anywhere.",
         "• Shelly, Wagos, inlet and socket terminals: lid off, all from above.",
@@ -882,8 +887,8 @@ def sheet_layout(path, ko):
         "  'floating cantilever' warning, no overlap between parts or",
         "  with a component, no straight probe path through any slot",
         "  to a live terminal.",
-        "• The CrowPanel, inlet, socket, KP200 and meter coupons from",
-        "  v12 are unchanged and still valid.",
+        "• Inlet, socket, KP200 and meter coupons from v12 still hold;",
+        "  the display coupon is new in v13.3 (NM-CYD-C5).",
     ], 12.5, lh=19.5)
     for xx in (cx1, cx2):
         s.rect(xx - 10, by0 - 15, 5, 20, "#b22222", "#b22222", 0, 1)
@@ -899,7 +904,8 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad ... 2>&1 | grep "KO|"), v13.2
+# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.3.
+# The crow_* names are kept from v13.2; since v13.3 they are the NM-CYD-C5.
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51
 KO|ssr_wiring_zone|16|40.1|6|78|54.1|51
@@ -910,11 +916,11 @@ KO|oven_socket|2.5|7.5|8.5|35|34.5|35.5
 KO|shelly|164.4|58.6|3|180.4|100.6|40
 KO|kp200_body|107|31.25|35|152|101.75|80
 KO|junction_zone|36|3|8.1|94|40.1|40
-KO|crow_lcm|102.3|132.9|20|171.5|136.4|70
-KO|crow_pcb|94.05|125.75|18|179.75|132.9|72
-KO|crow_cable_zone|103.55|125.75|3|152.52|132.9|18
-KO|crow_spk_plug|118.76|125.75|72|128.76|131.3|79
-KO|usb_plug|179.75|126.92|27.65|209|133.42|40.05
+KO|crow_lcm|101.75|132.9|17|172.75|136.4|67
+KO|crow_pcb|94.25|125.75|17|180.25|132.9|67
+KO|crow_cable_zone|103.49|125.75|67|130.27|132.9|80
+KO|crow_spk_plug|146.8|125.75|10|156.41|131.3|17
+KO|usb_plug|180.25|126.87|47.77|209|133.37|60.17
 KO|max6675|133.5|107.9|27.05|166|123.9|50.6
 KO|max6675_plugs_below|133.5|107.9|5|146|123.9|27
 KO|drok_meter|9.315|15.5|58.53|82.685|60.5|80

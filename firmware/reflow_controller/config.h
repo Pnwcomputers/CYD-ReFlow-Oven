@@ -5,8 +5,9 @@
 
 // ---------------- Board ----------------
 // Uncomment exactly one.
-#define BOARD_CROWPANEL_28        // Elecrow CrowPanel 2.8" ESP32 HMI (ILI9341, 320x240); also sold
-                                  // as Elecrow's "2.8inch ESP32 Solo Miner / NerdMiner" display
+#define BOARD_NM_CYD_C5           // RockBase NM-CYD-C5 2.8" (ESP32-C5, ST7789, 320x240). What the
+                                  // Amazon "NerdMiner 2.8" 2-pack (B0H11B33ZK) actually ships.
+// #define BOARD_CROWPANEL_28     // Elecrow CrowPanel 2.8" ESP32 HMI (ILI9341, 320x240)
 // #define BOARD_FREENOVE_S3_35   // Freenove ESP32-S3 Display 3.5" (FNK0104N, ST77922, 480x320)
 
 // ---------------- Wi-Fi and Shelly ----------------
@@ -51,7 +52,39 @@ static_assert(SHELLY_LOST_ABORT_MS < SHELLY_TOGGLE_AFTER_S * 1000UL, "abort befo
 static_assert(SHELLY_HEARTBEAT_MS + 2 * SHELLY_RETRY_MS < SHELLY_LOST_ABORT_MS, "leave room for retries");
 
 // ---------------- Pins ----------------
-#if defined(BOARD_FREENOVE_S3_35)
+#if defined(BOARD_NM_CYD_C5)
+// RockBase NM-CYD-C5, from RockBase's schematic (SCH_NM-CYD-C5-v1.0.pdf). Everything
+// goes on the two 1.25 mm 4-pin connectors on the board's long edge, CN1 and P1:
+//   CN1: 1 3.3V -> MAX6675 VCC    2 IO9 <- MAX6675 SO
+//        3 IO8  -> MAX6675 CS     4 GND -> MAX6675 GND
+//   P1:  1 IO4  -> MAX6675 SCK    2 IO8 (same pin as CN1 pin 3: leave it unconnected)
+//        3 IO26 -> SSR + (T3)     4 GND -> SSR - (T4)
+// P5 (5V / IO4 / IO5 / GND, beside the USB ports) is not used.
+// Why these pins:
+// * IO8/IO9 are also the I2C bus of the on-board AHT20 sensor (4.7 kOhm pull-ups,
+//   plus 10 kOhm on IO9). CS on IO8 (SCL) and SO on IO9 (SDA) never make an I2C
+//   start condition: SO only changes while CS is low, i.e. while SCL is low. So the
+//   AHT20 never answers and never drives the SO line. The pull-ups also hold CS
+//   high (MAX6675 deselected) through reset. Do not swap SCK and SO.
+// * IO26 has no pull-up or pull-down and is not a boot strap in normal boot, so the
+//   SSR input holds it low through reset, boot and flashing: SSR off. It also feeds
+//   the on-board speaker amplifier (SPEAK_IN): leave the speaker connector empty or
+//   it clicks with the SSR.
+static const int SSR_PIN = 26;
+#define SSR_ACTIVE_LOW false          // SSR from pin to GND: on = HIGH, off = LOW
+static const int TC_CS   = 8;
+static const int TC_SCK  = 4;
+static const int TC_SO   = 9;
+static const int BUZZER_PIN = -1;     // IO26 (the amplifier input) carries the SSR
+// Display orientation. The v13.3 front panel holds the board with CN1/P1 facing up.
+// If the picture is upside down, change 1 <-> 3 (touch follows; no recalibration).
+static const uint8_t TFT_ROTATION = 1;
+// RockBase's own setup for this panel: ST7789, inversion off, RGB order. If the
+// bench test's colour bars come out wrong, flip these (see firmware README).
+#define C5_PANEL_INVERT  false        // true if black shows as white
+#define C5_PANEL_BGR     false        // true if red and blue are swapped
+
+#elif defined(BOARD_FREENOVE_S3_35)
 // Freenove FNK0104N, from Freenove's 3.5" schematic. Only these four lines are free:
 //   P3 "Extended IO": 1 3V3 -> MAX6675 VCC   2 GND -> MAX6675 GND
 //                     3 IO46 -> SSR + (T3)   4 IO45 -> MAX6675 CS

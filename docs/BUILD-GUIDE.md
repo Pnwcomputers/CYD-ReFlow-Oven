@@ -2,7 +2,7 @@
 
 Build one controller from the v13.3 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
 
-> **v13.3: the display board is an NM-CYD-C5, not the Elecrow CrowPanel.** The "NerdMiner 2.8" pack (B0H11B33ZK) shipped RockBase's NM-CYD-C5 (ESP32-C5, CYD footprint). The enclosure is now drawn from RockBase's own 3D model: front panel, bottom shell (USB-C slot) and display coupon changed, the lid did not. **The wiring tables, firmware pins and bench steps in sections 3 to 5 still describe the CrowPanel's J7 / J6 / J10 connectors and are being redone for this board. Print the parts, but don't wire the display yet.**
+> **v13.3: the display board is an NM-CYD-C5, not the Elecrow CrowPanel.** The "NerdMiner 2.8" pack (B0H11B33ZK) shipped RockBase's NM-CYD-C5 (ESP32-C5, CYD footprint). The enclosure is now drawn from RockBase's own 3D model: front panel, bottom shell (USB-C slot) and display coupon changed, the lid did not. The wiring, firmware pins and bench steps below are for this board's CN1 and P1 connectors (1.25 mm, 4-pin). The SSR is now driven **active-high** from IO26.
 
 **Wiring sheets** (in [`docs/wiring/`](wiring/), also as one [printable PDF](wiring/reflow-wiring-all-sheets.pdf)):
 
@@ -30,7 +30,7 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | 1 | Inkbird SSR-40DA + aluminium heatsink | Input 3–32 VDC |
 | 1 | MAX6675 module + K-type thermocouple probe | |
 | 1 | KP200 smart outlet + a 5 V USB adapter | Always live; powers the display |
-| 3 | Grove (HY2.0-4P) to female DuPont cable, ≥ 20 cm | One each for J7, J6 and J10 (one may come with the display) |
+| 2 | 1.25 mm 4-pin ("Micro JST MX1.25" / "JST 1.25") to female DuPont cable, ≥ 20 cm | One for CN1, one for P1. CYD boards usually come with one or two; otherwise Amazon search "JST 1.25 4 pin to dupont". **Grove (HY2.0, 2.0 mm) cables do not fit** this board |
 | 1 | NEMA 5-15P → C13 cord, **14 AWG SJT, 15 A** | Not a PC cord (those are typically 18 AWG / 10 A) |
 | 1 | 15 A, 5 × 20 mm, **ceramic, time-delay** fuse | For the inlet's holder |
 | 1 m each | 14 AWG stranded hook-up wire, UL 1015 (600 V, 105 °C): black, white, green | Internal AC wiring |
@@ -38,8 +38,8 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | 1 | DROK AC multimeter 50–300 V / 100 A with split-core CT | Amazon B0B3WVG2V9. Snaps into the lid |
 | ~0.5 m each | 18 AWG hook-up wire, 600 V: black, white | Meter voltage leads (14 AWG also works if the meter's terminals take it) |
 | 1 | 14 AWG ring terminal sized for a heatsink screw | Heatsink ground bond. Measure the screw first |
-| ~15 cm | Heat-shrink tubing rated 600 V, to fit over the 4-wire Grove cable | Sleeves the SSR control cable through the mains bay; check the rating printed on the tubing |
-| small | Heat-shrink for the unused DuPont ends | 5 ends: J7 pins 1 and 4, J10 pins 2–4 |
+| ~15 cm | Heat-shrink tubing rated 600 V, to fit over the 2 SSR wires of the P1 cable | Sleeves the SSR control cable through the mains bay; check the rating printed on the tubing |
+| small | Heat-shrink for the unused DuPont end | 1 end: P1 pin 2 (IO8, already used through CN1) |
 | — | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic (M3: 2.7 mm; KP200: 2.8 mm). Drive each one in by hand, snug and no tighter: ASA threads strip if overtightened. To refit a screw, turn it backwards until it drops into its old thread before tightening |
 | 8 | M3 × 10 countersunk | Lid: 3 mm lid + about 7 mm of thread in the boss (holes are 10 mm deep). M3 × 8 also works (5 mm of thread); M3 × 6 is too short |
 | 6 | M3 × 10 countersunk | Front panel: 3 mm panel + 7 mm of thread in the post (holes are 8 mm deep). M3 × 8 also works (5 mm) |
@@ -66,17 +66,19 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
 
 ## 3. Bench checks before building in (USB power only, no mains)
 
-1. Note the CrowPanel's PCB revision on the silkscreen (Elecrow's V1.0, V2.0 and V2.1 schematics are identical for J6, J7 and J10), and check that the three 4-pin connectors are labelled as this guide expects: J7 `GPIO_D`, J6 `IIC`, J10 `UART1`. If your board is labelled differently, stop and compare it with the low-voltage map in section 4 before wiring anything.
-2. Meter J7 pin 3 → pin 4: **3.3 V**.
-3. Flash `firmware/bench_test/bench_test.ino` (Arduino IDE, board "ESP32 Dev Module", 115200 baud). With J7 pin 2 and 3 wired to the SSR's `T4` / `T3` and the MAX6675 wired per the table below:
-   * `s` → "IO32 reads 1 while released".
-   * `1` → SSR LED on for 3 s. Meter `T3`–`T4` while it is on: **≥ 3.0 V** (the SSR's minimum). Optionally the input current in series: expect well under 24 mA.
+1. Check the connector labels on the back of the board: `CN1` and `P1` on the long edge, `P5` beside the USB-C ports. If yours is labelled differently, stop and compare it with the low-voltage map in section 4 before wiring anything.
+2. Meter CN1 pin 1 → pin 4: **3.3 V**. (Pin 1 is the pin nearest the marked end of the connector; check against RockBase's pinout in the repo README.)
+3. Flash `firmware/bench_test/bench_test.ino` (Arduino IDE settings in the [firmware README](../firmware/reflow_controller/README.md): board "ESP32C5 Dev Module", USB CDC On Boot disabled, LovyanGFX installed; plug into the **USB-UART** port, 115200 baud).
+   * The screen shows red, green and blue bars with "TOP" at the edge nearest CN1 / P1. If it is upside down, set `TFT_ROTATION` to 3 in `config.h` (and in the bench sketch). If red shows blue, flip `C5_PANEL_BGR`; if black shows white, flip `C5_PANEL_INVERT`. Touching the screen draws dots (uncalibrated: it only shows that touch answers).
+   * With P1 pin 3 and pin 4 wired to the SSR's `T3` / `T4` and the MAX6675 wired per the table below:
+   * `s` → "IO26 reads 0" (released).
+   * `1` → SSR LED on for 3 s. Meter `T3`–`T4` while it is on: **≥ 3.0 V** (the SSR's minimum). If it reads under 3.0 V, stop: the SSR needs a transistor driver from the 5 V pin of P5 instead.
    * Press RESET and power-cycle a few times: the SSR LED must stay **off**.
    * `t` → temperature stream: room temperature, rising when you hold the probe tip.
 4. Fit the bare board to the display coupon (4 × M3 × 6 pan head straight into the standoffs, CN1 / P1 edge away from the notched edge). The whole active area shows, the glass doesn't touch the plastic (designed gap 0.6 mm), and touch works at the edges.
 5. Hold your USB-C cable's plug body against the size of the slot in the left side wall (15 × 9 mm): it must pass.
 
-The bench sketch was compiled and simulated on a PC against stub Arduino headers (checked: the MAX6675 bit decode, the open-thermocouple flag, the SSR on/auto-off sequence, and no `digitalWrite` before `pinMode`). It has not been built with the ESP32 toolchain; the Arduino IDE build is the first real compile.
+The bench sketch and the reflow firmware were compiled with the real ESP32-C5 toolchain (Arduino core 3.3 and 4.0, LovyanGFX 1.3.1) without errors or warnings. Neither has run on a board yet: the screen orientation, the colours and the SSR drive voltage are what this bench check confirms.
 
 ## 4. Assemble
 
@@ -87,7 +89,7 @@ The bench sketch was compiled and simulated on a PC against stub Arduino headers
    * Snap the DROK meter in from above (the outside face). Its long side runs left-to-right; turn it so the digits are upright from the front.
 3. **Display:**
    * If the acrylic case is fitted, take it off; it isn't used, and the board itself stays unmodified. Screw the board to the front panel with its CN1 / P1 / microSD edge toward the panel's **top** edge and the two USB-C ports toward the left side wall (as you face the front). The microSD card can't be reached once the panel is fitted, so insert one first if you want it.
-   * Plug the three Grove cables into J7, J6 and J10 now; the connectors face down and are harder to reach later.
+   * Plug the two 1.25 mm cables into CN1 and P1 now; they face up into the cable space above the board and are harder to reach later. The plugs are small and latch lightly: push each fully home.
 4. **SSR on the bench:**
    * Mount the SSR on the heatsink so that, once installed, **`T1`/`T2` are at the end toward the oven-socket side wall** (your right), and `T3`/`T4` are at the end toward the display pocket.
    * Land the two AC wires on `T1` and `T2`: stranded, twisted, **not tinned**, fully under the clamp plates. Leave them long enough to reach the Shelly `O` and the socket.
@@ -97,15 +99,15 @@ The bench sketch was compiled and simulated on a PC against stub Arduino headers
    * Heatsink into its fence (fins front-to-back, SSR facing the rear wall). The fence is 5 mm high; a rib under the lid holds the heatsink down once the lid is on.
    * Shelly: land its wires first, on the bench, as with the SSR: `L`, `N` and `O` in 14 AWG, each long enough to reach the Wagos and SSR `T1` (see the terminal map). Then drop it into its pocket on the left side wall, behind the display pocket, **screw heads facing into the box and wire entries up**. The pocket leaves under a millimetre between its back and the side wall, so its terminals can't be reached with it turned the other way.
    * Inlet into the rear wall and socket into the right side wall (both snap in).
-   * MAX6675 onto its stand in the display pocket (the 24 mm column near the left end of the pocket floor). Thread a cable tie through the tunnel in the column, lay the board on the pad between the lips with its screw terminals toward the left side wall and its terminal end about 8 mm past the pad, then close the tie over the board's middle (not over the terminal block or the header). The header end hangs free, so the DuPont plugs go underneath if your module's pins point down, or on top if they point up. Plug J6/J10 on before tightening the tie if the pins point down. The stand takes boards 25 to 32.5 mm long and up to 16 mm wide; if yours is a little wider, trim the lips with a knife.
+   * MAX6675 onto its stand in the display pocket (the 24 mm column near the left end of the pocket floor). Thread a cable tie through the tunnel in the column, lay the board on the pad between the lips with its screw terminals toward the left side wall and its terminal end about 8 mm past the pad, then close the tie over the board's middle (not over the terminal block or the header). The header end hangs free, so the DuPont plugs go underneath if your module's pins point down, or on top if they point up. Plug the DuPont ends on before tightening the tie if the pins point down. The stand takes boards 25 to 32.5 mm long and up to 16 mm wide; if yours is a little wider, trim the lips with a knife.
 6. **AC wiring:** follow [sheet 1](wiring/reflow-wiring-ac-mains.png) and the terminal map below.
    * **CT clamp:** open it, close it around the SSR `T2` → socket-hot wire only (A15), and let it lie on the floor between the oven socket and the inlet with the Wagos (a 58 × 37 mm zone, free to 37 mm above the floor). Tie the CT and the Wagos down through the two floor anchors there, so nothing can drift toward the SSR's terminals.
    * **Inlet and KP200 wires:** the inlet's leads run forward under the KP200's body (32 mm of height there). A third floor anchor, in the channel between the heatsink and the KP200, holds the KP200's and the Shelly's wires.
    * **Meter leads:** land the two voltage leads and the CT pair on the meter's rear terminals as labelled on the meter. Leave about 150 mm of slack on these and on the KP200 wires, so the lid can be laid on its back beside the box while still wired. Route them down behind the SSR, away from the heatsink and the vent slots.
 7. **Low-voltage wiring** ([sheet 2](wiring/reflow-wiring-low-voltage.png)):
-   * Slide the 600 V heat-shrink over the J7 cable, thread its bare ends through the slot in the display pocket's rear wall (at the heatsink end of the pocket, 9 mm above the floor), and land IO32 (J7 pin 2) on `T4` and 3V3 (J7 pin 3) on `T3`. The heat-shrink covers the cable from the slot to the SSR. Grove wires are thin: fold the stripped end double before clamping, or crimp a ferrule.
-   * Insulate the unused ends.
-   * Route J6/J10 to the MAX6675 on its stand. Land the thermocouple in its screw terminals now, before the front panel goes on: the pocket's sloped wall is above the board, so the screws are reached from the front at an angle. Pass the thermocouple through the hole in the left side wall, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the MAX6675's terminals. A pull on the lead from outside then stops at the tie.
+   * From the P1 cable, take the pin 3 (IO26) and pin 4 (GND) wires. Cut off their DuPont ends, slide the 600 V heat-shrink over both, thread them through the slot in the display pocket's rear wall (at the heatsink end of the pocket, 9 mm above the floor), and land IO26 (P1 pin 3) on `T3` (+) and GND (P1 pin 4) on `T4` (−). The heat-shrink covers the pair from the slot to the SSR. These wires are thin (about 28 AWG): strip 6 mm, fold the end double before clamping, or crimp a ferrule.
+   * P1 pin 1 (IO4) goes to the MAX6675 SCK. Insulate the unused P1 pin 2 end.
+   * Route the CN1 cable and the P1 pin 1 wire to the MAX6675 on its stand. Land the thermocouple in its screw terminals now, before the front panel goes on: the pocket's sloped wall is above the board, so the screws are reached from the front at an angle. Pass the thermocouple through the hole in the left side wall, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the MAX6675's terminals. A pull on the lead from outside then stops at the tie.
 8. **Close up:**
    * Front panel on (6 × M3 × 10 countersunk).
    * Lid on (8 × M3 × 10 countersunk; every screw is outside the KP200's faceplate). Lower it straight down: its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink, and its front rib into the top of the display pocket behind the board. Check that the meter's leads fold down behind the SSR and nothing is pinched: the meter body ends 7.5 mm above the SSR.
@@ -134,19 +136,19 @@ Identify hot / neutral / ground on the inlet with a meter (the fuse must be in t
 
 ### Low-voltage map
 
-| CrowPanel | Pin | To |
+| NM-CYD-C5 | Pin | To |
 | --- | --- | --- |
-| J7 GPIO_D | 2 IO32 | SSR `T4` (−) |
-| J7 GPIO_D | 3 3V3 | SSR `T3` (+) |
-| J7 GPIO_D | 1, 4 | not connected — **never put J7 pin 4 (GND) on the SSR** |
-| J6 IIC | 1 IO21 | MAX6675 CS |
-| J6 IIC | 2 IO22 | MAX6675 SCK |
-| J6 IIC | 3 3V3 | MAX6675 VCC |
-| J6 IIC | 4 GND | MAX6675 GND |
-| J10 UART1 | 1 IO16 | MAX6675 SO |
-| J10 UART1 | 2–4 | not connected |
+| P1 | 3 IO26 | SSR `T3` (+) |
+| P1 | 4 GND | SSR `T4` (−) |
+| P1 | 1 IO4 | MAX6675 SCK |
+| P1 | 2 IO8 | not connected (same pin as CN1 pin 3) |
+| CN1 | 1 3V3 | MAX6675 VCC |
+| CN1 | 2 IO9 | MAX6675 SO |
+| CN1 | 3 IO8 | MAX6675 CS |
+| CN1 | 4 GND | MAX6675 GND |
+| P5 | all | not connected |
 
-Pin numbers are from Elecrow's schematic. Grove cable colours vary, so check each wire against the pin with a meter before landing it.
+Pin numbers are from RockBase's schematic. CN1 is also the bus of the board's on-board AHT20 sensor; the MAX6675 shares it safely (the firmware never talks to the AHT20). Cable colours vary, so check each wire against its pin with a meter before landing it.
 
 ## 5. First power
 
@@ -168,7 +170,7 @@ Leave the oven's own thermostat in circuit (set to maximum): it stays an indepen
 
 ## 6. Reflow firmware
 
-The firmware is in [`firmware/reflow_controller/`](../firmware/reflow_controller/). [Its README](../firmware/reflow_controller/README.md) has the Arduino IDE setup, every abort message and the tuning notes. It has been tested on a PC against a simulated oven and Shelly ([`firmware/host_test/`](../firmware/host_test/README.md)), not on hardware, so the first compile and the first runs are bench work, in this order:
+The firmware is in [`firmware/reflow_controller/`](../firmware/reflow_controller/). [Its README](../firmware/reflow_controller/README.md) has the Arduino IDE setup, every abort message and the tuning notes. It compiles for the ESP32-C5 and has been tested on a PC against a simulated oven and Shelly ([`firmware/host_test/`](../firmware/host_test/README.md)), not on hardware, so the first runs are bench work, in this order:
 
 1. **Flash it.** Copy `secrets.example.h` to `secrets.h`, put in your Wi-Fi name, password and the Shelly's IP address, and upload. Calibrate touch when it asks.
 2. **No mains, `SHELLY_REQUIRED false`:** press START. The SSR LED pulses and the serial monitor (115200) prints CSV lines. Pull the thermocouple plug: the run must abort with "Thermocouple not reading". (Left alone, the run aborts after a minute or two with "No temp rise: check probe", because nothing is heating the probe.) Set `SHELLY_REQUIRED true` again and re-flash.
@@ -185,5 +187,5 @@ The firmware is in [`firmware/reflow_controller/`](../firmware/reflow_controller
 
 * Everything in the mains bay is reached by taking the lid off (8 screws, all visible). The meter and KP200 lift with it; with the slack from step 4.6 the lid lies on its back beside the box.
 * DROK meter out: lid off, squeeze the clips on the two long sides, push it up and out.
-* Display, Grove cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the bead under the lid's front edge. Refit top edge first.
+* Display, its two cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the bead under the lid's front edge. Refit top edge first.
 * Fuse: in the inlet's drawer, from outside, cord unplugged.
