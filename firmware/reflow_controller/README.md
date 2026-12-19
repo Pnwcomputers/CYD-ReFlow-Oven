@@ -2,7 +2,7 @@
 
 Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of the SSR, safety aborts, and a heartbeat to the Shelly 1PM Gen4 so the Shelly cuts the oven if this board hangs.
 
-> ⚠️ Not yet run on hardware. The sketch runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 27 scenarios for each board). That tests the logic, not the hardware. The first real compile is in the Arduino IDE, and the first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 5).
+> ⚠️ Not yet run on hardware. It compiles with the real toolchains (NM-CYD-C5: Arduino-ESP32 core 3.3.x and 4.0 with LovyanGFX 1.3.1; CrowPanel: core 3.x with TFT_eSPI 2.5.43), and it runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 27 scenarios for each board). That tests the build and the logic, not the hardware. The first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 5).
 
 ## Files
 
@@ -13,14 +13,26 @@ Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of 
 | `secrets.example.h` | **Copy to `secrets.h` and edit:** Wi-Fi name, password, Shelly IP. `secrets.h` is git-ignored |
 | `profiles.h` | Reflow profiles (Sn63/Pb37, Sn42/Bi58 low-temp, SAC305, 120 °C bake) |
 | `types.h` | Structs and enums. Kept out of the `.ino` because the Arduino IDE puts its generated function prototypes above anything defined there |
-| `board.h` | Display and touch code for each supported board |
-| `User_Setup_CrowPanel28.h` | TFT_eSPI setup for the CrowPanel 2.8 |
+| `board.h` | Display and touch code for each supported board (LovyanGFX for the NM-CYD-C5, TFT_eSPI for the others) |
+| `User_Setup_CrowPanel28.h` | TFT_eSPI setup for the CrowPanel 2.8 (not used by the NM-CYD-C5) |
 | `../shelly/reflow_supervisor.js` | Script that runs on the Shelly itself (independent safety layer) |
 | `../host_test/` | Runs this sketch on a PC against a simulated oven and Shelly (`./run.sh`) |
 
 ## Supported boards
 
-**Elecrow CrowPanel 2.8" ESP32 HMI (default).** The board the v12 enclosure is designed for. Elecrow also sells it as the "2.8inch ESP32 Solo Miner / NerdMiner" display (Amazon ASIN B0H11B33ZK, a 2-pack): same ESP32-WROOM-32-N4, ILI9341V, resistive touch and connectors. Wiring: [sheet 2 of the wiring diagrams](../../docs/wiring/reflow-wiring-low-voltage.png) (SSR on J7 IO32, active-low; MAX6675 on J6/J10).
+**RockBase NM-CYD-C5 2.8" (default).** ESP32-C5, ST7789 240 × 320, XPT2046 resistive touch. This is what the Amazon "NerdMiner 2.8" 2-pack (B0H11B33ZK) actually ships, and what the v13.3 enclosure is drawn for. Pinout and 3D model: [RockBase-lab/NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5). Wiring: [sheet 2 of the wiring diagrams](../../docs/wiring/reflow-wiring-low-voltage.png).
+
+| Connector | Pin | To |
+| --- | --- | --- |
+| P1 | 3 IO26 | SSR + (`T3`), **active-high** |
+| P1 | 4 GND | SSR − (`T4`) |
+| P1 | 1 IO4 | MAX6675 SCK |
+| P1 | 2 IO8 | not connected (same pin as CN1 pin 3) |
+| CN1 | 1 3V3 / 2 IO9 / 3 IO8 / 4 GND | MAX6675 VCC / SO / CS / GND |
+
+Why these pins: the board has only IO4, IO5, IO8, IO9 and IO26 free on connectors. IO26 is the only one on the same connector as a GND that isn't shared with the MAX6675. CN1's IO8/IO9 are also the I2C lines of the on-board AHT20 sensor (with 4.7 k pull-ups); the MAX6675 only drives SO while CS (= SCL) is low, so the AHT20 never sees a START condition. IO26 is a boot-strapping pin, but only when IO28 (BOOT) is low, and the SSR's input loads it low at reset, so the SSR stays off through boot and reset. The pin is driven at full drive strength (40 mA rated, ≥ 2.64 V); the bench test checks that the SSR sees ≥ 3.0 V. No buzzer is wired (the on-board speaker amp shares IO26).
+
+**Elecrow CrowPanel 2.8" ESP32 HMI.** Uncomment `BOARD_CROWPANEL_28` in `config.h`. The board the v12 to v13.2 enclosures were drawn for (holes 78.7 × 47, so it doesn't fit the v13.3 front panel). SSR active-low on J7 IO32 (J7 pin 2 → `T4`, pin 3 3V3 → `T3`); MAX6675 CS IO21 / SCK IO22 on J6, SO IO16 on J10 pin 1.
 
 **Freenove ESP32-S3 Display 3.5" (FNK0104N), backup option.** Uncomment `BOARD_FREENOVE_S3_35` in `config.h`. It needs a new front panel. Wiring, from Freenove's schematic (only these four lines are free):
 
@@ -35,9 +47,23 @@ Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of 
 | P2 | 3 TXD0 / IO43 | MAX6675 SCK |
 | P2 | 4 RXD0 / IO44 | MAX6675 SO |
 
-IO45/IO46 have weak pull-downs at reset, so the SSR stays off through boot. Here the SSR is active-high (pin to GND), the opposite of the CrowPanel. Check the pin order against the silkscreen with a meter before wiring.
+IO45/IO46 have weak pull-downs at reset, so the SSR stays off through boot. Here the SSR is active-high (pin to GND), as on the NM-CYD-C5 and the opposite of the CrowPanel. Check the pin order against the silkscreen with a meter before wiring.
 
 ## Arduino IDE setup
+
+### NM-CYD-C5 (default)
+1. Boards Manager: **esp32 by Espressif, 3.3.0 or later** (the ESP32-C5 arrived in 3.3; 3.3.x and 4.0 both build this sketch). Board: **ESP32C5 Dev Module**.
+2. Tools: **Flash Size: 16MB**, **Partition Scheme: 16M Flash (3MB APP/9.9MB FATFS)**, **USB CDC On Boot: Disabled**. The sketch is about 1.35 MB, so the default 1.2 MB app partition is too small ("Sketch too big").
+3. Library Manager: **LovyanGFX** (1.3.1 tested). TFT_eSPI isn't needed for this board: the stock TFT_eSPI doesn't support the ESP32-C5.
+4. Copy `secrets.example.h` to `secrets.h` (same folder) and put your Wi-Fi name, password and the Shelly's IP address in it.
+5. Plug the USB cable into the **USB-UART** port (the one wired to the CH340), pick its serial port, and upload. If the upload doesn't start, hold BOOT, tap RESET, release BOOT. In the enclosure the board runs from the internal 5 V module (soldered to its S3 / S1 pads); the USB cable through the side-wall slot is only for flashing and the serial log, and it's fine to plug it in with the rocker on.
+6. On first boot it runs touch calibration (tap each corner marker). To recalibrate later, hold a finger on the screen while it boots.
+
+### Screen check (NM-CYD-C5)
+The first flash of `../bench_test/bench_test.ino` draws red, green and blue bars and "TOP". With the board mounted (CN1 / P1 edge up), "TOP" must be at the top:
+* Upside down → `TFT_ROTATION` 3 instead of 1 in `config.h`, then recalibrate touch.
+* Red and blue swapped → flip `C5_PANEL_BGR`. Black background shows white → flip `C5_PANEL_INVERT`.
+* The bench sketch has its own copy of these three settings at the top; change both.
 
 ### CrowPanel 2.8
 1. Boards Manager: **esp32 by Espressif, 3.x**. Board: **ESP32 Dev Module**.
@@ -65,7 +91,7 @@ The serial port (115200) logs CSV lines `t_s,setpoint_c,temp_c,duty_pct,ssr,mode
 
 ## The Shelly link
 
-The Shelly calls run in their own task on the other CPU core, so a slow network call never delays the SSR.
+The Shelly calls run in their own task (on the other CPU core on the CrowPanel and Freenove; on the single-core ESP32-C5 the two tasks share the core in 1 ms slices), so a slow network call never delays the SSR.
 
 * **Heartbeat.** Every 15 s: `Switch.GetStatus`, then `Switch.Set on=true toggle_after=30`. A failed call is retried every 2 s. A Wi-Fi dropout of a few seconds does not end the run; 25 s without a successful call does ("Lost contact with Shelly"), which is before the Shelly's own 30 s timeout.
 * **The relay is closed once per run.** After that the board only keeps a closed relay closed. If the status call shows the relay open (the Shelly's power, current or temperature limit, the supervisor script, the timeout, or someone in the app), the board leaves it open and aborts with "Shelly opened its relay".
