@@ -29,7 +29,10 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | 1 | Shelly 1PM Gen4 | EU `S4SW-001P16EU` in the reference build (supply range 110–240 V~). The US version is sold as "Shelly 1PM Gen4 UL-Certified" |
 | 1 | Inkbird SSR-40DA + aluminium heatsink | Input 3–32 VDC |
 | 1 | MAX6675 module + K-type thermocouple probe | |
-| 1 | KP200 smart outlet + a 5 V USB adapter | Always live; powers the display |
+| 1 | KP200 smart outlet | Always-live accessory outlet in the lid |
+| 1 | **Mean Well IRM-05-5** 5 V / 1 A sealed AC-DC module (Amazon: "Mean Well IRM-05-5") | Powers the display from inside the box. 45.7 × 25.4 × 21.5 mm, PCB pins: you solder four wires to it |
+| 1 | WAGO 221-413 (3-port) | Neutral splice for the meter and the 5 V module (the 5-port neutral is full) |
+| ~30 cm each | 22–24 AWG stranded wire, red and black | 5 V module → board's 5 V / GND pads |
 | 2 | 1.25 mm 4-pin ("Micro JST MX1.25" / "JST 1.25") to female DuPont cable, ≥ 20 cm | One for CN1, one for P1. CYD boards usually come with one or two; otherwise Amazon search "JST 1.25 4 pin to dupont". **Grove (HY2.0, 2.0 mm) cables do not fit** this board |
 | 1 | NEMA 5-15P → C13 cord, **14 AWG SJT, 15 A** | Not a PC cord (those are typically 18 AWG / 10 A) |
 | 1 | 15 A, 5 × 20 mm, **ceramic, time-delay** fuse | For the inlet's holder |
