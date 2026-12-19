@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1400" viewBox="0 0 1800 1400">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1470" viewBox="0 0 1800 1470">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
-<rect width="1800" height="1400" fill="#ffffff"/>
+<rect width="1800" height="1470" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 2 of 3 — Low-voltage and signal wiring (3.3 V / 5 V), NM-CYD-C5</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Controller, temperature sensor, SSR drive, USB power and the Wi-Fi safety link. Tags D1…D7 match the table. Cable colours vary: confirm each wire against the pin with a meter before landing it.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Controller, temperature sensor, SSR drive, internal 5 V power and the Wi-Fi safety link. Tags D1…D9 match the table. Cable colours vary: confirm each wire against the pin with a meter before landing it.</text>
 <rect x="30" y="84" width="152" height="46" rx="8" fill="#eef5ff" stroke="#1f5fa8" stroke-width="1.8"/>
 <text x="106.0" y="103" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">K thermocouple</text>
 <text x="106.0" y="120" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">in the oven</text>
@@ -44,9 +44,9 @@
 <rect x="640" y="630" width="120" height="76" rx="4" fill="#c0c5cb" stroke="#555" stroke-width="2"/>
 <text x="700" y="664" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">ESP32-C5</text>
 <text x="700" y="681" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#111">WROOM-1</text>
-<text x="800.0" y="560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#2b1a00">RockBase NM-CYD-C5</text>
-<text x="800.0" y="580" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#5a3a00">(Amazon "NerdMiner 2.8")</text>
-<text x="800.0" y="602" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#7a1d00">back view, as mounted: CN1 / P1 edge UP</text>
+<text x="800.0" y="546" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#2b1a00">RockBase NM-CYD-C5</text>
+<text x="800.0" y="564" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#5a3a00">(Amazon "NerdMiner 2.8")</text>
+<text x="800.0" y="582" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#7a1d00">back view, as mounted: CN1 / P1 edge UP</text>
 <text x="890.0" y="670" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#5a3a00">2.8" touch screen on the</text>
 <text x="890.0" y="686" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#5a3a00">other side, facing the front</text>
 <rect x="930" y="436" width="60" height="40" rx="3" fill="#9aa2ab" stroke="#555" stroke-width="1.5"/>
@@ -57,7 +57,7 @@
 <rect x="1010" y="526" width="34" height="40" rx="6" fill="#c9ced4" stroke="#555" stroke-width="2"/>
 <text x="1002" y="550" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="end" fill="#5a3a00">USB (not used)</text>
 <rect x="1018" y="586" width="24" height="54" rx="3" fill="#f5f0df" stroke="#555" stroke-width="1.5"/>
-<text x="1012" y="616" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="end" fill="#5a3a00">P5 (not used)</text>
+<text x="1012" y="656" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="end" fill="#5a3a00">P5 (not used)</text>
 <rect x="640" y="438" width="104" height="30" rx="3" fill="#f5f0df" stroke="#555" stroke-width="2"/>
 <text x="692" y="524" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2b1a00">P1</text>
 <rect x="652" y="438" width="8" height="14" rx="1" fill="#c9a23a" stroke="#7a6220" stroke-width="1"/>
@@ -119,13 +119,42 @@
 <polyline points="656,440 656,410 560,410 560,574 410,574 410,676 186,676 186,636" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="545.0" y="489" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="560" y="505" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">D2</text>
-<rect x="392" y="540" width="140" height="48" rx="10" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7,4"/>
-<text x="470" y="612" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">Slot in the pocket</text>
-<text x="470" y="630" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">wall: the only</text>
-<text x="470" y="648" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">crossing. Sleeve</text>
-<text x="470" y="666" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">D1 + D2 in 600 V</text>
-<text x="470" y="684" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">heat-shrink from</text>
-<text x="470" y="702" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">the slot to the SSR.</text>
+<rect x="392" y="540" width="140" height="92" rx="10" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="7,4"/>
+<text x="470" y="652" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">Slot in the pocket</text>
+<text x="470" y="670" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">wall: the only</text>
+<text x="470" y="688" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">crossing. Sleeve</text>
+<text x="470" y="706" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">D1, D2 and D8, D9</text>
+<text x="470" y="724" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">in 600 V heat-</text>
+<text x="470" y="742" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">shrink on the</text>
+<text x="470" y="760" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#b85c00">mains side.</text>
+<rect x="70" y="222" width="220" height="110" rx="6" fill="#2b2b2b" stroke="#111" stroke-width="2.5"/>
+<text x="180.0" y="258" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">MEAN WELL</text>
+<text x="180.0" y="280" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#ffd24d">IRM-05-5</text>
+<text x="180.0" y="300" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#ddd">in 100-240 V AC</text>
+<text x="180.0" y="316" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#ddd">out 5 V 1 A</text>
+<circle cx="70" cy="262" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="80" y="267" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#fff">AC/L</text>
+<circle cx="70" cy="312" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="80" y="317" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#fff">AC/N</text>
+<circle cx="290" cy="262" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="280" y="267" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#fff">+V</text>
+<circle cx="290" cy="312" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="280" y="317" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#fff">−V</text>
+<text x="180.0" y="350" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">5 V module · floor cradle under the KP200</text>
+<text x="180.0" y="366" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">pins soldered + heat-shrunk on the bench</text>
+<polyline points="290,262 428,262 428,596 950,596 950,608" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290,262 428,262 428,596 950,596 950,608" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="685.0" y="585" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="700" y="601" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">D8</text>
+<polyline points="290,312 438,312 438,620 935,620 935,608" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290,312 438,312 438,620 935,620 935,608" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="785.0" y="609" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="800" y="625" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">D9</text>
+<circle cx="920" cy="608" r="6" fill="#e6c86e" stroke="#8a6d1a" stroke-width="2"/>
+<circle cx="935" cy="608" r="6" fill="#e6c86e" stroke="#8a6d1a" stroke-width="2"/>
+<circle cx="950" cy="608" r="6" fill="#e6c86e" stroke="#8a6d1a" stroke-width="2"/>
+<text x="960" y="612" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#b22222">S3 5 V</text>
+<text x="935" y="640" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">S1 GND</text>
 <line x1="704" y1="440" x2="704" y2="414" stroke="#999" stroke-width="3"/>
 <rect x="697" y="394" width="14" height="22" rx="3" fill="#555" stroke="#222" stroke-width="1"/>
 <text x="704" y="388" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#b22222">cap</text>
@@ -202,28 +231,16 @@
 <text x="1605" y="410" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#111">K thermocouple: yellow +, red −,</text>
 <text x="1605" y="428" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">through the round hole in the left side wall.</text>
 <text x="1605" y="446" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">Probe tip in the middle of the oven, in air.</text>
-<rect x="1500" y="640" width="150" height="170" rx="12" fill="#fbfbfb" stroke="#555" stroke-width="2.5"/>
-<rect x="1549.0" y="647.9" width="80" height="76" rx="14" fill="#f1f1f1" stroke="#888" stroke-width="1.5"/>
-<rect x="1573.0" y="663.9" width="5" height="18" rx="1" fill="#222" stroke="#222" stroke-width="0"/>
-<rect x="1600.0" y="663.9" width="5" height="14" rx="1" fill="#222" stroke="#222" stroke-width="0"/>
-<path d="M1583.0,707.9 a6,6 0 1 1 12,0 z" fill="#222"/>
-<circle cx="1632" cy="685.9" r="7" fill="#e6e6e6" stroke="#888" stroke-width="1.5"/>
-<rect x="1549.0" y="726.1" width="80" height="76" rx="14" fill="#f1f1f1" stroke="#888" stroke-width="1.5"/>
-<rect x="1573.0" y="742.1" width="5" height="18" rx="1" fill="#222" stroke="#222" stroke-width="0"/>
-<rect x="1600.0" y="742.1" width="5" height="14" rx="1" fill="#222" stroke="#222" stroke-width="0"/>
-<path d="M1583.0,786.1 a6,6 0 1 1 12,0 z" fill="#222"/>
-<circle cx="1632" cy="764.1" r="7" fill="#e6e6e6" stroke="#888" stroke-width="1.5"/>
-<text x="1575" y="632" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">KP200 in the lid (mains: sheet 1)</text>
-<rect x="1670" y="700" width="70" height="60" rx="8" fill="#fafafa" stroke="#666" stroke-width="2"/>
-<rect x="1692" y="740" width="26" height="12" rx="2" fill="#333" stroke="#111" stroke-width="1"/>
-<text x="1705" y="722" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">5 V</text>
-<text x="1705" y="736" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#444">USB</text>
-<polyline points="1705,700 1705,494 1044,494" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1705,700 1705,494 1044,494" fill="none" stroke="#555" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1520" y="640" width="200" height="120" rx="10" fill="#eef2f6" stroke="#555" stroke-width="2"/>
+<text x="1620" y="690" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111">PC / laptop</text>
+<text x="1620" y="712" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">only when flashing</text>
+<text x="1620" y="728" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">or logging a run</text>
+<polyline points="1620,640 1620,494 1044,494" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1620,640 1620,494 1044,494" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10,8"/>
 <rect x="1220.5" y="483" width="39" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="1240" y="499" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">USB</text>
-<text x="1070" y="528" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">USB-A to C cable, 5 V, into the USB-UART port.</text>
-<text x="1070" y="544" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Runs outside the box, in through the left-wall slot.</text>
+<text x="1070" y="528" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">USB-C data cable into the USB-UART port, through</text>
+<text x="1070" y="544" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">the left-wall slot. Not needed in normal use.</text>
 <rect x="110" y="800" width="200" height="150" rx="22" fill="#1c3f6e" stroke="#0d2240" stroke-width="2.5"/>
 <text x="210" y="862" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#fff">Shelly</text>
 <text x="210" y="886" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#cfe0f5">1PM Gen4</text>
@@ -308,12 +325,26 @@
 <text x="514" y="1304" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">nothing: cap it</text>
 <text x="744" y="1304" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111"></text>
 <rect x="40" y="1310" width="948" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="46" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB</text>
-<line x1="96" y1="1321" x2="136" y2="1321" stroke="#555" stroke-width="3"/>
-<text x="154" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB-UART</text>
-<text x="304" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V power + programming</text>
-<text x="514" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB adapter in the KP200</text>
-<text x="744" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB-A to C cable</text>
+<text x="46" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">D8</text>
+<line x1="96" y1="1321" x2="136" y2="1321" stroke="#d62728" stroke-width="3"/>
+<text x="154" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">S3 pad (back)</text>
+<text x="304" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V in</text>
+<text x="514" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V module +V</text>
+<text x="744" y="1326" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">22-24 AWG, soldered</text>
+<rect x="40" y="1332" width="948" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="46" y="1348" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">D9</text>
+<line x1="96" y1="1343" x2="136" y2="1343" stroke="#1a1a1a" stroke-width="3"/>
+<text x="154" y="1348" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">S1 pad (back)</text>
+<text x="304" y="1348" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GND</text>
+<text x="514" y="1348" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V module −V</text>
+<text x="744" y="1348" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">22-24 AWG, soldered</text>
+<rect x="40" y="1354" width="948" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="46" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB</text>
+<line x1="96" y1="1365" x2="136" y2="1365" stroke="#555" stroke-width="3"/>
+<text x="154" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">USB-UART</text>
+<text x="304" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">programming + serial log</text>
+<text x="514" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">PC, only when flashing</text>
+<text x="744" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">not plugged in normally</text>
 <text x="1010" y="1128" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Two 1.25 mm 4-pin to female DuPont cables (CYD style), one for CN1, one</text>
 <text x="1010" y="1149" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">  for P1. Cut the DuPont ends off P1 pins 3 and 4 and strip them for the SSR.</text>
 <text x="1010" y="1170" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• The SSR is switched on its + side: IO26 drives terminal 3 (+) HIGH, and</text>
@@ -324,4 +355,6 @@
 <text x="1010" y="1275" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">  through reset, and light when the firmware calls for heat.</text>
 <text x="1010" y="1296" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• MAX6675 header order differs between modules: go by its printed labels.</text>
 <text x="1010" y="1317" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Leave the speaker connector empty (IO26 also feeds the amplifier).</text>
+<text x="1010" y="1338" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• 5 V: the USB-C ports and P5 face the side wall, so no plug fits from</text>
+<text x="1010" y="1359" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">  inside. Solder D8 / D9 to the S3 / S1 pads and tape them to the board.</text>
 </svg>

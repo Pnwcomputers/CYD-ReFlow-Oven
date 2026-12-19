@@ -1,9 +1,9 @@
-"""Generate the v13.3 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.4 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
   reflow-wiring-ac-mains.svg      sheet 1: mains wiring, wire by wire
-  reflow-wiring-low-voltage.svg   sheet 2: controller, sensor, SSR drive, USB, Wi-Fi
+  reflow-wiring-low-voltage.svg   sheet 2: controller, sensor, SSR drive, 5 V power, USB, Wi-Fi
   reflow-layout-clearances.svg    sheet 3: where everything sits, to scale
 PNG and PDF copies: node tools/render_diagrams.js (needs Playwright/Chromium).
 
@@ -231,6 +231,23 @@ def usb_adapter(s, x, y):
     s.text(x + 35, y + 36, "USB", 11, anchor="middle", fill="#444")
 
 
+def irm05(s, x, y, w=230, h=120):
+    """Mean Well IRM-05-5 sealed 5 V module. Returns pin points (L, N, +, -)."""
+    s.rect(x, y, w, h, "#2b2b2b", "#111", 2.5, 6)
+    s.text(x + w / 2, y + 36, "MEAN WELL", 13, "bold", "middle", "#fff")
+    s.text(x + w / 2, y + 58, "IRM-05-5", 17, "bold", "middle", "#ffd24d")
+    s.text(x + w / 2, y + 78, "in 100-240 V AC", 11.5, anchor="middle", fill="#ddd")
+    s.text(x + w / 2, y + 94, "out 5 V 1 A", 11.5, anchor="middle", fill="#ddd")
+    pins = {"L": (x, y + 40), "N": (x, y + 90), "+": (x + w, y + 40), "-": (x + w, y + 90)}
+    for k, lab in (("L", "AC/L"), ("N", "AC/N")):
+        s.circ(*pins[k], 5, "#d9d9d9", "#111", 2); s.text(pins[k][0] + 10, pins[k][1] + 5, lab, 11, "bold", fill="#fff")
+    for k, lab in (("+", "+V"), ("-", "−V")):
+        s.circ(*pins[k], 5, "#d9d9d9", "#111", 2); s.text(pins[k][0] - 10, pins[k][1] + 5, lab, 11, "bold", "end", "#fff")
+    s.text(x + w / 2, y + h + 18, "5 V module · floor cradle under the KP200", 12, "bold", "middle")
+    s.text(x + w / 2, y + h + 34, "pins soldered + heat-shrunk on the bench", 11.5, anchor="middle", fill="#444")
+    return pins
+
+
 def nm_cyd_c5(s, x, y, w=440, h=290):
     """RockBase NM-CYD-C5, seen from the back as mounted: CN1 / P1 edge UP,
     USB-C ports on the right (toward the left side wall seen from the front)."""
@@ -241,9 +258,9 @@ def nm_cyd_c5(s, x, y, w=440, h=290):
     s.rect(x + 40, y + 190, 120, 76, "#c0c5cb", "#555", 2, 4)
     s.text(x + 100, y + 224, "ESP32-C5", 13, "bold", "middle")
     s.text(x + 100, y + 241, "WROOM-1", 11, anchor="middle")
-    s.text(x + w / 2 - 20, y + 120, "RockBase NM-CYD-C5", 17, "bold", "middle", "#2b1a00")
-    s.text(x + w / 2 - 20, y + 140, '(Amazon "NerdMiner 2.8")', 12.5, anchor="middle", fill="#5a3a00")
-    s.text(x + w / 2 - 20, y + 162, "back view, as mounted: CN1 / P1 edge UP", 12, "bold", "middle", "#7a1d00")
+    s.text(x + w / 2 - 20, y + 106, "RockBase NM-CYD-C5", 17, "bold", "middle", "#2b1a00")
+    s.text(x + w / 2 - 20, y + 124, '(Amazon "NerdMiner 2.8")', 12.5, anchor="middle", fill="#5a3a00")
+    s.text(x + w / 2 - 20, y + 142, "back view, as mounted: CN1 / P1 edge UP", 12, "bold", "middle", "#7a1d00")
     s.text(x + w / 2 + 70, y + 230, '2.8" touch screen on the', 11.5, anchor="middle", fill="#5a3a00")
     s.text(x + w / 2 + 70, y + 246, "other side, facing the front", 11.5, anchor="middle", fill="#5a3a00")
     # microSD on the top edge, right of CN1
@@ -257,7 +274,7 @@ def nm_cyd_c5(s, x, y, w=440, h=290):
     s.text(x + w - 38, y + 110, "USB (not used)", 10.5, anchor="end", fill="#5a3a00")
     # P5 beside the ports
     s.rect(x + w - 22, y + 146, 24, 54, "#f5f0df", "#555", 1.5, 3)
-    s.text(x + w - 28, y + 176, "P5 (not used)", 10.5, anchor="end", fill="#5a3a00")
+    s.text(x + w - 28, y + 216, "P5 (not used)", 10.5, anchor="end", fill="#5a3a00")
     return w, h
 
 
@@ -339,16 +356,16 @@ def table(s, x, y, cols, rows, widths, size=13, rh=22, swatch=None):
 
 # ====================================================================== sheet 1
 def sheet_ac(path):
-    s = Sheet(1800, 1500, "Sheet 1 of 3 — AC mains wiring (120 V)",
-              "Reflow oven controller v13.2. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. "
+    s = Sheet(1800, 1840, "Sheet 1 of 3 — AC mains wiring (120 V)",
+              "Reflow oven controller v13.4. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. "
               "UNPLUG the cord before touching anything on this sheet.")
     flow(s, 30, 84, [("Wall outlet", "120 V AC"), ("Inlet", "15 A fuse + rocker"), ("HOT Wago", "splits the feed"),
                      ("Shelly relay", "safety cut-off"), ("SSR", "pulsed by the ESP32"), ("CT clamp", "meter reads amps"),
                      ("Oven socket", "NEMA 5-15R"), ("Oven", "heating elements")], color="#b22222", fill="#fdeeee")
 
     # enclosure outline (AC bay)
-    s.rect(20, 150, 1480, 960, "none", "#9aa5b1", 2, 12, dash="10,6")
-    s.text(36, 1100, "MAINS BAY of the enclosure. The DROK meter and the KP200 sit in the lid above it.", 13, "bold", fill="#b22222")
+    s.rect(20, 150, 1480, 1180, "none", "#9aa5b1", 2, 12, dash="10,6")
+    s.text(36, 1320, "MAINS BAY of the enclosure. The DROK meter and the KP200 sit in the lid above it.", 13, "bold", fill="#b22222")
 
     # devices
     wall_plug(s, 60, 200)
@@ -372,11 +389,11 @@ def sheet_ac(path):
     kp200(s, 640, 480)
     for ty, lab in ((530, "Line"), (590, "Neutral"), (650, "Ground")):
         s.term(640, ty, lab, "r", 11)
-    usb_adapter(s, 836, 608)
-    s.text(872, 684, "USB adapter in the", 11.5, anchor="middle", fill="#444")
-    s.text(872, 698, "bottom socket", 11.5, anchor="middle", fill="#444")
     s.text(735, 456, "Kasa KP200 smart outlet", 13, "bold", "middle")
-    s.text(735, 473, "in the lid · always live · top socket blanked", 11.5, anchor="middle", fill="#444")
+    s.text(735, 473, "in the lid · always live · accessory outlet", 11.5, anchor="middle", fill="#444")
+    # v13.4: the display's 5 V module, on the floor under the KP200
+    wn2 = wago(s, 600, 1150, 3, "NEUTRAL 2", "#8a8a8a")
+    psu = irm05(s, 820, 1110)
     socket(s, 1290, 640)
     s.term(1345, 640, "", "t"); s.text(1362, 662, "HOT", 11, "bold", fill="#fff")
     s.term(1290, 710, "", "l"); s.text(1302, 714, "N", 12, "bold", fill="#fff")
@@ -404,7 +421,7 @@ def sheet_ac(path):
     s.wire([(280, 460), (342, 460), (342, wn[2]), (380, wn[2])], NEU, tag="A5", tagpos=(342, 520))
     s.wire([(470, wn[0]), (555, wn[0]), (555, 290), (640, 290)], NEU, tag="A6", tagpos=(555, 400))
     s.wire([(470, wn[1]), (575, wn[1]), (575, 590), (640, 590)], NEU, tag="A7", tagpos=(520, wn[1]))
-    s.wire([(470, wn[2]), (505, wn[2]), (505, 760), (1210, 760), (1210, 710), (1290, 710)], NEU, tag="A8", tagpos=(760, 760))
+    s.wire([(470, wn[3]), (505, wn[3]), (505, 760), (1210, 760), (1210, 710), (1290, 710)], NEU, tag="A8", tagpos=(760, 760))
     s.wire([(280, 500), (305, 500), (305, wg[2]), (380, wg[2])], GND, tag="A10", tagpos=(305, 700))
     s.wire([(470, wg[0]), (612, wg[0]), (612, 650), (640, 650)], GND, tag="A11", tagpos=(500, wg[0]))
     s.wire([(470, wg[1]), (530, wg[1]), (530, 795), (1230, 795), (1230, 770), (1290, 770)], GND, tag="A12", tagpos=(1000, 795))
@@ -412,8 +429,16 @@ def sheet_ac(path):
     s.wire([(840, 215), (905, 215), (905, 146), (t["T1"][0], 146), t["T1"]], HOT, tag="A14", tagpos=(985, 146))
     s.wire([t["T2"], (t["T2"][0], 146), (1345, 146), (1345, 640)], HOT, tag="A15", tagpos=(1345, 560))
     # meter sense leads (thin) and CT
-    s.wire([(380, wh[4]), (362, wh[4]), (362, 1050), (930, 1050), (930, 1014)], HOT, 3.5, tag="A4", tagpos=(640, 1050))
-    s.wire([(380, wn[4]), (350, wn[4]), (350, 1072), (980, 1072), (980, 1014)], NEU, 3.5, tag="A9", tagpos=(760, 1072))
+    s.wire([(380, wh[4]), (358, wh[4]), (358, 1050), (930, 1050), (930, 1014)], HOT, 3.5, tag="A4", tagpos=(640, 1050))
+    s.wire([(380, wn[4]), (350, wn[4]), (350, wn2[0]), (600, wn2[0])], NEU, 3.5, tag="A16", tagpos=(470, wn2[0]))
+    s.wire([(690, wn2[1]), (760, wn2[1]), (760, 1072), (980, 1072), (980, 1014)], NEU, 3.5, tag="A9", tagpos=(860, 1072))
+    s.wire([(690, wn2[2]), (790, wn2[2]), (790, psu["N"][1]), psu["N"]], NEU, 3.5, tag="A18", tagpos=(740, wn2[2] + 26))
+    s.wire([(380, wh[3]), (368, wh[3]), (368, 1290), (805, 1290), (805, psu["L"][1]), psu["L"]], HOT, 3.5, tag="A17", tagpos=(600, 1290))
+    for (px, py), col, lab in ((psu["+"], RED, "+5 V"), (psu["-"], BLK, "GND")):
+        s.wire([(px, py), (px + 90, py)], col, 3)
+        s.text(px + 98, py + 5, lab, 12, "bold")
+    s.text(psu["+"][0] + 100, psu["+"][1] - 40, "to the display's 5 V / GND", 12, "bold", "middle")
+    s.text(psu["+"][0] + 100, psu["+"][1] - 24, "pads: see sheet 2", 12, anchor="middle", fill="#444")
     ct(s, 1345, 440)
     s.wire([(1311, 448), (1262, 448), (1262, 1052), (1070, 1052), (1070, 1014)], RED, 2.5)
     s.wire([(1311, 436), (1250, 436), (1250, 1068), (1120, 1068), (1120, 1014)], BLK, 2.5, tag="CT", tagpos=(1256, 930))
@@ -431,9 +456,12 @@ def sheet_ac(path):
         ["A6", (NEU, S), "NEUTRAL Wago", "Shelly N", "14 AWG white"],
         ["A7", (NEU, S), "NEUTRAL Wago", "KP200 Neutral", "14 AWG white"],
         ["A8", (NEU, S), "NEUTRAL Wago", "Oven socket neutral (wide slot)", "14 AWG white"],
+        ["A16", (NEU, T), "NEUTRAL Wago", "NEUTRAL 2 Wago (221-413)", "18 AWG white, 600 V"],
+        ["A17", (HOT, T), "HOT Wago (5th port)", "5 V module AC/L pin", "18 AWG black, 600 V"],
     ]
     rows2 = [
-        ["A9", (NEU, T), "NEUTRAL Wago", "DROK meter N", "18 AWG white, 600 V"],
+        ["A9", (NEU, T), "NEUTRAL 2 Wago", "DROK meter N", "18 AWG white, 600 V"],
+        ["A18", (NEU, T), "NEUTRAL 2 Wago", "5 V module AC/N pin", "18 AWG white, 600 V"],
         ["A10", (GND, S), "Inlet E", "GROUND Wago", "14 AWG green"],
         ["A11", (GND, S), "GROUND Wago", "KP200 Ground", "14 AWG green"],
         ["A12", (GND, S), "GROUND Wago", "Oven socket ground", "14 AWG green"],
@@ -444,11 +472,12 @@ def sheet_ac(path):
     ]
     cols = ["Tag", "Wire", "From", "To", "Wire type"]
     wd = [48, 58, 230, 300, 210]
-    s.text(30, 1150, "Wire list", 18, "bold")
-    table(s, 30, 1162, cols, rows, wd, swatch=1)
-    table(s, 30 + sum(wd) + 28, 1162, cols, rows2, wd, swatch=1)
-    s.note(30, 1382, [
-        "• Wagos: strip 11 mm, push the wire fully in, close the lever, tug-test. The HOT junction now carries 4 wires, so it needs a 5-port 221-415 like the other two (one port spare).",
+    s.text(30, 1370, "Wire list", 18, "bold")
+    table(s, 30, 1382, cols, rows, wd, swatch=1)
+    table(s, 30 + sum(wd) + 28, 1382, cols, rows2, wd, swatch=1)
+    s.note(30, 1672, [
+        "• Wagos: strip 11 mm, push the wire fully in, close the lever, tug-test. HOT: 5 wires (inlet, Shelly, KP200, meter, 5 V module). NEUTRAL is full (inlet, Shelly, KP200, socket, jumper A16), so A16 feeds a 3-port 221-413 for the meter and the 5 V module.",
+        "• 5 V module (Mean Well IRM-05-5): solder A17 / A18 to its AC/L and AC/N pins on the bench (pin names are on its label) and heat-shrink each joint so no metal shows. Same for the two thin 5 V leads.",
         "• SSR: stranded wire twisted, NOT tinned, fully under the clamp plate. Shelly: one wire per terminal, strip 6-7 mm, 0.4 N·m. KP200 is fed from the Wago, never from the Shelly.",
         "• Meter leads A4 / A9 carry almost no current, but they sit behind the 15 A fuse: use 600 V rated wire, keep them short and clear of the heatsink. If the amps read 0 or the watts look wrong, turn the CT around.",
         "• A15 is the only wire the CT goes on: the meter then shows what the OVEN draws (about 9.6 A / 1150 W while the SSR is on, pulsing during a run). Volts show whenever the rocker is on.",
@@ -459,8 +488,8 @@ def sheet_ac(path):
 
 # ====================================================================== sheet 2
 def sheet_lv(path):
-    s = Sheet(1800, 1400, "Sheet 2 of 3 — Low-voltage and signal wiring (3.3 V / 5 V), NM-CYD-C5",
-              "Controller, temperature sensor, SSR drive, USB power and the Wi-Fi safety link. Tags D1…D7 match the table. "
+    s = Sheet(1800, 1470, "Sheet 2 of 3 — Low-voltage and signal wiring (3.3 V / 5 V), NM-CYD-C5",
+              "Controller, temperature sensor, SSR drive, internal 5 V power and the Wi-Fi safety link. Tags D1…D9 match the table. "
               "Cable colours vary: confirm each wire against the pin with a meter before landing it.")
     flow(s, 30, 84, [("K thermocouple", "in the oven"), ("MAX6675", "reads °C every 250 ms"), ("ESP32-C5", "profile + PID"),
                      ("IO26 drives HIGH", "2 s slow-PWM"), ("SSR input", "LED on = heating")],
@@ -498,8 +527,18 @@ def sheet_lv(path):
            RED, 4, tag="D1", tagpos=(540, 470))
     s.wire([(p1[4], Y), (p1[4], 410), (560, 410), (560, 574), (410, 574), (410, t["T4"][1] + 40), (t["T4"][0], t["T4"][1] + 40), t["T4"]],
            BLK, 4, tag="D2", tagpos=(560, 500))
-    s.rect(392, 540, 140, 48, "none", "#e67e22", 3, 10, dash="7,4")
-    s.note(470, 612, ["Slot in the pocket", "wall: the only", "crossing. Sleeve", "D1 + D2 in 600 V", "heat-shrink from", "the slot to the SSR."], 12, "#b85c00", weight="bold")
+    s.rect(392, 540, 140, 92, "none", "#e67e22", 3, 10, dash="7,4")
+    s.note(470, 652, ["Slot in the pocket", "wall: the only", "crossing. Sleeve", "D1, D2 and D8, D9", "in 600 V heat-", "shrink on the", "mains side."], 12, "#b85c00", weight="bold")
+
+    # v13.4: internal 5 V. Mean Well IRM-05-5 on the mains floor -> S3 (5 V) / S1 (GND) pads
+    psu = irm05(s, 70, 222, 220, 110)
+    pads = {"S2": (X + w - 120, Y + 168), "S1": (X + w - 105, Y + 168), "S3": (X + w - 90, Y + 168)}
+    s.wire([psu["+"], (428, psu["+"][1]), (428, Y + 156), (pads["S3"][0], Y + 156), pads["S3"]], RED, 3, tag="D8", tagpos=(700, Y + 156))
+    s.wire([psu["-"], (438, psu["-"][1]), (438, Y + 180), (pads["S1"][0], Y + 180), pads["S1"]], BLK, 3, tag="D9", tagpos=(800, Y + 180))
+    for k, (px, py) in pads.items():
+        s.circ(px, py, 6, "#e6c86e", "#8a6d1a", 2)
+    s.text(pads["S3"][0] + 10, pads["S3"][1] + 4, "S3 5 V", 11, "bold", fill="#b22222")
+    s.text(pads["S1"][0], pads["S1"][1] + 32, "S1 GND", 11, "bold", "middle")
     # P1 pin 2 is IO8 again (same pin as CN1 pin 3): cap it
     s.line(p1[2], Y, p1[2], Y - 26, "#999", 3)
     s.rect(p1[2] - 7, Y - 46, 14, 22, "#555", "#222", 1, 3)
@@ -534,13 +573,14 @@ def sheet_lv(path):
     s.text(1605, 428, "through the round hole in the left side wall.", 12, anchor="middle", fill="#444")
     s.text(1605, 446, "Probe tip in the middle of the oven, in air.", 12, anchor="middle", fill="#444")
 
-    # USB power from the KP200 (outside the box, drawn bottom right)
-    kp200(s, 1500, 640, 150, 170)
-    s.text(1575, 632, "KP200 in the lid (mains: sheet 1)", 12, "bold", "middle")
-    usb_adapter(s, 1670, 700)
-    s.wire([(1705, 700), (1705, Y + 54), (X + w + 4, Y + 54)], "#555", 5, tag="USB", tagpos=(1240, Y + 54))
-    s.text(1070, 528, "USB-A to C cable, 5 V, into the USB-UART port.", 12, fill="#333")
-    s.text(1070, 544, "Runs outside the box, in through the left-wall slot.", 12, fill="#333")
+    # USB: flashing and the serial log only (the board runs from the 5 V module)
+    s.rect(1520, 640, 200, 120, "#eef2f6", "#555", 2, 10)
+    s.text(1620, 690, "PC / laptop", 15, "bold", "middle")
+    s.text(1620, 712, "only when flashing", 12, anchor="middle", fill="#444")
+    s.text(1620, 728, "or logging a run", 12, anchor="middle", fill="#444")
+    s.wire([(1620, 640), (1620, Y + 54), (X + w + 4, Y + 54)], "#555", 4, dash="10,8", tag="USB", tagpos=(1240, Y + 54))
+    s.text(1070, 528, "USB-C data cable into the USB-UART port, through", 12, fill="#333")
+    s.text(1070, 544, "the left-wall slot. Not needed in normal use.", 12, fill="#333")
 
     # Wi-Fi link to the Shelly
     s.rect(110, 800, 200, 150, "#1c3f6e", "#0d2240", 2.5, 22)
@@ -563,7 +603,9 @@ def sheet_lv(path):
         ["D6", ("#2e7d32", True), "CN1 pin 2", "IO9 ← SO", "MAX6675 SO", "AHT20 SDA line"],
         ["D7", (RED, True), "CN1 pin 1", "3.3 V", "MAX6675 VCC", ""],
         ["—", ("#999", True), "P1 pin 2", "IO8 (same as CN1 3)", "nothing: cap it", ""],
-        ["USB", ("#555", True), "USB-UART", "5 V power + programming", "USB adapter in the KP200", "USB-A to C cable"],
+        ["D8", (RED, True), "S3 pad (back)", "5 V in", "5 V module +V", "22-24 AWG, soldered"],
+        ["D9", (BLK, True), "S1 pad (back)", "GND", "5 V module −V", "22-24 AWG, soldered"],
+        ["USB", ("#555", True), "USB-UART", "programming + serial log", "PC, only when flashing", "not plugged in normally"],
     ]
     s.text(40, 1100, "Wire list", 18, "bold")
     table(s, 40, 1112, cols, rows, wd, swatch=1)
@@ -578,6 +620,8 @@ def sheet_lv(path):
         "  through reset, and light when the firmware calls for heat.",
         "• MAX6675 header order differs between modules: go by its printed labels.",
         "• Leave the speaker connector empty (IO26 also feeds the amplifier).",
+        "• 5 V: the USB-C ports and P5 face the side wall, so no plug fits from",
+        "  inside. Solder D8 / D9 to the S3 / S1 pads and tape them to the board.",
     ], 13, lh=21)
     s.save(path)
 
@@ -602,8 +646,8 @@ STAND = (148, 106.5, 158, 125.3)   # MAX6675 stand (v13.2): one 24 mm column und
 
 
 def sheet_layout(path, ko):
-    s = Sheet(1800, 2075, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.3, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
+    s = Sheet(1800, 2085, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
+              "Enclosure v13.4, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -661,7 +705,11 @@ def sheet_layout(path, ko):
         prect(ax - 4.5, ay - 2.5, ax + 4.5, ay + 2.5, "#ffffff", "#1a8f3a", 1.5, rx=1)
 
     # lid-mounted parts (dashed)
-    (x0, y0, z0), (x1, y1, z1) = k("kp200_body"); prect(x0, y0, x1, y1, "#f1f1f1", "#555", 2, "7,4", 0.72); plabel(x0, y0 + 30, x1, y1, ["KP200 body", "hangs from the lid, z 35-80", "inlet wires run underneath"], 12)
+    (x0, y0, z0), (x1, y1, z1) = k("kp200_body"); prect(x0, y0, x1, y1, "#f1f1f1", "#555", 2, "7,4", 0.72); plabel(x0, 52, x1, 74, ["KP200 body", "hangs from the lid, z 35-80", "inlet wires run underneath"], 12)
+    # v13.4: 5 V module on its floor cradle, under the KP200 (drawn over the dashed body)
+    (x0, y0, z0), (x1, y1, z1) = k("psu_5v"); prect(x0, y0, x1, y1, "#2b2b2b", "#111", 2)
+    plabel(x0, y0, x1, y1, ["5 V module", "IRM-05-5, z 6-31"], 11.5, "#fff")
+    s.text(px(x1) + 4, py(y0) - 4, "pins", 10.5, "bold", "start", "#b22222")
     prect(*KP_FACE, "none", "#555", 1.5, "3,5")
     s.text(px(158.5), py(24), "KP200 faceplate", 10.5, "bold", "middle", "#555")
     s.text(px(158.5), py(26.6), "on top of the lid, 85 x 129", 10.5, anchor="middle", fill="#555")
@@ -699,6 +747,7 @@ def sheet_layout(path, ko):
     run([(8, 45), (14, 39), (22, 33)], "#111")
     run([(80, 66), (86, 80), (97, 100), (97, 108), (112, 126)], BLUE)
     run([(181, 116), (170, 116), (166, 116)], BLUE)
+    run([(110, 79), (103, 86), (98, 98), (97, 108), (150, 112), (160, 126)], BLUE)
 
     # ---------------------------------------------------------------- notes column
     nx = 1330
@@ -706,13 +755,14 @@ def sheet_layout(path, ko):
     s.note(nx, 172, [
         "Black: inlet → Wagos · Shelly O → SSR 1 (along the floor,",
         "  behind the SSR) · SSR 2 → CT → oven socket hot.",
-        "Blue: SSR 3 / 4 → slot in the pocket wall → P1 ·",
+        "Blue: SSR 3 / 4 → slot in the pocket wall → P1 · 5 V",
+        "  module → same slot → board's 5 V / GND pads ·",
         "  thermocouple → hole in the left side wall → MAX6675.",
         "Orange bars: ribs on the underside of the lid.",
         "Green outlines on the floor: cable-tie anchors.",
     ], 12, lh=18)
-    s.text(nx, 304, "Mounting, part by part", 16, "bold")
-    s.note(nx, 328, [
+    s.text(nx, 318, "Mounting, part by part", 16, "bold")
+    s.note(nx, 342, [
         "Heatsink + SSR",
         "• Wire the SSR on the bench, then lower the pair into",
         "  the 5 mm fence. Terminals 1 / 2 end up toward the",
@@ -739,6 +789,11 @@ def sheet_layout(path, ko):
         "• Drops into its pocket on the left side wall. The lid",
         "  boss behind it is clear of its way in.",
         "",
+        "5 V module (Mean Well IRM-05-5)",
+        "• Solder and sleeve its 4 leads first. It stands on its",
+        "  long side on two rails under the KP200, pins toward",
+        "  the inlet; a cable tie goes round it between the rails.",
+        "",
         "MAX6675",
         "• On a 24 mm stand: tie through the pad's tunnel,",
         "  terminals toward the left wall, header end free",
@@ -748,8 +803,8 @@ def sheet_layout(path, ko):
         "• Four standoffs on the back of the front panel,",
         "  CN1 / P1 edge up, USB-C toward the left side wall.",
     ], 12.5, lh=19)
-    for row in (0, 7, 12, 17, 22, 26, 31):
-        s.rect(nx - 10, 328 + row * 19 - 14, 5, 19, "#b22222", "#b22222", 0, 1)
+    for row in (0, 7, 12, 17, 22, 26, 31, 36):
+        s.rect(nx - 10, 342 + row * 19 - 14, 5, 19, "#b22222", "#b22222", 0, 1)
 
     # ---------------------------------------------------------------- sections
     Ks = 5.3
@@ -843,7 +898,9 @@ def sheet_layout(path, ko):
     (a0, b0, c0), (a1, b1, c1) = k("crow_pcb"); qrect(b0, c0, b1 - 1.6, c1, "#31486b", "#0a1322", 1, "3,3", 0.45); qrect(b1 - 1.6, c0, b1, c1, "#12233a", "#0a1322", 1.5)
     (a0, b0, c0), (a1, b1, c1) = k("crow_lcm"); qrect(b0, c0, b1, c1, "#8fb8e8", "#0a1322", 1)
     s.text(qy(113), qz(44), "display", 11, "bold", "middle", BLUE); s.text(qy(113), qz(40), "pocket", 11, "bold", "middle", BLUE); s.text(qy(113), qz(36), "3.3 / 5 V", 10.5, anchor="middle", fill=BLUE)
-    s.text(qy(80), qz(20), "mains bay: wiring space", 11.5, "bold", "middle", "#b22222"); s.text(qy(80), qz(15.5), "under the KP200", 11, anchor="middle", fill="#b22222")
+    (a0, b0, c0), (a1, b1, c1) = k("psu_5v"); qrect(b0, c0, b1, c1, "#2b2b2b", "#111", 1.5); qrect(b0 + 1.5, 3, b0 + 19.5, c0, "#aeb7c1", "#555", 1)
+    s.text(qy((b0 + b1) / 2), qz(20), "5 V", 11, "bold", "middle", "#fff"); s.text(qy((b0 + b1) / 2), qz(16), "module", 10.5, anchor="middle", fill="#fff")
+    s.text(qy(68), qz(29), "mains bay:", 11.5, "bold", "middle", "#b22222"); s.text(qy(68), qz(25), "wiring space", 11, anchor="middle", fill="#b22222")
     vdim(55, 3, 35, "32", 1)
     hdim(106, FP_IN, 9.5 + 15, "31", True)
     hdim(120, FP_IN, 75.2, "17", True)
@@ -851,13 +908,14 @@ def sheet_layout(path, ko):
 
     # ---------------------------------------------------------------- bottom band
     by0 = 1790
-    s.rect(56, by0 - 26, 500, 232, "#f7f9fb", "#b8c2cc", 1.2, 8)
+    s.rect(56, by0 - 26, 500, 258, "#f7f9fb", "#b8c2cc", 1.2, 8)
     s.text(70, by0, "Clearances (mm)", 15, "bold")
     table(s, 70, by0 + 10, ["Between", "Gap"], [
         ["Heatsink ↔ front panel (intake plenum)", "10"],
         ["Heatsink top ↔ lid rib / lid", "0.5 / 26"],
         ["SSR top ↔ meter body", "7.5"],
         ["KP200 body ↔ inlet top / floor", "2.3 / 32"],
+        ["KP200 body ↔ 5 V module top", "3.6"],
         ["KP200 body ↔ pocket wall / Shelly", "2.3 / 12.4"],
         ["KP200 body ↔ heatsink fence (wire channel)", "17"],
         ["Meter face ↔ lid vent slots", "26.8"],
@@ -872,8 +930,8 @@ def sheet_layout(path, ko):
         "• Front panel: 6 screws. With the lid on, swing the bottom edge out,",
         "  then lower the panel out of the lid's bead. Refit top edge first.",
         "• Display and its two cables: on the front panel, in the pocket.",
-        "• Nothing stands on the floor between the parts: the lid bosses hang",
-        "  from the walls, so a wire can be laid in from above anywhere.",
+        "• The lid bosses hang from the walls, so wires can be laid in from",
+        "  above; the only floor parts are the fences, stands and anchors.",
         "• Shelly, Wagos, inlet and socket terminals: lid off, all from above.",
     ], 12.5, lh=19.5)
     cx2 = 1210
@@ -888,7 +946,8 @@ def sheet_layout(path, ko):
         "  with a component, no straight probe path through any slot",
         "  to a live terminal.",
         "• Inlet, socket, KP200 and meter coupons from v12 still hold;",
-        "  the display coupon is new in v13.3 (NM-CYD-C5).",
+        "  the display coupon is new in v13.3 (NM-CYD-C5). v13.4 changes",
+        "  only the bottom (5 V module cradle).",
     ], 12.5, lh=19.5)
     for xx in (cx1, cx2):
         s.rect(xx - 10, by0 - 15, 5, 20, "#b22222", "#b22222", 0, 1)
@@ -904,7 +963,7 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.3.
+# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.4.
 # The crow_* names are kept from v13.2; since v13.3 they are the NM-CYD-C5.
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51
@@ -914,6 +973,8 @@ KO|ssr_dc_wire_zone|78|42.1|6|90|74.5|51
 KO|inlet|96|3|5.25|144|51|32.75
 KO|oven_socket|2.5|7.5|8.5|35|34.5|35.5
 KO|shelly|164.4|58.6|3|180.4|100.6|40
+KO|psu_5v|108|80|6|153.7|101.5|31.4
+KO|psu_5v_leads|108|62|6|153.7|80|31.4
 KO|kp200_body|107|31.25|35|152|101.75|80
 KO|junction_zone|36|3|8.1|94|40.1|40
 KO|crow_lcm|101.75|132.9|17|172.75|136.4|67

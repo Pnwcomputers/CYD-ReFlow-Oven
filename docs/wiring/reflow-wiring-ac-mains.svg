@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1500" viewBox="0 0 1800 1500">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1840" viewBox="0 0 1800 1840">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
-<rect width="1800" height="1500" fill="#ffffff"/>
+<rect width="1800" height="1840" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 1 of 3 — AC mains wiring (120 V)</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Reflow oven controller v13.2. Schematic, not to scale. Every wire has a tag (A1…A15) that matches the table. UNPLUG the cord before touching anything on this sheet.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Reflow oven controller v13.4. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. UNPLUG the cord before touching anything on this sheet.</text>
 <rect x="30" y="84" width="125" height="46" rx="8" fill="#fdeeee" stroke="#b22222" stroke-width="1.8"/>
 <text x="92.5" y="103" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Wall outlet</text>
 <text x="92.5" y="120" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">120 V AC</text>
@@ -34,8 +34,8 @@
 <rect x="1372" y="84" width="170" height="46" rx="8" fill="#fdeeee" stroke="#b22222" stroke-width="1.8"/>
 <text x="1457.0" y="103" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Oven</text>
 <text x="1457.0" y="120" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">heating elements</text>
-<rect x="20" y="150" width="1480" height="960" rx="12" fill="none" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="10,6"/>
-<text x="36" y="1100" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#b22222">MAINS BAY of the enclosure. The DROK meter and the KP200 sit in the lid above it.</text>
+<rect x="20" y="150" width="1480" height="1180" rx="12" fill="none" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="36" y="1320" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#b22222">MAINS BAY of the enclosure. The DROK meter and the KP200 sit in the lid above it.</text>
 <rect x="60" y="200" width="70" height="56" rx="10" fill="#2b2b2b" stroke="#111" stroke-width="2"/>
 <rect x="38" y="214" width="24" height="6" rx="1" fill="#c9a23a" stroke="#7a6220" stroke-width="1"/>
 <rect x="38" y="236" width="24" height="6" rx="1" fill="#c9a23a" stroke="#7a6220" stroke-width="1"/>
@@ -195,14 +195,36 @@
 <circle cx="640" cy="650" r="7" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
 <line x1="636" y1="646" x2="644" y2="654" stroke="#555" stroke-width="1.5"/>
 <text x="652" y="655" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#111">Ground</text>
-<rect x="836" y="608" width="70" height="60" rx="8" fill="#fafafa" stroke="#666" stroke-width="2"/>
-<rect x="858" y="648" width="26" height="12" rx="2" fill="#333" stroke="#111" stroke-width="1"/>
-<text x="871" y="630" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">5 V</text>
-<text x="871" y="644" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#444">USB</text>
-<text x="872" y="684" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">USB adapter in the</text>
-<text x="872" y="698" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">bottom socket</text>
 <text x="735" y="456" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Kasa KP200 smart outlet</text>
-<text x="735" y="473" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">in the lid · always live · top socket blanked</text>
+<text x="735" y="473" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">in the lid · always live · accessory outlet</text>
+<rect x="600" y="1150" width="90" height="106" rx="8" fill="#e8f0f7" stroke="#555" stroke-width="2" fill-opacity="0.9"/>
+<rect x="630" y="1166" width="30" height="18" rx="3" fill="#f08a1c" stroke="#a85a05" stroke-width="1.5"/>
+<rect x="606" y="1170" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="664" y="1170" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="630" y="1194" width="30" height="18" rx="3" fill="#f08a1c" stroke="#a85a05" stroke-width="1.5"/>
+<rect x="606" y="1198" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="664" y="1198" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="630" y="1222" width="30" height="18" rx="3" fill="#f08a1c" stroke="#a85a05" stroke-width="1.5"/>
+<rect x="606" y="1226" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="664" y="1226" width="20" height="10" rx="2" fill="#b9c4cf" stroke="#7c8791" stroke-width="1"/>
+<rect x="596" y="1120" width="98" height="24" rx="5" fill="#8a8a8a" stroke="#333" stroke-width="1.5"/>
+<text x="645" y="1137" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">NEUTRAL 2</text>
+<text x="645" y="1272" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">WAGO 221-413</text>
+<rect x="820" y="1110" width="230" height="120" rx="6" fill="#2b2b2b" stroke="#111" stroke-width="2.5"/>
+<text x="935.0" y="1146" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">MEAN WELL</text>
+<text x="935.0" y="1168" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#ffd24d">IRM-05-5</text>
+<text x="935.0" y="1188" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#ddd">in 100-240 V AC</text>
+<text x="935.0" y="1204" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#ddd">out 5 V 1 A</text>
+<circle cx="820" cy="1150" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="830" y="1155" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#fff">AC/L</text>
+<circle cx="820" cy="1200" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="830" y="1205" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#fff">AC/N</text>
+<circle cx="1050" cy="1150" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="1040" y="1155" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#fff">+V</text>
+<circle cx="1050" cy="1200" r="5" fill="#d9d9d9" stroke="#111" stroke-width="2"/>
+<text x="1040" y="1205" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#fff">−V</text>
+<text x="935.0" y="1248" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">5 V module · floor cradle under the KP200</text>
+<text x="935.0" y="1264" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#444">pins soldered + heat-shrunk on the bench</text>
 <rect x="1290" y="640" width="170" height="170" rx="12" fill="#2a2a2a" stroke="#111" stroke-width="2.5"/>
 <rect x="1318" y="668" width="114" height="114" rx="16" fill="#1b1b1b" stroke="#555" stroke-width="1.5"/>
 <rect x="1350" y="692" width="7" height="34" rx="1" fill="#000" stroke="#777" stroke-width="1"/>
@@ -302,8 +324,8 @@
 <polyline points="470,553 575,553 575,590 640,590" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="505.0" y="542" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="520" y="558" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A7</text>
-<polyline points="470,581 505,581 505,760 1210,760 1210,710 1290,710" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="470,581 505,581 505,760 1210,760 1210,710 1290,710" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,609 505,609 505,760 1210,760 1210,710 1290,710" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,609 505,609 505,760 1210,760 1210,710 1290,710" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="745.0" y="749" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="760" y="765" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A8</text>
 <polyline points="280,500 305,500 305,881 380,881" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
@@ -330,14 +352,34 @@
 <polyline points="1154,204 1154,146 1345,146 1345,640" fill="none" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="1325.5" y="549" width="39" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="1345" y="565" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A15</text>
-<polyline points="380,352 362,352 362,1050 930,1050 930,1014" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="380,352 362,352 362,1050 930,1050 930,1014" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,352 358,352 358,1050 930,1050 930,1014" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,352 358,352 358,1050 930,1050 930,1014" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="625.0" y="1039" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
 <text x="640" y="1055" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A4</text>
-<polyline points="380,637 350,637 350,1072 980,1072 980,1014" fill="none" stroke="#111" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="380,637 350,637 350,1072 980,1072 980,1014" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="745.0" y="1061" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
-<text x="760" y="1077" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A9</text>
+<polyline points="380,637 350,637 350,1175 600,1175" fill="none" stroke="#111" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,637 350,637 350,1175 600,1175" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="450.5" y="1164" width="39" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="470" y="1180" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A16</text>
+<polyline points="690,1203 760,1203 760,1072 980,1072 980,1014" fill="none" stroke="#111" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,1203 760,1203 760,1072 980,1072 980,1014" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="845.0" y="1061" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="860" y="1077" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A9</text>
+<polyline points="690,1231 790,1231 790,1200 820,1200" fill="none" stroke="#111" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,1231 790,1231 790,1200 820,1200" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="720.5" y="1246" width="39" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="740" y="1262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A18</text>
+<polyline points="380,324 368,324 368,1290 805,1290 805,1150 820,1150" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380,324 368,324 368,1290 805,1290 805,1150 820,1150" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="580.5" y="1279" width="39" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
+<text x="600" y="1295" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">A17</text>
+<polyline points="1050,1150 1140,1150" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050,1150 1140,1150" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1148" y="1155" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#111">+5 V</text>
+<polyline points="1050,1200 1140,1200" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1050,1200 1140,1200" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1148" y="1205" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#111">GND</text>
+<text x="1150" y="1110" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">to the display's 5 V / GND</text>
+<text x="1150" y="1126" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">pads: see sheet 2</text>
 <rect x="1311" y="410" width="68" height="60" rx="10" fill="#20262e" stroke="#000" stroke-width="2.5"/>
 <rect x="1331" y="426" width="28" height="28" rx="6" fill="#ffffff" stroke="#000" stroke-width="2"/>
 <line x1="1311" y1="440" x2="1331" y2="440" stroke="#8b96a3" stroke-width="2"/>
@@ -354,123 +396,144 @@
 <text x="1392" y="454" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#333">(oven hot wire), never</text>
 <text x="1392" y="470" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#333">around hot + neutral</text>
 <text x="1392" y="486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#333">together (reads 0 A)</text>
-<text x="30" y="1150" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#111">Wire list</text>
-<rect x="30" y="1162" width="846" height="22" rx="0" fill="#dfe6ee" stroke="#333" stroke-width="1.2"/>
-<text x="36" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Tag</text>
-<text x="84" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire</text>
-<text x="142" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">From</text>
-<text x="372" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">To</text>
-<text x="672" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire type</text>
-<rect x="30" y="1184" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A1</text>
-<line x1="84" y1="1195" x2="124" y2="1195" stroke="#1a1a1a" stroke-width="5"/>
-<text x="142" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet L (fused, switched)</text>
-<text x="372" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
-<text x="672" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
-<rect x="30" y="1206" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A2</text>
-<line x1="84" y1="1217" x2="124" y2="1217" stroke="#1a1a1a" stroke-width="5"/>
-<text x="142" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
-<text x="372" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly L</text>
-<text x="672" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
-<rect x="30" y="1228" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A3</text>
-<line x1="84" y1="1239" x2="124" y2="1239" stroke="#1a1a1a" stroke-width="5"/>
-<text x="142" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
-<text x="372" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Line</text>
-<text x="672" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
-<rect x="30" y="1250" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A4</text>
-<line x1="84" y1="1261" x2="124" y2="1261" stroke="#1a1a1a" stroke-width="3"/>
-<text x="142" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
-<text x="372" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter L (voltage sense)</text>
-<text x="672" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG black, 600 V</text>
-<rect x="30" y="1272" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A5</text>
-<line x1="84" y1="1283" x2="124" y2="1283" stroke="#111" stroke-width="8"/>
-<line x1="84" y1="1283" x2="124" y2="1283" stroke="#ffffff" stroke-width="5"/>
-<text x="142" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet N</text>
-<text x="372" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
-<text x="672" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
-<rect x="30" y="1294" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A6</text>
-<line x1="84" y1="1305" x2="124" y2="1305" stroke="#111" stroke-width="8"/>
-<line x1="84" y1="1305" x2="124" y2="1305" stroke="#ffffff" stroke-width="5"/>
-<text x="142" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
-<text x="372" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly N</text>
-<text x="672" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
-<rect x="30" y="1316" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A7</text>
-<line x1="84" y1="1327" x2="124" y2="1327" stroke="#111" stroke-width="8"/>
-<line x1="84" y1="1327" x2="124" y2="1327" stroke="#ffffff" stroke-width="5"/>
-<text x="142" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
-<text x="372" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Neutral</text>
-<text x="672" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
-<rect x="30" y="1338" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="36" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A8</text>
-<line x1="84" y1="1349" x2="124" y2="1349" stroke="#111" stroke-width="8"/>
-<line x1="84" y1="1349" x2="124" y2="1349" stroke="#ffffff" stroke-width="5"/>
-<text x="142" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
-<text x="372" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket neutral (wide slot)</text>
-<text x="672" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
-<rect x="904" y="1162" width="846" height="22" rx="0" fill="#dfe6ee" stroke="#333" stroke-width="1.2"/>
-<text x="910" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Tag</text>
-<text x="958" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire</text>
-<text x="1016" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">From</text>
-<text x="1246" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">To</text>
-<text x="1546" y="1178" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire type</text>
-<rect x="904" y="1184" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A9</text>
-<line x1="958" y1="1195" x2="998" y2="1195" stroke="#111" stroke-width="6"/>
-<line x1="958" y1="1195" x2="998" y2="1195" stroke="#ffffff" stroke-width="3"/>
-<text x="1016" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
-<text x="1246" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter N</text>
-<text x="1546" y="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG white, 600 V</text>
-<rect x="904" y="1206" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A10</text>
-<line x1="958" y1="1217" x2="998" y2="1217" stroke="#1a8f3a" stroke-width="5"/>
-<text x="1016" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet E</text>
-<text x="1246" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
-<text x="1546" y="1222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
-<rect x="904" y="1228" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A11</text>
-<line x1="958" y1="1239" x2="998" y2="1239" stroke="#1a8f3a" stroke-width="5"/>
-<text x="1016" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
-<text x="1246" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Ground</text>
-<text x="1546" y="1244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
-<rect x="904" y="1250" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A12</text>
-<line x1="958" y1="1261" x2="998" y2="1261" stroke="#1a8f3a" stroke-width="5"/>
-<text x="1016" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
-<text x="1246" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket ground</text>
-<text x="1546" y="1266" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
-<rect x="904" y="1272" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A13</text>
-<line x1="958" y1="1283" x2="998" y2="1283" stroke="#1a8f3a" stroke-width="5"/>
-<text x="1016" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
-<text x="1246" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Heatsink ring lug</text>
-<text x="1546" y="1288" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
-<rect x="904" y="1294" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A14</text>
-<line x1="958" y1="1305" x2="998" y2="1305" stroke="#1a1a1a" stroke-width="5"/>
-<text x="1016" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly O</text>
-<text x="1246" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">SSR terminal 1 (T1)</text>
-<text x="1546" y="1310" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
-<rect x="904" y="1316" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A15</text>
-<line x1="958" y1="1327" x2="998" y2="1327" stroke="#1a1a1a" stroke-width="5"/>
-<text x="1016" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">SSR terminal 2 (T2)</text>
-<text x="1246" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket hot — THROUGH THE CT</text>
-<text x="1546" y="1332" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
-<rect x="904" y="1338" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
-<text x="910" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">CT</text>
-<line x1="958" y1="1349" x2="998" y2="1349" stroke="#d62728" stroke-width="3"/>
-<text x="1016" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">CT leads (as supplied)</text>
-<text x="1246" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter CT terminals</text>
-<text x="1546" y="1354" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">meter's own leads</text>
-<text x="30" y="1382" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Wagos: strip 11 mm, push the wire fully in, close the lever, tug-test. The HOT junction now carries 4 wires, so it needs a 5-port 221-415 like the other two (one port spare).</text>
-<text x="30" y="1403" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• SSR: stranded wire twisted, NOT tinned, fully under the clamp plate. Shelly: one wire per terminal, strip 6-7 mm, 0.4 N·m. KP200 is fed from the Wago, never from the Shelly.</text>
-<text x="30" y="1424" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Meter leads A4 / A9 carry almost no current, but they sit behind the 15 A fuse: use 600 V rated wire, keep them short and clear of the heatsink. If the amps read 0 or the watts look wrong, turn the CT around.</text>
-<text x="30" y="1445" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• A15 is the only wire the CT goes on: the meter then shows what the OVEN draws (about 9.6 A / 1150 W while the SSR is on, pulsing during a run). Volts show whenever the rocker is on.</text>
-<text x="30" y="1466" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Before first power: cord unplugged, check continuity from the inlet ground pin to the socket ground, KP200 ground and heatsink, and no continuity between L, N and E.</text>
+<text x="30" y="1370" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#111">Wire list</text>
+<rect x="30" y="1382" width="846" height="22" rx="0" fill="#dfe6ee" stroke="#333" stroke-width="1.2"/>
+<text x="36" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Tag</text>
+<text x="84" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire</text>
+<text x="142" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">From</text>
+<text x="372" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">To</text>
+<text x="672" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire type</text>
+<rect x="30" y="1404" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A1</text>
+<line x1="84" y1="1415" x2="124" y2="1415" stroke="#1a1a1a" stroke-width="5"/>
+<text x="142" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet L (fused, switched)</text>
+<text x="372" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
+<text x="672" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
+<rect x="30" y="1426" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A2</text>
+<line x1="84" y1="1437" x2="124" y2="1437" stroke="#1a1a1a" stroke-width="5"/>
+<text x="142" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
+<text x="372" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly L</text>
+<text x="672" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
+<rect x="30" y="1448" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A3</text>
+<line x1="84" y1="1459" x2="124" y2="1459" stroke="#1a1a1a" stroke-width="5"/>
+<text x="142" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
+<text x="372" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Line</text>
+<text x="672" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
+<rect x="30" y="1470" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A4</text>
+<line x1="84" y1="1481" x2="124" y2="1481" stroke="#1a1a1a" stroke-width="3"/>
+<text x="142" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago</text>
+<text x="372" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter L (voltage sense)</text>
+<text x="672" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG black, 600 V</text>
+<rect x="30" y="1492" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A5</text>
+<line x1="84" y1="1503" x2="124" y2="1503" stroke="#111" stroke-width="8"/>
+<line x1="84" y1="1503" x2="124" y2="1503" stroke="#ffffff" stroke-width="5"/>
+<text x="142" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet N</text>
+<text x="372" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
+<text x="672" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
+<rect x="30" y="1514" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A6</text>
+<line x1="84" y1="1525" x2="124" y2="1525" stroke="#111" stroke-width="8"/>
+<line x1="84" y1="1525" x2="124" y2="1525" stroke="#ffffff" stroke-width="5"/>
+<text x="142" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
+<text x="372" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly N</text>
+<text x="672" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
+<rect x="30" y="1536" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A7</text>
+<line x1="84" y1="1547" x2="124" y2="1547" stroke="#111" stroke-width="8"/>
+<line x1="84" y1="1547" x2="124" y2="1547" stroke="#ffffff" stroke-width="5"/>
+<text x="142" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
+<text x="372" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Neutral</text>
+<text x="672" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
+<rect x="30" y="1558" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A8</text>
+<line x1="84" y1="1569" x2="124" y2="1569" stroke="#111" stroke-width="8"/>
+<line x1="84" y1="1569" x2="124" y2="1569" stroke="#ffffff" stroke-width="5"/>
+<text x="142" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
+<text x="372" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket neutral (wide slot)</text>
+<text x="672" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG white</text>
+<rect x="30" y="1580" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A16</text>
+<line x1="84" y1="1591" x2="124" y2="1591" stroke="#111" stroke-width="6"/>
+<line x1="84" y1="1591" x2="124" y2="1591" stroke="#ffffff" stroke-width="3"/>
+<text x="142" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL Wago</text>
+<text x="372" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL 2 Wago (221-413)</text>
+<text x="672" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG white, 600 V</text>
+<rect x="30" y="1602" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="36" y="1618" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A17</text>
+<line x1="84" y1="1613" x2="124" y2="1613" stroke="#1a1a1a" stroke-width="3"/>
+<text x="142" y="1618" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">HOT Wago (5th port)</text>
+<text x="372" y="1618" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V module AC/L pin</text>
+<text x="672" y="1618" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG black, 600 V</text>
+<rect x="904" y="1382" width="846" height="22" rx="0" fill="#dfe6ee" stroke="#333" stroke-width="1.2"/>
+<text x="910" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Tag</text>
+<text x="958" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire</text>
+<text x="1016" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">From</text>
+<text x="1246" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">To</text>
+<text x="1546" y="1398" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#111">Wire type</text>
+<rect x="904" y="1404" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A9</text>
+<line x1="958" y1="1415" x2="998" y2="1415" stroke="#111" stroke-width="6"/>
+<line x1="958" y1="1415" x2="998" y2="1415" stroke="#ffffff" stroke-width="3"/>
+<text x="1016" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL 2 Wago</text>
+<text x="1246" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter N</text>
+<text x="1546" y="1420" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG white, 600 V</text>
+<rect x="904" y="1426" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A18</text>
+<line x1="958" y1="1437" x2="998" y2="1437" stroke="#111" stroke-width="6"/>
+<line x1="958" y1="1437" x2="998" y2="1437" stroke="#ffffff" stroke-width="3"/>
+<text x="1016" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">NEUTRAL 2 Wago</text>
+<text x="1246" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">5 V module AC/N pin</text>
+<text x="1546" y="1442" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">18 AWG white, 600 V</text>
+<rect x="904" y="1448" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A10</text>
+<line x1="958" y1="1459" x2="998" y2="1459" stroke="#1a8f3a" stroke-width="5"/>
+<text x="1016" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Inlet E</text>
+<text x="1246" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
+<text x="1546" y="1464" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
+<rect x="904" y="1470" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A11</text>
+<line x1="958" y1="1481" x2="998" y2="1481" stroke="#1a8f3a" stroke-width="5"/>
+<text x="1016" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
+<text x="1246" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">KP200 Ground</text>
+<text x="1546" y="1486" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
+<rect x="904" y="1492" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A12</text>
+<line x1="958" y1="1503" x2="998" y2="1503" stroke="#1a8f3a" stroke-width="5"/>
+<text x="1016" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
+<text x="1246" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket ground</text>
+<text x="1546" y="1508" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
+<rect x="904" y="1514" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A13</text>
+<line x1="958" y1="1525" x2="998" y2="1525" stroke="#1a8f3a" stroke-width="5"/>
+<text x="1016" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">GROUND Wago</text>
+<text x="1246" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Heatsink ring lug</text>
+<text x="1546" y="1530" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG green</text>
+<rect x="904" y="1536" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A14</text>
+<line x1="958" y1="1547" x2="998" y2="1547" stroke="#1a1a1a" stroke-width="5"/>
+<text x="1016" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Shelly O</text>
+<text x="1246" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">SSR terminal 1 (T1)</text>
+<text x="1546" y="1552" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
+<rect x="904" y="1558" width="846" height="22" rx="0" fill="#ffffff" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">A15</text>
+<line x1="958" y1="1569" x2="998" y2="1569" stroke="#1a1a1a" stroke-width="5"/>
+<text x="1016" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">SSR terminal 2 (T2)</text>
+<text x="1246" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">Oven socket hot — THROUGH THE CT</text>
+<text x="1546" y="1574" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">14 AWG black</text>
+<rect x="904" y="1580" width="846" height="22" rx="0" fill="#f7f9fb" stroke="#b8c2cc" stroke-width="0.8"/>
+<text x="910" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">CT</text>
+<line x1="958" y1="1591" x2="998" y2="1591" stroke="#d62728" stroke-width="3"/>
+<text x="1016" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">CT leads (as supplied)</text>
+<text x="1246" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">DROK meter CT terminals</text>
+<text x="1546" y="1596" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#111">meter's own leads</text>
+<text x="30" y="1672" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Wagos: strip 11 mm, push the wire fully in, close the lever, tug-test. HOT: 5 wires (inlet, Shelly, KP200, meter, 5 V module). NEUTRAL is full (inlet, Shelly, KP200, socket, jumper A16), so A16 feeds a 3-port 221-413 for the meter and the 5 V module.</text>
+<text x="30" y="1693" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• 5 V module (Mean Well IRM-05-5): solder A17 / A18 to its AC/L and AC/N pins on the bench (pin names are on its label) and heat-shrink each joint so no metal shows. Same for the two thin 5 V leads.</text>
+<text x="30" y="1714" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• SSR: stranded wire twisted, NOT tinned, fully under the clamp plate. Shelly: one wire per terminal, strip 6-7 mm, 0.4 N·m. KP200 is fed from the Wago, never from the Shelly.</text>
+<text x="30" y="1735" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Meter leads A4 / A9 carry almost no current, but they sit behind the 15 A fuse: use 600 V rated wire, keep them short and clear of the heatsink. If the amps read 0 or the watts look wrong, turn the CT around.</text>
+<text x="30" y="1756" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• A15 is the only wire the CT goes on: the meter then shows what the OVEN draws (about 9.6 A / 1150 W while the SSR is on, pulsing during a run). Volts show whenever the rocker is on.</text>
+<text x="30" y="1777" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#333">• Before first power: cord unplugged, check continuity from the inlet ground pin to the socket ground, KP200 ground and heatsink, and no continuity between L, N and E.</text>
 </svg>
