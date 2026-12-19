@@ -1,12 +1,13 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_2-x1c.scad
-#   for p in bottom lid front_panel crowpanel_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon; do
+#   S=OpenSCAD/reflow-enclosure-compact-v13_3-x1c.scad
+#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
 #   python3 tools/verify_enclosure.py OUT $S [CROW_STEP_PARTS_DIR]
-# CROW_STEP_PARTS_DIR (optional): one STL per solid of Elecrow's
-# "3D_File_CrowPanel_2.8-ESP32_HMI-2.1.stp", named sNNN.stl in STEP order
-# (see tools/step_parts.py). Enables check 5 (real board vs printed parts).
+# CROW_STEP_PARTS_DIR (optional): one STL per solid of RockBase's
+# "3D_NM-CYD-C5-3D.step" (github.com/RockBase-lab/NM-CYD-C5, Documention/2-sch),
+# named sNNN.stl in STEP order (see tools/step_parts.py). Enables check 5
+# (real board vs printed parts). v13.3: was Elecrow's CrowPanel STEP.
 # Needs: trimesh, numpy, scipy, manifold3d, shapely, rtree, networkx.
 """Verification for the v12 enclosure.
 
@@ -23,7 +24,7 @@ Checks, all on freshly rendered meshes:
   4. Probe rays: straight rigid probes through every lid outlet slot, front
      intake slot, the USB-C slot and the thermocouple hole; the first thing
      each ray hits must not be a live part.
-  5. (optional) Elecrow's STEP board, placed by the SCAD transform, vs the
+  5. (optional) RockBase's NM-CYD-C5 STEP board, placed by the SCAD transform, vs the
      printed parts.
 """
 import re, sys, glob, itertools, math, warnings
@@ -70,7 +71,7 @@ def inter_vol(a, b):
 
 
 # ---------------------------------------------------------------- 1 + 2
-parts = ["bottom", "lid", "front_panel", "crowpanel_test_coupon", "oven_socket_coupon",
+parts = ["bottom", "lid", "front_panel", "display_test_coupon", "oven_socket_coupon",
          "iec_test_coupon", "kp200_test_coupon", "iec_trim_plate", "drok_meter_coupon", "pilot_hole_coupon"]
 print(f"Box {BOX_W} x {BOX_D} x {BOX_H}, shell {SHELL_H}")
 print("== 1. Mesh health and bed fit ==")
@@ -317,27 +318,25 @@ if live_hits.sum():
 
 # ---------------------------------------------------------------- 5
 if STEP_DIR:
-    print("\n== 5. Elecrow STEP board (convex hull per solid) vs printed parts ==")
-    # STEP solids 0, 6, 7 = optional acrylic case; 8-11 = its screws. Not used.
-    skip = {0, 6, 7, 8, 9, 10, 11}
-    # board frame -> box: x = cx + xs, y = (PCB front Y) + (zs - zs_pcb_front), z = cz - ys
-    ZS_PCB_FRONT = -2.35
+    print("\n== 5. NM-CYD-C5 STEP board (convex hull per solid) vs printed parts ==")
+    # STEP: PCB X 0..86, Y 10..60, display on -Z, PCB front face at Z = 0.
+    # board frame -> box: x = cx + 43 - X, y = (PCB front Y) - Z, z = cz + 35 - Y
     M = np.eye(4)
-    M[:3, :3] = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
-    M[:3, 3] = [CROW_CX, PCB_FRONT_Y - ZS_PCB_FRONT, CROW_CZ]
+    M[:3, :3] = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]
+    M[:3, 3] = [CROW_CX + 43, PCB_FRONT_Y, CROW_CZ + 35]
     assert abs(np.linalg.det(M[:3, :3]) - 1) < 1e-9
     board = []
     for f in sorted(glob.glob(f"{STEP_DIR}/s*.stl")):
         i = int(f[-7:-4])
-        if i in skip:
-            continue
         s = trimesh.load(f)
+        if len(s.faces) < 4 or s.volume < 1e-3:
+            continue
         s.apply_transform(M)
         board.append((i, s.convex_hull))
     lcm = box(*ko["crow_lcm"])
     board.append(("LCM (drawing)", lcm))
     fail5 = 0
-    pcb = [b for i, b in board if i == 1][0]
+    pcb = [b for i, b in board if i == 0][0]
     print(f"PCB placed at x {pcb.bounds[0][0]:.2f}-{pcb.bounds[1][0]:.2f} y {pcb.bounds[0][1]:.2f}-{pcb.bounds[1][1]:.2f} "
           f"z {pcb.bounds[0][2]:.2f}-{pcb.bounds[1][2]:.2f}")
     for i, b in board:

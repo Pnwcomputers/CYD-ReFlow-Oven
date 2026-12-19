@@ -8,7 +8,7 @@ This is a custom-built, cost-conscious reflow toaster oven controller for solder
 
 The controller is housed in a standalone, 3D-printed bench enclosure next to the toaster oven. The touchscreen sits in **landscape on the front panel** (the long side). A panel meter in the lid shows what the oven is drawing.
 
-**Current version: v13.2** (compact enclosure, wiring sheets and firmware all in this repo).
+**Current version: v13.3** (compact enclosure, wiring sheets and firmware all in this repo).
 
 | If you want to… | Go to |
 | :--- | :--- |
@@ -32,7 +32,7 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 
 | Area | State | Notes |
 | :--- | :--- | :--- |
-| **Controller board** | 🟡 Ordered | CrowPanel 2.8 bought as the Amazon "NerdMiner 2.8" 2-pack (2026-11). Pinout taken from Elecrow's own Eagle schematic, board files and STEP model. Run the [bench checks](#pin-configuration-mapping-crowpanel-28-cables-only) before wiring mains |
+| **Controller board** | 🔴 Board changed | The Amazon "NerdMiner 2.8" 2-pack (2026-11) arrived as RockBase **NM-CYD-C5** boards (ESP32-C5, CYD footprint), not the Elecrow CrowPanel 2.8 this repo was written for. v13.3 refits the enclosure to it from RockBase's STEP model. **The pin map, wiring sheets and firmware below are still for the CrowPanel and are being redone: don't wire the display yet** |
 | **AC distribution** | ✅ Validated | Inlet → Shelly → KP200 branch energized and confirmed on the earlier build. Shelly joins Wi-Fi and reports metering; the KP200 powers the display through a USB adapter |
 | **Oven load path** | ⬜ Not yet wired | Shelly `O` → SSR → CT clamp → oven socket |
 | **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, both boards). The first real compile is in the Arduino IDE |
@@ -57,7 +57,7 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
-| **Microcontroller / UI** | [Elecrow CrowPanel 2.8" ESP32 HMI](https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html) (ESP32-WROOM-32-N4, ILI9341V, resistive touch). On Amazon: Elecrow "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack, [B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK) | Replaces the CYD in v12. Mounts on the front panel; its acrylic case is **not** used. **Not** the CrowPanel *Advance*, which is a different board. If it arrives running mining firmware, flashing the reflow sketch replaces it |
+| **Microcontroller / UI** | **As delivered: [RockBase NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5)** (ESP32-C5, 2.8" ST7789 / XPT2046 touch, PCB 86 × 50, holes 78 × 42; the enclosure is drawn for this board from v13.3). Originally specified: [Elecrow CrowPanel 2.8" ESP32 HMI](https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html) (ESP32-WROOM-32-N4, ILI9341V, resistive touch). On Amazon: Elecrow "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack, [B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK) | Replaces the CYD in v12. Mounts on the front panel; its acrylic case is **not** used. **Not** the CrowPanel *Advance*, which is a different board. If it arrives running mining firmware, flashing the reflow sketch replaces it |
 | **Backup board (optional)** | Freenove ESP32-S3 Display 3.5" (FNK0104N) | Supported by the firmware (`BOARD_FREENOVE_S3_35`); different pins, SSR active-high, and it needs its own front panel. See the [firmware README](firmware/reflow_controller/README.md) |
 | **Cables to the display** | 3 × Grove / HY2.0-4P to female DuPont, ≥ 20 cm | One each for J7, J6 and J10. One end of the SSR cable is cut and stripped. Elecrow's retail kit includes one cable; check what your pack includes |
 | **USB cable + adapter** | USB-A to USB-C + 5 V USB adapter in the KP200 | The plug enters through the right-wall slot (15 × 9 mm); its overmold must be ≤ 13.5 × 7.5 mm |
@@ -87,11 +87,11 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 ```text
 CYD-ReFlow-Oven/
 ├── 3MF/
-│   ├── reflow-v13_2-bottom.3mf                     # print files (same parts as the STLs): v13.2 bottom, lid
-│   ├── reflow-v13_2-lid.3mf                        #   and front panel
-│   ├── reflow-v13_2-front-panel.3mf
+│   ├── reflow-v13_3-bottom.3mf                     # print files (same parts as the STLs): v13.3 bottom
+│   ├── reflow-v13_3-front-panel.3mf                #   and front panel, v13.2 lid (unchanged in v13.3)
+│   ├── reflow-v13_2-lid.3mf
 │   ├── reflow-v13_2-pilot-hole-coupon.3mf          # 5 pilot-hole sizes for direct-threaded M3 screws — print FIRST
-│   ├── reflow-v13_2-crowpanel-coupon.3mf           # Display coupon with pilot holes — print FIRST
+│   ├── reflow-v13_3-display-coupon.3mf             # NM-CYD-C5 display coupon with pilot holes — print FIRST
 │   ├── reflow-v12_0-coupons.3mf                    # Socket + inlet coupons (its CrowPanel coupon is superseded) — print FIRST
 │   ├── reflow-v12_1-drok-meter-coupon.3mf          # DROK meter cutout coupon — print FIRST (unchanged in v13)
 │   ├── legacy-v13_1/                               # v13.1 bottom (superseded before anyone printed it)
@@ -100,17 +100,17 @@ CYD-ReFlow-Oven/
 │   ├── legacy-v11_0/
 │   └── legacy-v10_3/
 ├── OpenSCAD/
-│   ├── reflow-enclosure-compact-v13_2-x1c.scad     # ✅ CURRENT master source of record
+│   ├── reflow-enclosure-compact-v13_3-x1c.scad     # ✅ CURRENT master source of record
 │   ├── legacy-v12_1/                               # v12.1 source (250 × 155 mm box, full-depth low-voltage bay)
 │   └── legacy-v11_0/                               # v11 source (230 mm box, CYD on the lid)
 ├── STL/
-│   ├── reflow-v13_2-bottom.stl                     # Bottom shell: floor, walls, display pocket, posts, lid bosses
-│   ├── reflow-v13_2-front-panel.stl                # Front panel with display window, printed face down
+│   ├── reflow-v13_3-bottom.stl                     # Bottom shell: floor, walls, display pocket, posts, lid bosses
+│   ├── reflow-v13_3-front-panel.stl                # Front panel with display window, printed face down
 │   ├── reflow-v13_2-lid.stl                        # Lid: KP200 mount, DROK cutout, vents, ribs; pre-mirrored for printing
 │   ├── reflow-v13_2-pilot-hole-coupon.stl          # 5 bosses, pilot holes 2.5-2.9 mm
-│   ├── reflow-v13_2-crowpanel-coupon.stl           # Display region of the front panel, 1:1, pilot holes
+│   ├── reflow-v13_3-display-coupon.stl             # Display region of the front panel, 1:1, pilot holes (NM-CYD-C5)
 │   ├── reflow-v12_1-drok-meter-coupon.stl          # 3 meter cutout sizes × 2 panel thicknesses
-│   ├── reflow-v12_0-crowpanel-coupon.stl           # superseded (insert pockets): use the v13_2 one
+│   ├── reflow-v12_0-crowpanel-coupon.stl           # superseded (insert pockets, CrowPanel): use the v13_3 display coupon
 │   ├── reflow-v12_0-oven-socket-coupon.stl         # 3 cut sizes × 3 panel thicknesses
 │   ├── reflow-v12_0-iec-coupon.stl                 # Inlet cutout + clip reliefs
 │   ├── legacy-v13_0/                               # v13.0 bottom (no thermocouple anchor)
@@ -142,13 +142,13 @@ CYD-ReFlow-Oven/
 │   │   ├── reflow-wiring-low-voltage.*             #    Sheet 2: display, sensor, SSR drive, USB, Wi-Fi link, D1–D7
 │   │   ├── reflow-layout-clearances.*              #    Sheet 3: to-scale layout, clearances, service access
 │   │   └── reflow-wiring-all-sheets.pdf            #    All three, for printing
-│   ├── VERIFY-v13_2.txt                            # Output of tools/verify_enclosure.py for v13.2 (current)
+│   ├── VERIFY-v13_3.txt                            # Output of tools/verify_enclosure.py for v13.3 (current)
 │   ├── VERIFY-v13_1.txt                            # Same, for v13.1
 │   ├── VERIFY-v13_0.txt                            # Same, for v13.0
 │   └── DESIGN-REVIEW-2026-10.md                    # Design re-review (Oct 2026) + v11, v12 and v13 updates
 ├── tools/
 │   ├── verify_enclosure.py                         # Mesh health, supports, slicer-warning rule, interference, probe rays, real-board fit
-│   ├── step_parts.py                               # Splits Elecrow's STEP into per-solid STLs for the fit check
+│   ├── step_parts.py                               # Splits a board STEP (v13.3: RockBase NM-CYD-C5) into per-solid STLs for the fit check
 │   ├── make_wiring_diagrams.py                     # Generates the three wiring / layout sheets (SVG)
 │   └── render_diagrams.js                          # SVG → PNG + PDF (Playwright)
 ├── .gitignore                                      # Keeps secrets.h (your Wi-Fi password) and build output out of git
@@ -161,12 +161,12 @@ CYD-ReFlow-Oven/
 > ⚠️ **Print the coupons first**, in ASA: `3MF/reflow-v12_0-coupons.3mf` and `3MF/reflow-v12_1-drok-meter-coupon.3mf`. They are unchanged in v13.0: every cutout and the display mount are the same, so coupons you already printed and fitted still count.
 > 1. **Oven-socket coupon:** 3 cut sizes (rows: 24.5 / 24.75 / 25.0 mm; dimples on the left edge = row) × 3 panel thicknesses (columns: 2.0 / 2.5 / 3.0 mm; dimples on the top edge = column). Pick the cell where the socket snaps in firmly; set `os_cut` / `os_panel_t` if they differ from 24.75 / 2.5.
 > 2. **Inlet coupon:** confirm the FILSHU inlet snaps in.
-> 3. **CrowPanel coupon** (`reflow-v13_2-crowpanel-coupon`): screw the bare board straight into the standoffs (4 × M3 × 6 pan head, connectors toward the notched edge), and check from the front that the whole active area shows and the glass does not touch the plastic (designed gap 0.6 mm).
+> 3. **Display coupon** (`reflow-v13_3-display-coupon`, NM-CYD-C5): screw the bare board straight into the standoffs (4 × M3 × 6 pan head, CN1 / P1 connector edge away from the notched edge), and check from the front that the whole active area shows and the glass does not touch the plastic (designed gap 0.6 mm).
 > 4. **DROK meter coupon:** 3 cutout sizes (columns: 45.2 × 73.6 / 45.6 × 74.0 / 46.0 × 74.4 mm; dimples on the bottom edge) × 2 panel thicknesses (rows: 1 dimple on the left edge = 2.0 mm, 2 dimples = 3.0 mm). Push the meter in from the smooth side and pick the cell it clicks into. If it isn't the middle cell of the 3.0 mm row, set `drok_cut_w` / `drok_cut_l` / `drok_panel_t` and re-export the lid.
 >
 > 5. **Pilot-hole coupon** (`reflow-v13_2-pilot-hole-coupon`, v13.2): five bosses with 10 mm deep pilot holes of 2.5–2.9 mm (1–5 dimples). Drive an M3 screw into each. The parts use 2.7 mm for M3 and 2.8 mm for the KP200's screws; if 2.7 is clearly too tight or too loose on your printer, set `boss_pilot_dia` / `fp_pilot_dia` / `crow_pilot_dia` and re-export.
 >
-> Then print `reflow-v13_2-bottom`, `reflow-v13_2-front-panel` and `reflow-v13_2-lid`. The parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
+> Then print `reflow-v13_3-bottom`, `reflow-v13_3-front-panel` and `reflow-v13_2-lid`. The parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
 
 ---
 
@@ -303,6 +303,8 @@ Three illustrated sheets in [`docs/wiring/`](docs/wiring/) (SVG, PNG, and one [P
 
 ### Pin Configuration Mapping (CrowPanel 2.8, cables only)
 
+> **Out of date for the boards actually delivered (NM-CYD-C5).** This section is for the Elecrow CrowPanel 2.8 and is being redone.
+
 **Source:** Elecrow's Eagle schematics in [Elecrow-RD/CrowPanel-2.8-ESP32-HMI-320x240](https://github.com/Elecrow-RD/CrowPanel-2.8-ESP32-HMI-320x240) (`Eagle_SCH&PCB`, revisions V1.0, V2.0 and V2.1). The three expansion connectors, their pin order and their pull-ups are identical in all three revisions. All three connectors carry **3.3 V**, not 5 V.
 
 | Connector (silkscreen) | Pin 1 | Pin 2 | Pin 3 | Pin 4 | On-board pull-ups |
@@ -437,7 +439,7 @@ v12 gave the display a full-depth bay of its own, 89 mm wide, for a board stack 
 Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
 1. No inserts: every screw threads into a pilot hole. Pierce the four thin skins in the lid's KP200 holes.
-2. Screw the CrowPanel to the front panel (4 × M3 × 6 pan head), connectors toward the floor. Plug the three Grove cables in now; the connectors face down.
+2. Screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall. (Cabling for the NM-CYD-C5 is being redone; see the Controller board status above.)
 3. Bench-wire the SSR (see SSR wiring), set the heatsink in its fence, fit the Shelly, inlet and socket. Cable-tie the MAX6675 to its stand: tie through the tunnel in the pad, board on the pad with its screw terminals toward the left side wall, then close the tie over the board's middle. Snap the DROK meter into the lid.
 4. AC wiring per sheet 1, including the CT clamp on the SSR `T2` → socket-hot wire and the meter's leads. Tie the Wagos and the CT to the floor anchors.
 5. Thread the J7 cable's bare ends through the slot in the pocket wall to `T3`/`T4`; J6/J10 go to the MAX6675 on its stand.
@@ -461,7 +463,8 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * **v12.1:** DROK AC multimeter (face 76.5 × 48, body 73.4 × 45 × 21.5 mm, measured) snaps into a 45.6 × 74.0 mm cutout in the lid over the AC bay, above the inlet, long axis front-to-back. **Only the lid changed**; the bottom shell and front panel are the v12.0 parts. New `drok_meter_coupon` part, new keepouts for the meter body and its terminal zone, and asserts that keep it clear of the divider, the lid screw, the vent slots, the inlet and the SSR. The lid was re-exported in 2026-11 with one-layer skins over the four KP200 holes, after Bambu Studio warned about them (see Slicer Configurations).
 * **v13.0:** Compact layout, **184 × 140 × 83 mm** (was 250 × 155 × 83), same parts and wire list. The full-depth low-voltage bay became a display pocket behind the front panel with the KP200 above it; the inlet moved 12 mm down; the DROK meter turned crosswise so it reads from the front; the lid bosses hang from the walls; new lid ribs, front-panel bead, MAX6675 saddle and cable-tie anchors. All three big parts are new; the five coupons are unchanged. Printed volume drops from about 450 to 320 cm³. Details: *How the compact layout works* above.
 * **v13.1 (2026-12 pre-print review):** One change, bottom shell only: a cable-tie anchor on the display-pocket floor in line with the thermocouple hole, as the lead's strain relief.
-* **v13.2 (Current, 2026-12 pre-print audit):** (1) The MAX6675 saddle is replaced by a raised stand: on the old 4 mm saddle a pre-soldered module with its header pins pointing down would not sit, and its DuPont plugs had nowhere to go. (2) No heat-set inserts anywhere: every screw threads straight into a pilot hole (M3: 2.7 mm, lid holes 10 deep, front-panel holes 8 deep, display standoffs 5.5 deep; KP200: 2.8 mm through the lid and boss). Screws are M3 × 10 countersunk for the lid and front panel, M3 × 6 pan head for the display, #6-32 × 1/2" for the KP200 (not longer than 5/8"). A pilot-hole coupon checks the hole size. The bottom, lid, front panel and CrowPanel coupon all change. The audit also ran the Elecrow STEP check on the v13 layout for the first time (pass).
+* **v13.3 (Current, 2026-12 first print):** The "NerdMiner 2.8" boards arrived as RockBase NM-CYD-C5 (ESP32-C5), not Elecrow CrowPanels, and the first printed front panel's standoffs missed the board's holes (78 × 42 mm apart; the panel had 78.7 × 47). Display mount redrawn from RockBase's STEP model and case: standoffs on the 78 × 42 pattern, trimmed flat on the screen side to clear the LCD module; window 62 × 44.2 from RockBase's case; the board's connector edge (CN1, P1, microSD) now faces up, so the cable zone moved above the board; the USB-C slot moved to the board's USB-UART port, 20 mm higher in the same side wall. Front panel, bottom shell and display coupon change; the lid does not. Verification as for v13.2, with check 5 now run against RockBase's STEP (268 solids, no intersection): [docs/VERIFY-v13_3.txt](docs/VERIFY-v13_3.txt).
+* **v13.2 (2026-12 pre-print audit):** (1) The MAX6675 saddle is replaced by a raised stand: on the old 4 mm saddle a pre-soldered module with its header pins pointing down would not sit, and its DuPont plugs had nowhere to go. (2) No heat-set inserts anywhere: every screw threads straight into a pilot hole (M3: 2.7 mm, lid holes 10 deep, front-panel holes 8 deep, display standoffs 5.5 deep; KP200: 2.8 mm through the lid and boss). Screws are M3 × 10 countersunk for the lid and front panel, M3 × 6 pan head for the display, #6-32 × 1/2" for the KP200 (not longer than 5/8"). A pilot-hole coupon checks the hole size. The bottom, lid, front panel and CrowPanel coupon all change. The audit also ran the Elecrow STEP check on the v13 layout for the first time (pass).
 
 ### Slicer Configurations
 * **Orientation:** All STL assets are pre-oriented for printing. No supports are required. The front panel and the lid print **outer face down**; the lid is already mirrored, so don't mirror it in the slicer. In the lid, the four KP200 holes are closed by a one-layer (0.2 mm) skin inside the two ear recesses: push a small screwdriver through each before fitting the KP200.
@@ -505,8 +508,8 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [ ] Print the coupons (ASA, unchanged since v12); set `os_cut` / `os_panel_t`; confirm the inlet snaps in; fit the CrowPanel on its coupon.
 * [ ] Print the DROK meter coupon; note which cell fits; re-export the lid if it isn't the middle 3.0 mm cell.
 * [ ] Slice the three parts in Bambu Studio and confirm there is no support warning.
-* [ ] Print the pilot-hole coupon and the v13.2 CrowPanel coupon.
-* [ ] Print the v13.2 bottom, front panel and lid in ASA.
+* [ ] Print the pilot-hole coupon and the v13.3 display coupon (NM-CYD-C5).
+* [ ] Print the v13.3 bottom and front panel and the v13.2 lid in ASA.
 * [ ] Check the MAX6675 module (25–32.5 × ≤ 16 mm) and the meter's CT against the Wago zone (58 × 37 × 37 mm).
 
 **Bench (USB power only, no mains):**
