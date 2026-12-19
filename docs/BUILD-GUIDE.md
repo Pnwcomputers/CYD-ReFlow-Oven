@@ -1,6 +1,8 @@
-# Build Guide — v13.2
+# Build Guide — v13.3
 
-Build one controller from the v13.2 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+Build one controller from the v13.3 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+
+> **v13.3: the display board is an NM-CYD-C5, not the Elecrow CrowPanel.** The "NerdMiner 2.8" pack (B0H11B33ZK) shipped RockBase's NM-CYD-C5 (ESP32-C5, CYD footprint). The enclosure is now drawn from RockBase's own 3D model: front panel, bottom shell (USB-C slot) and display coupon changed, the lid did not. **The wiring tables, firmware pins and bench steps in sections 3 to 5 still describe the CrowPanel's J7 / J6 / J10 connectors and are being redone for this board. Print the parts, but don't wire the display yet.**
 
 **Wiring sheets** (in [`docs/wiring/`](wiring/), also as one [printable PDF](wiring/reflow-wiring-all-sheets.pdf)):
 
@@ -20,7 +22,7 @@ Everything needed to build one from scratch. Product links for the main parts ar
 
 | Qty | Part | Notes |
 | ---: | --- | --- |
-| 1 | Elecrow CrowPanel 2.8" ESP32 HMI | On Amazon as Elecrow's "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack, B0H11B33ZK. **Not** the CrowPanel *Advance*. Elecrow's retail kit comes with a USB-A→C cable, one Grove-to-DuPont cable, a stylus and an acrylic case (case not used); check what your pack includes |
+| 1 | RockBase NM-CYD-C5 2.8" (ESP32-C5) | What the Amazon "NerdMiner 2.8" 2-pack (B0H11B33ZK) ships. PCB 86 × 50 mm, 4 × M3 holes 78 × 42 mm apart, two USB-C ports on one short edge, 1.25 mm 4-pin connectors CN1 and P1 on a long edge. Model and pinout: [RockBase-lab/NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5). Up to v13.2 this guide assumed the Elecrow CrowPanel 2.8, whose holes are 78.7 × 47 |
 | 1 | Black & Decker TO1313SBD toaster oven | 1150 W, 9.6 A |
 | 1 | FILSHU C14 inlet module, 15 A, fused rocker, 14 AWG leads | Snaps into the rear wall |
 | 1 | FILSHU NEMA 5-15R panel socket, 15 A, 14 AWG leads | Snaps into the right side wall |
@@ -41,7 +43,7 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | — | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic (M3: 2.7 mm; KP200: 2.8 mm). Drive each one in by hand, snug and no tighter: ASA threads strip if overtightened. To refit a screw, turn it backwards until it drops into its old thread before tightening |
 | 8 | M3 × 10 countersunk | Lid: 3 mm lid + about 7 mm of thread in the boss (holes are 10 mm deep). M3 × 8 also works (5 mm of thread); M3 × 6 is too short |
 | 6 | M3 × 10 countersunk | Front panel: 3 mm panel + 7 mm of thread in the post (holes are 8 mm deep). M3 × 8 also works (5 mm) |
-| 4 | M3 × 6 pan head | CrowPanel to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm |
+| 4 | M3 × 6 pan head | Display board to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm |
 | 2 | #6-32 × 1/2" (or M3 × 12) pan head | KP200 to the lid: threads through the lid and its 7 mm boss. 3/8" to 5/8" all work; **not longer than 5/8" (16 mm)**: the front screw's tip would reach the display pocket's sloped wall. Don't use long wall-box screws |
 | 4 | Self-adhesive rubber feet, ≤ 12 mm diameter | Recesses are 12 mm, 0.8 mm deep |
 | 7 | Small cable ties, about 2.5 mm wide | One for the MAX6675 on its stand, one for the thermocouple lead at its anchor in the display pocket; the rest for the Wagos, the CT and the wiring at the three mains-floor anchors |
@@ -52,13 +54,13 @@ Everything needed to build one from scratch. Product links for the main parts ar
 
 All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 perimeters, 30–40 % gyroid.
 
-1. **Coupons first:** `3MF/reflow-v12_0-coupons.3mf` (oven-socket and inlet coupons; ignore its CrowPanel coupon, which had insert pockets) and `3MF/reflow-v13_2-crowpanel-coupon.3mf` (the display coupon with pilot holes). Oven-socket and inlet coupons you have already printed still count.
+1. **Coupons first:** `3MF/reflow-v12_0-coupons.3mf` (oven-socket and inlet coupons; ignore its CrowPanel coupon, which had insert pockets) and `3MF/reflow-v13_3-display-coupon.3mf` (the NM-CYD-C5 coupon: the front panel's display area 1:1, about 20 minutes). The v13.2 CrowPanel coupon does not fit this board. Oven-socket and inlet coupons you have already printed still count.
    * Oven-socket coupon: find the cell the socket snaps into firmly (rows: 24.5 / 24.75 / 25.0 mm cut, dimples on the left edge; columns: 2.0 / 2.5 / 3.0 mm panel, dimples on the top edge). If it isn't the centre cell (24.75 / 2.5), set `os_cut` / `os_panel_t` in the SCAD and re-export the bottom shell.
    * Inlet coupon: the FILSHU inlet snaps in.
-   * CrowPanel coupon: see section 3, step 4.
+   * Display coupon: screw the bare board on with 4 × M3 × 6, connector edge (CN1, P1, microSD) away from the notched edge. All four screws must go in without forcing the board, the picture must fill the window, and the glass must not touch the plastic.
    * **Pilot-hole coupon** (`3MF/reflow-v13_2-pilot-hole-coupon.3mf`, new in v13.2, a 10-minute print): five bosses like the lid-screw bosses, with 10 mm deep pilot holes of 2.5 / 2.6 / 2.7 / 2.8 / 2.9 mm (1–5 dimples). Drive an M3 screw into each. The model uses 2.7 for every M3 hole and 2.8 for the KP200. If the 2.7 hole is so tight the boss bulges, or so loose the screw doesn't bite, tell me which hole felt right and I'll re-export the parts at that size.
    * **DROK meter coupon** (`3MF/reflow-v12_1-drok-meter-coupon.3mf`, dimpled side up as exported): six cutouts. Columns are the cutout size (1, 2, 3 dimples on the bottom edge: 45.2 × 73.6, 45.6 × 74.0, 46.0 × 74.4 mm). The row with 1 dimple on its left edge is thinned to 2.0 mm around the hole; the row with 2 dimples is the full 3.0 mm lid thickness. Push the meter in from the smooth side. The lid is modelled on the middle cell of the 3.0 mm row. If another cell holds it better, set `drok_cut_w`, `drok_cut_l` and `drok_panel_t` near the top of the SCAD file to that cell's values and re-export the lid (`part = "lid"`).
-2. **Main parts:** `reflow-v13_2-bottom.stl` (floor down), `reflow-v13_2-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+2. **Main parts:** `reflow-v13_3-bottom.stl` (floor down), `reflow-v13_3-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (unchanged in v13.3) (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
    * The model is checked not to need supports, including against Bambu Studio's "floating cantilever" rule. If the slicer still shows a support warning on one of these files, don't print it with the warning: note which part and where.
    * The pocket wall in the bottom shell leans at 45° and the lid bosses hang from the walls on 45° undersides. Both print as they are.
 
@@ -71,7 +73,7 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
    * `1` → SSR LED on for 3 s. Meter `T3`–`T4` while it is on: **≥ 3.0 V** (the SSR's minimum). Optionally the input current in series: expect well under 24 mA.
    * Press RESET and power-cycle a few times: the SSR LED must stay **off**.
    * `t` → temperature stream: room temperature, rising when you hold the probe tip.
-4. Fit the bare board to the CrowPanel coupon (4 × M3 × 6 pan head straight into the standoffs, connectors toward the notched edge). The whole active area shows, the glass doesn't touch the plastic (designed gap 0.6 mm), and touch works at the edges.
+4. Fit the bare board to the display coupon (4 × M3 × 6 pan head straight into the standoffs, CN1 / P1 edge away from the notched edge). The whole active area shows, the glass doesn't touch the plastic (designed gap 0.6 mm), and touch works at the edges.
 5. Hold your USB-C cable's plug body against the size of the slot in the left side wall (15 × 9 mm): it must pass.
 
 The bench sketch was compiled and simulated on a PC against stub Arduino headers (checked: the MAX6675 bit decode, the open-thermocouple flag, the SSR on/auto-off sequence, and no `digitalWrite` before `pinMode`). It has not been built with the ESP32 toolchain; the Arduino IDE build is the first real compile.
@@ -84,7 +86,7 @@ The bench sketch was compiled and simulated on a PC against stub Arduino headers
    * Fit the KP200 into its window and screw it down with the two #6-32 × 1/2" screws (or M3 × 12), straight into the lid's holes; not longer than 5/8".
    * Snap the DROK meter in from above (the outside face). Its long side runs left-to-right; turn it so the digits are upright from the front.
 3. **Display:**
-   * If the acrylic case is fitted, take it off; it isn't used, and the board itself stays unmodified. Screw the board to the front panel, connectors toward the panel's bottom edge.
+   * If the acrylic case is fitted, take it off; it isn't used, and the board itself stays unmodified. Screw the board to the front panel with its CN1 / P1 / microSD edge toward the panel's **top** edge and the two USB-C ports toward the left side wall (as you face the front). The microSD card can't be reached once the panel is fitted, so insert one first if you want it.
    * Plug the three Grove cables into J7, J6 and J10 now; the connectors face down and are harder to reach later.
 4. **SSR on the bench:**
    * Mount the SSR on the heatsink so that, once installed, **`T1`/`T2` are at the end toward the oven-socket side wall** (your right), and `T3`/`T4` are at the end toward the display pocket.
