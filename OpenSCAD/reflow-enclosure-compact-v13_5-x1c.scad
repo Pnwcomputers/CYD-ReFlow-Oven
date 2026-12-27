@@ -274,9 +274,9 @@ shelly_rib_h = 20;
 shelly_lip_h = 8;
 
 /* [Mains side: junction zone (3 x WAGO 221-415 and the meter's CT), floor]
-   WAGO 221-415 is 30 x 18.6 x 8.4 mm. They stay loose, as designed for a
-   junction box; the zone is kept free of printed parts and has two cable-tie
-   anchors. The CT is tied to its wire at one of them. */
+   WAGO 221-415 is 30 x 18.6 x 8.4 mm. v13.5: each sits in its own bay of the
+   add-on wago_rack, which stands over the two old tie anchors. The CT has no
+   mount yet: its size is unknown. */
 jz_x0 = 36;                 // past the oven socket body
 jz_y1 = ssr_y0 - ssr_wire_zone;   // = 40.1; the SSR's terminal zone starts here
 jz_h  = 37;
