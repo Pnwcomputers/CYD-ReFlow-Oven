@@ -1,5 +1,5 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.3, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.4, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
@@ -37,6 +37,14 @@
 //  - window from RockBase's case: 62 x 44.2
 //  Front panel, bottom shell (USB slot) and display coupon change; the lid
 //  does not. The variable names keep the crow_ prefix.
+//  v13.4 (2026-12): the display is powered INSIDE the box. A Mean Well
+//  IRM-05-5 (sealed 5 V / 1 A module, 45.7 x 25.4 x 21.5) stands on its long
+//  side on the mains floor under the KP200, pins facing the inlet, in a
+//  cradle: two 3 mm rails (a cable tie passes under it between them) and an
+//  end stop at each end; the pocket wall is its back stop. Its AC pins tap the
+//  HOT / NEUTRAL junctions; its 5 V pair goes through the SSR control slot to
+//  the board's 5 V / GND test pads (S3 / S1: the USB-C ports and P5 all face
+//  the side wall, so no plug can be fitted from inside). Bottom shell only.
 //
 //  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
@@ -261,6 +269,22 @@ jz_y1 = ssr_y0 - ssr_wire_zone;   // = 40.1; the SSR's terminal zone starts here
 jz_h  = 37;
 tie_h = 5;                  // cable-tie anchors: a 5 x 3 mm tunnel under a 2 mm bar
 
+/* [Mains side: 5 V supply for the display, floor under the KP200] -- v13.4
+   Mean Well IRM-05-5, 45.7 (L) x 25.4 (W) x 21.5 (H) mm, pins on an L x W
+   face. Stands on an L x H side: footprint L (X) x H (Y), W tall, pin face
+   toward the rear wall (-Y), back face 2.5 mm off the pocket wall so a tie
+   fits round it. AC end toward the Shelly (+X), DC end toward the control
+   slot (-X): the 5 V pair stays short and away from the AC leads. */
+psu_l = 45.7; psu_w = 25.4; psu_h = 21.5;
+psu_clear = 0.3;
+psu_x0 = 108;               // clears the tie anchor at (100, 84) with its end stop
+psu_back_gap = 2.5;         // pocket wall to the module's back face: the tie runs here
+psu_rail_h = 3;             // the tie passes under the module between the rails
+psu_rail_w = 6;
+psu_stop_t = 2;
+psu_stop_h = 12;            // end stops, from the floor
+psu_pin_zone = 18;          // pins + soldered, sleeved leads in front of the pin face
+
 /* [Low-voltage pocket: MAX6675 stand] -- v13.2
    Common modules are 25..32.5 mm long and 15..16 mm wide, with one hole or
    none, a 5-pin header at one end and the thermocouple screw block at the
@@ -451,14 +475,21 @@ max_board_z = floor_t + max_stand_h;          // board underside
 tc_anchor_x = dc_x_max - 5;          // tunnel along Y, 1 mm from the USB wall
 tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90], [tc_anchor_x, tc_gland_y, 0]];
 
+// v13.4: 5 V module placement
+psu_y1 = lv_ac_y_low - psu_back_gap;          // back face (pocket-wall side)
+psu_y0 = psu_y1 - psu_h;                      // pin face
+psu_z0 = floor_t + psu_rail_h;
+psu_z1 = psu_z0 + psu_w;
+
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
-echo("=== Compact bench enclosure v13.3 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
+echo("=== Compact bench enclosure v13.4 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
 echo(str("Box: ", box_w, " x ", box_d, " x ", box_h, " mm; shell ", shell_h, "; DC bay interior ", dc_w, " mm"));
 echo(str("CrowPanel centre X/Z ", crow_cx, "/", crow_cz, "; PCB X ", bx(-crow_pcb_w / 2), "-", bx(crow_pcb_w / 2),
          " Z ", bz(crow_pcb_h / 2), "-", bz(-crow_pcb_h / 2), "; PCB front Y ", crow_pcb_front_y));
 echo(str("Window X ", bx(crow_win_x0), "-", bx(crow_win_x1), " Z ", crow_cz - crow_win_h / 2, "-", crow_cz + crow_win_h / 2));
 echo(str("USB-C slot centre Y/Z ", crow_usb_cy, "/", crow_usb_cz));
+echo(str("5 V module X ", psu_x0, "-", psu_x0 + psu_l, " Y ", psu_y0, "-", psu_y1, " Z ", psu_z0, "-", psu_z1, "; KP200 body bottom Z ", kp_bottom_z));
 echo(str("Vent centre X/Y ", vent_center_x, "/", vent_center_y, "; rearmost slot edge Y ", vent_rear_edge));
 echo(str("KP200 body bottom Z ", kp_bottom_z, "; heatsink top Z ", heatsink_top_z, "; SSR Z ", ssr_z0, "-", ssr_z0 + ssr_h_z));
 echo(str("Pocket X ", lv_x0, "-", dc_x_max, "; depth ", lv_low_d, " at the floor, ", lv_top_d, " at the top; KP200 centre X/Y ", kp_center_x, "/", kp_center_y));
@@ -483,6 +514,10 @@ assert(max_board_z + 1.6 + max_dupont <= lv_step_z0 - lv_slope_drop + (max_y0 - 
 assert(max_board_z - max_dupont >= floor_t, "pins-down DuPont plugs hit the floor");
 assert(ctrl_slot_z1 + ctrl_slot_w / 2 <= lv_step_z0 - lv_slope_drop - 3, "control slot runs into the sloped wall");
 assert(tc_anchor_x - 4.5 >= max_end_x + 4, "thermocouple anchor crowds the MAX6675 terminal end");
+assert(psu_z1 + 1.5 <= kp_bottom_z, "5 V module + tie strap hits the KP200 body");
+assert(psu_x0 - psu_clear - psu_stop_t >= lv_x0 + 8 + 2.5 + 1, "5 V module end stop hits the tie anchor");
+assert(psu_x0 + psu_l + psu_clear + psu_stop_t <= dc_x_max - shelly_t - 2 * shelly_clear - shelly_rib_t - 3, "5 V module end stop crowds the Shelly pocket");
+assert(psu_y0 - psu_pin_zone >= wall_t + inlet_body_depth + inlet_wire_clearance_depth, "5 V module leads reach the inlet zone");
 assert(tc_anchor_x + 4.5 <= dc_x_max && floor_t + tie_h <= tc_gland_z - tc_gland_dia / 2 - 1, "thermocouple anchor hits the USB wall or the hole");
 assert(tc_gland_y + 2.5 <= fp_in - post_d - 1, "thermocouple anchor hits the pocket post");
 // --- KP200 against the pocket walls and the lid edge
@@ -579,6 +614,7 @@ module bottom_shell() {
 
             heatsink_fence();
             shelly_pocket();
+            psu_cradle();
             max_stand();
             for (a = tie_anchors) translate([a[0], a[1], floor_t - eps]) rotate([0, 0, a[2]]) tie_anchor();
         }
@@ -673,6 +709,17 @@ module lid_slope_boss_solid(x, y) {
                 }
         yz_extrude(lv_x0 - lv_wall_t - 1, box_w + 1) polygon(cut);
     }
+}
+
+// v13.4: cradle for the 5 V module. Two rails under its ends (the tie runs
+// under the module between them) and an end stop at each end. The rails stop
+// short of the pin face so a solder joint can't rest on them.
+module psu_cradle() {
+    xa = psu_x0 - psu_clear; xb = psu_x0 + psu_l + psu_clear;
+    for (x = [xa + 2, xb - 2 - psu_rail_w])
+        translate([x, psu_y0 + 2, floor_t - eps]) cube([psu_rail_w, psu_h - 2, psu_rail_h + eps]);
+    for (x = [xa - psu_stop_t, xb])
+        translate([x, psu_y0 + 3, floor_t - eps]) cube([psu_stop_t, psu_h - 3, psu_stop_h + eps]);
 }
 
 // Cable-tie anchor: a 5 x 3 mm tunnel under a 2 mm bar.
@@ -1112,6 +1159,9 @@ keepouts = [
                     [os_depth, os_center_y + os_face / 2, os_center_z + os_face / 2]],
     ["shelly", [dc_x_max - shelly_clear - shelly_t, shelly_y0 + shelly_clear, floor_t],
                [dc_x_max - shelly_clear, shelly_y0 + shelly_clear + shelly_w, floor_t + shelly_h]],
+    // v13.4: 5 V module on its cradle, and its pins and sleeved leads in front of it
+    ["psu_5v", [psu_x0, psu_y0, psu_z0], [psu_x0 + psu_l, psu_y1, psu_z1]],
+    ["psu_5v_leads", [psu_x0, psu_y0 - psu_pin_zone, psu_z0], [psu_x0 + psu_l, psu_y0, psu_z1]],
     ["kp200_body", [kp_center_x - kp_body_x / 2, kp_center_y - kp_body_y / 2, kp_bottom_z],
                    [kp_center_x + kp_body_x / 2, kp_center_y + kp_body_y / 2, shell_h]],
     // Wagos and the meter's CT (free volume above the two cable-tie anchors)

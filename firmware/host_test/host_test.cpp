@@ -511,8 +511,10 @@ int main(int argc, char** argv) {
   const char* board =
 #if defined(BOARD_FREENOVE_S3_35)
     "Freenove ESP32-S3 3.5\" (480x320, SSR active-high)";
+#elif defined(BOARD_NM_CYD_C5)
+    "RockBase NM-CYD-C5 (ESP32-C5, 320x240, SSR active-high)";
 #else
-    "CrowPanel 2.8 / NerdMiner 2.8 (320x240, SSR active-low)";
+    "Elecrow CrowPanel 2.8 (320x240, SSR active-low)";
 #endif
   printf("Board: %s\n", board);
   int bad = 0, n = 0;

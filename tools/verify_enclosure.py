@@ -1,5 +1,5 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_3-x1c.scad
+#   S=OpenSCAD/reflow-enclosure-compact-v13_4-x1c.scad
 #   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
@@ -245,7 +245,8 @@ live = {
 }
 # v13 additions: the meter's terminals, the loose Wagos and CT, and the KP200's
 # side screw terminals (3 mm slabs on its two long sides) count as live too.
-for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "junction_zone")]:
+for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "junction_zone"),
+                     ("5 V module (AC pins)", "psu_5v"), ("5 V module leads", "psu_5v_leads")]:
     if _key in ko:
         live[_name] = ko[_key]
 kp = ko["kp200_body"]

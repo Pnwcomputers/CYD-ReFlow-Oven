@@ -5,8 +5,11 @@
 // safety aborts, and a Shelly watchdog (Switch.Set toggle_after) so the Shelly
 // opens on its own if this board hangs or reboots.
 //
-// Two tasks: loop() on core 1 runs the control loop and the screen; shellyTask
-// on core 0 talks to the Shelly, so a slow network call never delays the SSR.
+// Two tasks: loop() runs the control loop and the screen; shellyTask talks to
+// the Shelly, so a slow network call never delays the SSR. On a dual-core ESP32
+// they run on cores 1 and 0. The ESP32-C5 has one core: there the two tasks,
+// both at priority 1, take turns every 1 ms tick, and a network call that waits
+// blocks only the Shelly task.
 // Each watches the other: loop() aborts if the Shelly stops answering, and the
 // Shelly task cuts the heat if loop() stops running.
 //
@@ -16,7 +19,6 @@
 
 #include <Arduino.h>
 #include <SPI.h>
-#include <TFT_eSPI.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <Preferences.h>
@@ -86,7 +88,7 @@ static float tcRead() {
 }
 
 // =====================================================================
-// Shared state between the control loop (core 1) and the Shelly task (core 0)
+// Shared state between the control loop and the Shelly task
 // =====================================================================
 static volatile bool     shellyWantOn = false;     // control loop -> task
 static volatile Shelly   shellyState = Shelly::Unknown;
@@ -365,7 +367,7 @@ static void layout() {
   // test checks that every one of them fits on the 320 px screen.
   BTN_OK    = {(int16_t)(W - bw - 4), (int16_t)BAR_Y, (int16_t)bw, (int16_t)bh, "OK", C_BTN};
   GX = 30; GY = 34; GW = W - GX - 6; GH = BAR_Y - GY - 8;
-  TEMP_W = gfx.textWidth("888.8 C", 4);
+  TEMP_W = gfx.textWidth("888.8 C", FONT_BIG);
 }
 
 static bool screenDirty = true;
@@ -377,7 +379,7 @@ static void drawBtn(const Btn& b) {
   gfx.drawRoundRect(b.x, b.y, b.w, b.h, 6, C_DIM);
   gfx.setTextColor(C_FG, b.color);
   gfx.setTextDatum(MC_DATUM);
-  gfx.drawString(b.label, b.x + b.w / 2, b.y + b.h / 2, 4);
+  gfx.drawString(b.label, b.x + b.w / 2, b.y + b.h / 2, FONT_BIG);
   markDirty();
 }
 static bool hit(const Btn& b, uint16_t x, uint16_t y) {
@@ -395,7 +397,7 @@ static void drawGraphFrame() {
   gfx.setTextColor(C_DIM, C_BG);
   for (int c = 50; c < graphCMax(); c += 50) {
     gfx.drawFastHLine(GX, gy(c), GW, 0x18E3);
-    gfx.drawNumber(c, GX - 3, gy(c), 1);
+    gfx.drawNumber(c, GX - 3, gy(c), FONT_TINY);
   }
   gfx.drawRect(GX, GY, GW + 1, GH + 1, C_DIM);
   const Profile& p = prof();
@@ -411,7 +413,7 @@ static void drawHeader(const char* title) {
   gfx.fillRect(0, 0, W, 30, C_BG);
   gfx.setTextDatum(TL_DATUM);
   gfx.setTextColor(C_FG, C_BG);
-  gfx.drawString(title, 4, 4, 2);
+  gfx.drawString(title, 4, 4, FONT_TEXT);
   markDirty();
 }
 
@@ -435,12 +437,12 @@ static void drawResult() {
   gfx.setTextDatum(TL_DATUM);
   if (mode == Mode::Aborted) {
     gfx.setTextColor(TFT_RED, C_BG);
-    gfx.drawString("ABORTED", 4, BAR_Y, 2);
+    gfx.drawString("ABORTED", 4, BAR_Y, FONT_TEXT);
     gfx.setTextColor(C_FG, C_BG);
-    gfx.drawString(abortReason, 4, BAR_Y + 20, 2);
+    gfx.drawString(abortReason, 4, BAR_Y + 20, FONT_TEXT);
   } else {
     gfx.setTextColor(TFT_GREEN, C_BG);
-    gfx.drawString("Done", 4, BAR_Y + 6, 4);
+    gfx.drawString("Done", 4, BAR_Y + 6, FONT_BIG);
   }
   drawBtn(BTN_OK);
 }
@@ -449,7 +451,7 @@ static void drawCoolingNote() {
   gfx.fillRect(0, BAR_Y - 2, BTN_STOP.x - 4, H - BAR_Y + 2, C_BG);
   gfx.setTextDatum(TL_DATUM);
   gfx.setTextColor(TFT_CYAN, C_BG);
-  gfx.drawString("Cooling: open the door slowly", 4, BAR_Y + 10, 2);
+  gfx.drawString("Cooling: open the door slowly", 4, BAR_Y + 10, FONT_TEXT);
   markDirty();
 }
 
@@ -462,7 +464,7 @@ static void drawStatus() {
   if (isnan(tempC)) snprintf(buf, sizeof(buf), "--- C");
   else snprintf(buf, sizeof(buf), "%.1f C", tempC);
   gfx.setTextPadding(TEMP_W);
-  gfx.drawString(buf, W - 4, 2, 4);
+  gfx.drawString(buf, W - 4, 2, FONT_BIG);
   gfx.setTextPadding(0);
 
   // Under the title: one status line, always STATUS_CHARS long so it overwrites
@@ -481,7 +483,7 @@ static void drawStatus() {
   snprintf(buf, sizeof(buf), "%-*.*s", STATUS_CHARS, STATUS_CHARS, line);
   gfx.setTextDatum(TL_DATUM);
   gfx.setTextColor(C_DIM, C_BG);
-  gfx.drawString(buf, 4, 22, 1);
+  gfx.drawString(buf, 4, 22, FONT_TINY);
   markDirty();
 }
 
