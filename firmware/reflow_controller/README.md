@@ -129,7 +129,7 @@ Plus, independent of this board:
 0. On a PC, any time the firmware changes: `../host_test/run.sh` (needs g++; a few seconds).
 1. Flash `firmware/bench_test/bench_test.ino` first and do the build guide's bench checks.
 2. Flash this sketch with `SHELLY_REQUIRED false`, the SSR wired, and no mains: press START and watch the SSR LED pulse and the CSV output. Pull the thermocouple plug: it must abort.
-3. Install the Shelly script, set `SHELLY_REQUIRED true`, and repeat with the incandescent lamp in the oven socket (BUILD-GUIDE section 5). This is the first time the sketch talks to the real Shelly. In the serial log, look for `# SSR off, Shelly reads 0.0 W` (or a watt or two) before `# running`, and no `Shelly status not understood` line.
+3. Install the Shelly script, set `SHELLY_REQUIRED true`, and repeat with the incandescent lamp in the oven socket (BUILD-GUIDE section 6). This is the first time the sketch talks to the real Shelly. In the serial log, look for `# SSR off, Shelly reads 0.0 W` (or a watt or two) before `# running`, and no `Shelly status not understood` line.
 4. First oven run: an empty oven with the probe in the middle, using the low-temp or bake profile. Watch the whole time.
 
 ## Tuning

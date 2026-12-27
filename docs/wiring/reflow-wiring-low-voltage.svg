@@ -174,9 +174,9 @@
 <rect x="1284" y="316" width="12" height="22" rx="1" fill="#c9a23a" stroke="#7a6220" stroke-width="1"/>
 <text x="1290" y="306" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">GND</text>
 <text x="1076" y="250" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#111">MAX6675 module</text>
-<text x="1076" y="268" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">on its stand on the pocket floor,</text>
-<text x="1076" y="284" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">cable-tied (drawn beside the</text>
-<text x="1076" y="300" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">board here for clarity)</text>
+<text x="1076" y="268" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">screwed to its adapter in the display</text>
+<text x="1076" y="284" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">pocket, behind the board (drawn beside</text>
+<text x="1076" y="300" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#444">it here for clarity)</text>
 <polyline points="728,440 728,352 1210,352 1210,338" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="728,440 728,352 1210,352 1210,338" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="745.0" y="341" width="30" height="22" rx="11" fill="#fff3bf" stroke="#111" stroke-width="1.5"/>
