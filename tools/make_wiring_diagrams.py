@@ -1,4 +1,4 @@
-"""Generate the v13.6 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.7 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
@@ -357,7 +357,7 @@ def table(s, x, y, cols, rows, widths, size=13, rh=22, swatch=None):
 # ====================================================================== sheet 1
 def sheet_ac(path):
     s = Sheet(1800, 1840, "Sheet 1 of 3 — AC mains wiring (120 V)",
-              "Reflow oven controller v13.6. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. "
+              "Reflow oven controller v13.7. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. "
               "UNPLUG the cord before touching anything on this sheet.")
     flow(s, 30, 84, [("Wall outlet", "120 V AC"), ("Inlet", "15 A fuse + rocker"), ("HOT Wago", "splits the feed"),
                      ("Shelly relay", "safety cut-off"), ("CT clamp", "meter reads amps"), ("SSR", "pulsed by the ESP32"),
@@ -646,12 +646,12 @@ DROK_FACE = (7.75, 14, 84.25, 62)
 STAND = (148, 106.5, 158, 125.3)   # the 24 mm column the MAX6675 adapter drops onto
 ADAPTER = (127.5, 106.3, 161.25, 112.7)      # add-on retainers, plan boxes
 ADDON = [(19, 119, 75, 136.7), (156.3, 91, 163.8, 100.7), (156.3, 58.5, 163.8, 68), (98, 69, 161.5, 79),
-         (123.85, 69, 137.85, 103.7), (146, 3.4, 178.4, 47.6), (37, 7.5, 93.5, 34.5)]
+         (123.85, 69, 137.85, 103.7), (146, 3.4, 178.4, 47.6), (37, 7.5, 95, 36.5), (170, 109.8, 180.6, 124.6)]
 
 
 def sheet_layout(path, ko):
     s = Sheet(1800, 2085, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.6, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. "
+              "Enclosure v13.7, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -775,7 +775,7 @@ def sheet_layout(path, ko):
         "  thermocouple → hole in the left side wall → MAX6675.",
         "Orange bars: ribs on the underside of the lid.",
         "Orange blocks: screwed retainers. Small green",
-        "  outlines on the floor: anchors for tying wires only.",
+        "  outline: floor anchor the 5 V post locks onto.",
     ], 12, lh=18)
     s.text(nx, 336, "Mounting, part by part", 16, "bold")
     s.note(nx, 360, [
@@ -796,11 +796,11 @@ def sheet_layout(path, ko):
         "Wagos",
         "• Each in its own bay of the rack, entries up, under a",
         "  snap lip. To take one out, flex the lip and pull up.",
-        "• Rack: 2 x M3x10 up through the floor.",
+        "• Rack stands under two lid bosses; 1 x M3x10 to bracket.",
         "",
         "CT",
-        "• Bar through its window: 2 x M3x12 into post and jaw.",
-        "  Base and sliding jaw: 3 x M3x10 up from below.",
+        "• Bar through its window: 2 x M3x16 into post and jaw.",
+        "  Base tongues in two floor anchors; key, 1 x M3x10.",
         "",
         "MAX6675",
         "• Upright on its adapter, facing the front: M3x6 through",
@@ -959,15 +959,15 @@ def sheet_layout(path, ko):
     s.note(cx2, by0 + 26, [
         "• Bottom: floor down. Lid: outer face down (already mirrored).",
         "  Front panel: face down.",
-        "• Pierce the four thin skins in the KP200 holes with a 3.5 mm",
-        "  drill or the screw itself.",
+        "• Pierce the four thin skins in the KP200 holes with a small",
+        "  screwdriver or the screw itself.",
         "• Checked on the model: nothing overhangs past 45°, no Bambu",
         "  'floating cantilever' warning, no overlap between parts or",
         "  with a component, no straight probe path through any slot",
         "  to a live terminal.",
         "• Inlet, socket, KP200 and meter coupons from v12 still hold;",
-        "  the display coupon is new in v13.3 (NM-CYD-C5). v13.5 and",
-        "  v13.6 add the retainers; lid and panel unchanged.",
+        "  the display coupon is new in v13.3 (NM-CYD-C5). v13.7",
+        "  adds the mounts; bottom, lid and panel unchanged.",
     ], 12.5, lh=19.5)
     for xx in (cx1, cx2):
         s.rect(xx - 10, by0 - 15, 5, 20, "#b22222", "#b22222", 0, 1)
@@ -983,7 +983,7 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.6.
+# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.7.
 # The crow_* names are kept from v13.2; since v13.3 they are the NM-CYD-C5.
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51

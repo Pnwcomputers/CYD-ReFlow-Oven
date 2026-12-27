@@ -13,14 +13,17 @@ pilot_hole_coupon      extents [70.0, 20.0, 13.0] watertight True winding True b
 max_adapter            extents [33.75, 31.6, 22.4] watertight True winding True bed-fit True -> PASS
 heatsink_frame         extents [56.0, 50.4, 11.68] watertight True winding True bed-fit True -> PASS
 heatsink_bar           extents [56.0, 17.7, 3.6] watertight True winding True bed-fit True -> PASS
-side_bracket           extents [9.9, 42.2, 37.2] watertight True winding True bed-fit True -> PASS
-shelly_tabs            extents [20.7, 42.2, 3.2] watertight True winding True bed-fit True -> PASS
-psu_post               extents [7.4, 10.0, 28.6] watertight True winding True bed-fit True -> PASS
+side_bracket           extents [9.9, 55.2, 37.5] watertight True winding True bed-fit True -> PASS
+shelly_tabs            extents [22.6, 42.2, 6.2] watertight True winding True bed-fit True -> PASS
+psu_post               extents [10.5, 17.18, 28.6] watertight True winding True bed-fit True -> PASS
 psu_clamp              extents [63.5, 34.7, 27.4] watertight True winding True bed-fit True -> PASS
-wago_rack              extents [32.4, 44.2, 28.6] watertight True winding True bed-fit True -> PASS
-ct_base                extents [56.5, 27.0, 23.5] watertight True winding True bed-fit True -> PASS
-ct_jaw                 extents [8.5, 15.3, 18.2] watertight True winding True bed-fit True -> PASS
-ct_bar                 extents [56.5, 10.0, 5.0] watertight True winding True bed-fit True -> PASS
+wago_rack              extents [34.7, 53.6, 55.71] watertight True winding True bed-fit True -> PASS
+ct_base                extents [58.0, 29.0, 22.5] watertight True winding True bed-fit True -> PASS
+ct_jaw                 extents [8.5, 17.3, 17.2] watertight True winding True bed-fit True -> PASS
+ct_bar                 extents [58.0, 10.0, 5.0] watertight True winding True bed-fit True -> PASS
+ct_key                 extents [19.0, 7.3, 5.1] watertight True winding True bed-fit True -> PASS
+lead_clamp_base        extents [10.6, 9.9, 10.4] watertight True winding True bed-fit True -> PASS
+lead_clamp_top         extents [14.65, 14.8, 10.6] watertight True winding True bed-fit True -> PASS
 -> PASS
 
 == 2. Downward surfaces in print orientation (above z 0.3) ==
@@ -75,15 +78,14 @@ iec_test_coupon        none steeper than 45 deg (0 faces at exactly 45 deg)
 kp200_test_coupon      6 regions; largest flat-bridge region dimension 22.0 mm; 4 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
     bridge x 41.5-63.5 y 23.0-38.5 z 1.2  size 22.0 x 15.5  area 337 mm2
     bridge x 41.5-63.5 y 110.5-126.0 z 1.2  size 22.0 x 15.5  area 337 mm2
-    STEEP  x 40.3-44.5 y 21.8-26.0 z 0.0  size 4.2 x 4.2  area 9 mm2
     STEEP  x 60.5-64.7 y 21.8-26.0 z 0.0  size 4.2 x 4.2  area 9 mm2
-    STEEP  x 40.3-44.5 y 123.0-127.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 40.3-44.5 y 21.8-26.0 z 0.0  size 4.2 x 4.2  area 9 mm2
     STEEP  x 60.5-64.7 y 123.0-127.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 40.3-44.5 y 123.0-127.2 z 0.0  size 4.2 x 4.2  area 9 mm2
 iec_trim_plate         none steeper than 45 deg (0 faces at exactly 45 deg)
 drok_meter_coupon      none steeper than 45 deg (0 faces at exactly 45 deg)
 pilot_hole_coupon      none steeper than 45 deg (0 faces at exactly 45 deg)
-max_adapter            2 regions; largest flat-bridge region dimension 10.5 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 20.5-30.5 y 21.3-23.6 z 1.6  size 10.0 x 2.3  area 23 mm2
+max_adapter            1 regions; largest flat-bridge region dimension 10.5 mm; 0 non-flat regions steeper than 45 deg; 2 faces at exactly 45 deg
     bridge x 20.2-30.8 y 21.3-30.0 z 19.2  size 10.5 x 8.7  area 91 mm2
 heatsink_frame         6 regions; largest flat-bridge region dimension 9.0 mm; 4 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
     bridge x 3.8-4.2 y 0.0-9.0 z 5.8  size 0.4 x 9.0  area 3 mm2
@@ -93,24 +95,28 @@ heatsink_frame         6 regions; largest flat-bridge region dimension 9.0 mm; 4
     STEEP  x 51.0-51.8 y 0.0-9.0 z 5.4  size 0.8 x 9.0  area 8 mm2
     STEEP  x 52.2-53.0 y 0.0-9.0 z 5.4  size 0.8 x 9.0  area 8 mm2
 heatsink_bar           0 regions; largest flat-bridge region dimension 0.0 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-side_bracket           2 regions; largest flat-bridge region dimension 2.7 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 3.7-6.3 y 6.2-8.8 z 9.0  size 2.7 x 2.7  area 6 mm2
-    bridge x 3.7-6.3 y 34.2-36.8 z 9.0  size 2.7 x 2.7  area 6 mm2
+side_bracket           1 regions; largest flat-bridge region dimension 0.0 mm; 1 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    STEEP  x 0.0-7.6 y 0.0-10.0 z 2.0  size 7.6 x 10.0  area 202 mm2
 shelly_tabs            none steeper than 45 deg (0 faces at exactly 45 deg)
-psu_post               1 regions; largest flat-bridge region dimension 2.7 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 2.3-5.0 y 3.7-6.3 z 9.0  size 2.7 x 2.7  area 6 mm2
+psu_post               1 regions; largest flat-bridge region dimension 10.5 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    bridge x 0.0-10.5 y 2.2-4.4 z 13.4  size 10.5 x 2.2  area 23 mm2
 psu_clamp              none steeper than 45 deg (0 faces at exactly 45 deg)
-wago_rack              2 regions; largest flat-bridge region dimension 2.7 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 3.1-5.8 y 3.3-6.0 z 7.2  size 2.7 x 2.7  area 6 mm2
-    bridge x 28.6-31.4 y 38.0-40.7 z 7.2  size 2.7 x 2.7  area 6 mm2
-ct_base                4 regions; largest flat-bridge region dimension 12.0 mm; 1 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 2.4-5.1 y 2.2-4.8 z 7.2  size 2.7 x 2.7  area 6 mm2
-    bridge x 50.2-53.0 y 5.2-7.8 z 7.2  size 2.7 x 2.7  area 6 mm2
-    bridge x 0.0-7.5 y 7.5-19.5 z 14.5  size 7.5 x 12.0  area 90 mm2
-    STEEP  x 34.3-55.1 y 17.1-23.9 z 0.4  size 20.8 x 6.8  area 105 mm2
-ct_jaw                 1 regions; largest flat-bridge region dimension 2.7 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
-    bridge x 2.9-5.5 y 8.9-11.7 z 7.0  size 2.7 x 2.7  area 6 mm2
+wago_rack              none steeper than 45 deg (0 faces at exactly 45 deg)
+ct_base                3 regions; largest flat-bridge region dimension 15.4 mm; 1 non-flat regions steeper than 45 deg; 6 faces at exactly 45 deg
+    bridge x 0.0-7.5 y 4.1-19.5 z 10.8  size 7.5 x 15.4  area 95 mm2
+    bridge x 49.8-58.0 y 4.5-7.8 z 7.5  size 8.2 x 3.3  area 27 mm2
+    STEEP  x 33.3-57.1 y 19.6-26.4 z 0.4  size 23.8 x 6.8  area 119 mm2
+ct_jaw                 1 regions; largest flat-bridge region dimension 2.7 mm; 0 non-flat regions steeper than 45 deg; 2 faces at exactly 45 deg
+    bridge x 2.9-5.5 y 11.4-14.2 z 7.0  size 2.7 x 2.7  area 6 mm2
 ct_bar                 none steeper than 45 deg (0 faces at exactly 45 deg)
+ct_key                 none steeper than 45 deg (0 faces at exactly 45 deg)
+lead_clamp_base        3 regions; largest flat-bridge region dimension 9.0 mm; 2 non-flat regions steeper than 45 deg; 2 faces at exactly 45 deg
+    bridge x 5.1-5.5 y 0.9-9.9 z 3.8  size 0.4 x 9.0  area 3 mm2
+    STEEP  x 5.5-6.3 y 0.9-9.9 z 3.5  size 0.8 x 9.0  area 8 mm2
+    STEEP  x 4.3-5.1 y 0.9-9.9 z 3.5  size 0.8 x 9.0  area 8 mm2
+lead_clamp_top         2 regions; largest flat-bridge region dimension 2.5 mm; 1 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    bridge x 10.5-13.0 y 11.2-11.6 z 7.0  size 2.5 x 0.4  area 1 mm2
+    STEEP  x 10.5-14.7 y 10.2-12.6 z 6.5  size 4.2 x 2.4  area 9 mm2
 
 == 2b. Bambu Studio 'floating cantilever' rule (0.2 mm layers, supports off) ==
 bottom                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
@@ -134,6 +140,9 @@ wago_rack              0 flagged area(s); largest distance 0.0 mm -> no slicer w
 ct_base                0 flagged area(s); largest distance 0.0 mm -> no slicer warning
 ct_jaw                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
 ct_bar                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+ct_key                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+lead_clamp_base        0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+lead_clamp_top         0 flagged area(s); largest distance 0.0 mm -> no slicer warning
 -> PASS
 
 == 3. Interference (installed orientation) ==
@@ -198,22 +207,56 @@ inlet          clip     its own snap clips in the rear wall
 oven socket    clip     its own snap clips in the side wall
 5 V module     screw    2 x M3x10: clamp onto the post and the side bracket  stopped in all 6 directions
 MAX6675        screw    M3x6 through its hole into the adapter; adapter locked by M3x10  stopped in all 6 directions
-Wago 415 (1)   captive  snap lip over a rack bay; rack 2 x M3x10 from below  stopped in all 6 directions
+Wago 415 (1)   captive  snap lip over a rack bay; rack under two lid bosses, screwed to the bracket  stopped in all 6 directions
 Wago 415 (2)   captive  snap lip over a rack bay  stopped in all 6 directions
 Wago 415 (3)   captive  snap lip over a rack bay  stopped in all 6 directions
 Wago 413       captive  snap lip over a rack bay  stopped in all 6 directions
-meter CT       screw    2 x M3x12: bar through its window onto post and jaw; 3 x M3x10 below  stopped in all 6 directions
-CT jaw set for a 26 mm deep CT: overlap with shell, base, inlet, meter terminals 0.00 mm3  ok
-CT jaw set for a 40 mm deep CT: overlap with shell, base, inlet, meter terminals 0.00 mm3  ok
+meter CT       screw    2 x M3x16: bar through its window; base tongued into two anchors, key 1 x M3x10  stopped in all 6 directions
+CT jaw set for a 25 mm deep CT: overlap with shell, base, inlet, meter terminals 0.00 mm3  ok
+CT jaw set for a 42 mm deep CT: overlap with shell, base, inlet, meter terminals 0.00 mm3  ok
 add-on parts overlapping each other: -0.01 mm3
+-> PASS
+
+== 3c. No holes in the floor: are the add-ons themselves held, and can they be put in? ==
+rack + bracket + post + 5 V clamp + Shelly retainers: 1 mm push stopped by the shell in all 6 directions
+CT base + jaw + bar + key: 1 mm push stopped by the shell in all 6 directions
+probe lead clamp: 1 mm push stopped by the shell in all 6 directions
+way in, Wago rack: worst overlap 0.00 mm3  ok
+way in, Shelly bracket: worst overlap 0.00 mm3  ok
+way in, 5 V post: worst overlap 0.00 mm3  ok
+way in, CT mount with the CT in it: worst overlap 0.00 mm3  ok
+way in, CT key: worst overlap 0.00 mm3  ok
+way in, probe lead clamp, base: worst overlap 0.00 mm3  ok
+way in, probe lead clamp, top: worst overlap 0.00 mm3  ok
+front intake slots, share left open in front of the heatsink: 100% 89% 100% 100% 100% 100% 100% 100% 100% 89% 100%
+Shelly wire entries (terminal block less 0.3 mm each end), retainers over them: 0.00 mm3  ok
+MAX6675 screw -5.0 mm from the estimated hole: thread bites 6.5 mm3 of plastic  ok
+MAX6675 screw +0.0 mm from the estimated hole: thread bites 2.8 mm3 of plastic  ok
+MAX6675 screw +2.5 mm from the estimated hole: thread bites 6.5 mm3 of plastic  ok
+-> PASS
+
+== 3d. Can a screwdriver reach every add-on screw, and does each part come out alone? ==
+CT bar into the post       M3x16 csk  driver from up    clear
+CT bar into the jaw        M3x16 csk  driver from up    clear
+CT key                     M3x10 csk  driver from up    clear
+Wago rack to side bracket  M3x10 csk  driver from up    clear
+Shelly retainer, rear      M3x10 csk  driver from up    clear
+Shelly retainer, front     M3x10 csk  driver from up    clear
+5 V clamp to its post      M3x10 csk  driver from up    clear
+5 V clamp to the bracket   M3x10 csk  driver from up    clear
+heatsink bar 1             M3x10 csk  driver from up    clear
+heatsink bar 2             M3x10 csk  driver from up    clear
+probe lead clamp           M3x10 csk  driver from up5   clear
+MAX6675 adapter lock       M3x10 csk  driver from front clear
+MAX6675 board              M3x6 pan   driver from front clear
 -> PASS
 
 == 4. Probe rays through every opening ==
 43393 rays
    lid slot           heatsink (grounded) 1230, lid 6131, panel 45, retainers 278, shell 6140
-   intake slot        escaped 24, heatsink (grounded) 6075, lid 343, retainers 16716, shell 2186
-   USB-C slot         CrowPanel PCB 2100, lid 44, panel 944, retainers 24, shell 488
-   thermocouple hole  CrowPanel PCB 85, panel 41, retainers 66, shell 433
+   intake slot        escaped 24, heatsink (grounded) 7317, lid 371, retainers 15328, shell 2304
+   USB-C slot         CrowPanel PCB 2100, lid 44, panel 944, retainers 57, shell 455
+   thermocouple hole  retainers 617, shell 8
 -> PASS: no straight probe reaches a live part (0 rays reach live parts)
 
 == 5. NM-CYD-C5 STEP board (convex hull per solid) vs printed parts ==

@@ -2,7 +2,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
 <rect width="1800" height="2085" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 3 of 3 — Where everything sits (to scale) and how to get at it</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.6, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.7, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
 <text x="70" y="136" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">A. Top view, lid removed (parts that hang from the lid are dashed)</text>
 <rect x="70.0" y="150.0" width="1214.3999999999999" height="924.0" rx="6" fill="#f3f5f7" stroke="#333" stroke-width="3"/>
 <rect x="89.8" y="169.8" width="1174.8" height="884.4" rx="3" fill="#ffffff" stroke="#999" stroke-width="1"/>
@@ -69,7 +69,8 @@
 <rect x="203.3199999999999" y="750.6" width="49.5" height="64.02000000000001" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
 <rect x="203.3199999999999" y="536.0999999999999" width="49.5" height="62.699999999999996" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
 <rect x="106.95999999999995" y="172.44" width="213.84000000000003" height="291.72" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
-<rect x="667.3" y="199.5" width="372.9" height="178.2" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
+<rect x="657.4" y="199.5" width="382.79999999999995" height="191.39999999999998" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
+<rect x="92.44000000000004" y="874.68" width="69.95999999999997" height="97.67999999999998" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
 <rect x="253.48000000000008" y="184.98" width="55.43999999999985" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
 <rect x="186.15999999999997" y="184.98" width="55.44000000000003" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
 <rect x="118.84000000000003" y="184.98" width="55.44000000000003" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
@@ -130,7 +131,7 @@
 <text x="1330" y="244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  thermocouple → hole in the left side wall → MAX6675.</text>
 <text x="1330" y="262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange bars: ribs on the underside of the lid.</text>
 <text x="1330" y="280" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange blocks: screwed retainers. Small green</text>
-<text x="1330" y="298" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  outlines on the floor: anchors for tying wires only.</text>
+<text x="1330" y="298" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  outline: floor anchor the 5 V post locks onto.</text>
 <text x="1330" y="336" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Mounting, part by part</text>
 <text x="1330" y="360" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Heatsink + SSR</text>
 <text x="1330" y="379" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Lower the wired pair into the fence. The frame stands</text>
@@ -149,11 +150,11 @@
 <text x="1330" y="626" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Wagos</text>
 <text x="1330" y="645" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Each in its own bay of the rack, entries up, under a</text>
 <text x="1330" y="664" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  snap lip. To take one out, flex the lip and pull up.</text>
-<text x="1330" y="683" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Rack: 2 x M3x10 up through the floor.</text>
+<text x="1330" y="683" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Rack stands under two lid bosses; 1 x M3x10 to bracket.</text>
 <text x="1330" y="702" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="721" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">CT</text>
-<text x="1330" y="740" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Bar through its window: 2 x M3x12 into post and jaw.</text>
-<text x="1330" y="759" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  Base and sliding jaw: 3 x M3x10 up from below.</text>
+<text x="1330" y="740" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Bar through its window: 2 x M3x16 into post and jaw.</text>
+<text x="1330" y="759" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  Base tongues in two floor anchors; key, 1 x M3x10.</text>
 <text x="1330" y="778" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="797" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">MAX6675</text>
 <text x="1330" y="816" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Upright on its adapter, facing the front: M3x6 through</text>
@@ -328,15 +329,15 @@
 <text x="1210" y="1790" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Printing (Bambu X1C, ASA, no supports)</text>
 <text x="1210" y="1816.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Bottom: floor down. Lid: outer face down (already mirrored).</text>
 <text x="1210" y="1835.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  Front panel: face down.</text>
-<text x="1210" y="1855.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Pierce the four thin skins in the KP200 holes with a 3.5 mm</text>
-<text x="1210" y="1874.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  drill or the screw itself.</text>
+<text x="1210" y="1855.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Pierce the four thin skins in the KP200 holes with a small</text>
+<text x="1210" y="1874.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  screwdriver or the screw itself.</text>
 <text x="1210" y="1894.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Checked on the model: nothing overhangs past 45°, no Bambu</text>
 <text x="1210" y="1913.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  'floating cantilever' warning, no overlap between parts or</text>
 <text x="1210" y="1933.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  with a component, no straight probe path through any slot</text>
 <text x="1210" y="1952.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  to a live terminal.</text>
 <text x="1210" y="1972.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Inlet, socket, KP200 and meter coupons from v12 still hold;</text>
-<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the display coupon is new in v13.3 (NM-CYD-C5). v13.5 and</text>
-<text x="1210" y="2011.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  v13.6 add the retainers; lid and panel unchanged.</text>
+<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the display coupon is new in v13.3 (NM-CYD-C5). v13.7</text>
+<text x="1210" y="2011.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  adds the mounts; bottom, lid and panel unchanged.</text>
 <rect x="610" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 <rect x="1200" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 </svg>
