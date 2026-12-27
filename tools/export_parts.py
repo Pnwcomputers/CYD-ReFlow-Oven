@@ -21,7 +21,7 @@ for a in sys.argv[2:]:
         m = load(p)
         out = name if len(parts) == 1 else f"{name.rsplit('-', 1)[0]}-{p.replace('_', '-')}"
         m.export(f"{R}/STL/{out}.stl")
-        if x + m.extents[0] > 150:
+        if x and x + m.extents[0] > 150:
             x, y, row = 0.0, y + row + 8, 0.0
         g = m.copy(); g.apply_translation([x, y, 0]); sc.add_geometry(g, node_name=p, geom_name=p)
         x += m.extents[0] + 8; row = max(row, m.extents[1])
