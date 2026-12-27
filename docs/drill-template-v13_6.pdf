@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 792.00 612.00] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 4441 >>
+<< /Length 4477 >>
 stream
 0.7 w
 135.213 107.717 521.575 388.346 re S
@@ -54,12 +54,13 @@ BT /F1 13 Tf 135.21 524.06 Td (Reflow box v13.6: floor drilling template, seen f
 BT /F1 9 Tf 135.21 506.06 Td (FRONT edge of the bottom shell \(open side, where the front panel goes\)) Tj ET
 BT /F1 9 Tf 336.00 94.72 Td (REAR edge \(inlet side\)) Tj ET
 BT /F1 9 Tf 135.21 75.72 Td (Print at 100 % / actual size, never fit to page. The bar must measure exactly 100 mm.) Tj ET
-BT /F1 9 Tf 135.21 62.72 Td (Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses. v13.5 holes already drilled? Only 4, 5 and 6 are new.) Tj ET
+BT /F1 9 Tf 135.21 62.72 Td (Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses.) Tj ET
 BT /F1 9 Tf 135.21 49.72 Td (Box empty. Drill 3.4 mm \(or 1/8 in, then 9/64 in\) through the 3 mm floor, then countersink from this side until an M3 head sits flush.) Tj ET
-135.213 31.717 m 418.677 31.717 l S
-135.213 26.717 m 135.213 36.717 l S
-418.677 26.717 m 418.677 36.717 l S
-BT /F1 9 Tf 426.68 28.72 Td (100 mm) Tj ET
+BT /F1 9 Tf 135.21 36.72 Td (v13.5 holes already drilled? Only 4, 5 and 6 are new.) Tj ET
+135.213 18.717 m 418.677 18.717 l S
+135.213 13.717 m 135.213 23.717 l S
+418.677 13.717 m 418.677 23.717 l S
+BT /F1 9 Tf 426.68 15.72 Td (100 mm) Tj ET
 endstream
 endobj
 5 0 obj
@@ -72,8 +73,8 @@ xref
 0000000103 00000 n 
 0000000160 00000 n 
 0000000292 00000 n 
-0000004785 00000 n 
+0000004821 00000 n 
 trailer << /Size 6 /Root 1 0 R >>
 startxref
-4855
+4891
 %%EOF

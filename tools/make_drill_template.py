@@ -40,10 +40,11 @@ text(X(W), Y(D) + 28, "Reflow box v13.6: floor drilling template, seen from UNDE
 text(X(W), Y(D) + 10, "FRONT edge of the bottom shell (open side, where the front panel goes)", 9)
 text(X(W / 2) - 60, Y(0) - 13, "REAR edge (inlet side)", 9)
 for i, t in enumerate(["Print at 100 % / actual size, never fit to page. The bar must measure exactly 100 mm.",
-                       "Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses. v13.5 holes already drilled? Only 4, 5 and 6 are new.",
-                       "Box empty. Drill 3.4 mm (or 1/8 in, then 9/64 in) through the 3 mm floor, then countersink from this side until an M3 head sits flush."]):
+                       "Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses.",
+                       "Box empty. Drill 3.4 mm (or 1/8 in, then 9/64 in) through the 3 mm floor, then countersink from this side until an M3 head sits flush.",
+                       "v13.5 holes already drilled? Only 4, 5 and 6 are new."]):
     text(X(W), Y(0) - 32 - i * 13, t, 9)
-by = Y(0) - 76
+by = Y(0) - 89
 line(X(W), by, X(W) + 100 * K, by); line(X(W), by - 5, X(W), by + 5); line(X(W) + 100 * K, by - 5, X(W) + 100 * K, by + 5); text(X(W) + 100 * K + 8, by - 3, "100 mm")
 body = "\n".join(c).encode("latin-1")
 objs = [b"<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
