@@ -1,5 +1,5 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.2, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.3, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
@@ -21,6 +21,22 @@
 //    display M3 x 6 pan head, KP200 #6-32 x 1/2" (or M3 x 12).
 //  - pilot_hole_coupon: five bosses, 2.5-2.9 mm pilots, to check the hole
 //    size on your printer before the big parts.
+//  v13.3 (2026-12, first print): the display board that arrived in the
+//  "NerdMiner 2.8" pack is a RockBase NM-CYD-C5 (ESP32-C5, CYD footprint),
+//  not the Elecrow CrowPanel the mount was drawn from. Its holes are
+//  78 x 42 apart (the panel had 78.7 x 47), so the screws missed. Board
+//  geometry now from RockBase's STEP (github.com/RockBase-lab/NM-CYD-C5,
+//  3D_NM-CYD-C5-3D.step) and their own case (window, standoff size):
+//  - standoffs on the 78 x 42 pattern; PCB 86 x 50
+//  - the board's 1.25 mm connectors (CN1, P1) are on the edge that now
+//    faces UP, so the cable zone moved from below the board to above it
+//  - USB-C slot moved to the board's USB-UART port (the lower of its two
+//    ports as seen from the back), in the same side wall
+//  - standoffs keep 8.5 mm outside but are trimmed flat on the screen side
+//    so they clear the LCD module
+//  - window from RockBase's case: 62 x 44.2
+//  Front panel, bottom shell (USB slot) and display coupon change; the lid
+//  does not. The variable names keep the crow_ prefix.
 //
 //  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
@@ -67,7 +83,7 @@
 // ============================================================================
 
 /* [Render selector] */
-part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","crowpanel_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon"]
+part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","display_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon"]
 
 /* [Wall thicknesses] */
 wall_t = 3;
@@ -75,40 +91,46 @@ floor_t = 3;
 lid_t = 3;
 fp_t = 3;                   // front panel thickness
 
-/* [CrowPanel 2.8 — board frame]
-   Board frame (from Elecrow's STEP): origin = PCB centre, +x toward the USB-C
-   edge, +y toward the HY2.0 connector edge, display on the +z side.
-   Installed: board x -> box +X, board y -> box -Z (connectors down). */
-crow_pcb_w = 85.7;          // Elecrow outline drawing
-crow_pcb_h = 54;            // Elecrow outline drawing
+/* [Display board: RockBase NM-CYD-C5 (CYD footprint) — board frame] -- v13.3
+   STEP (3D_NM-CYD-C5-3D.step): PCB X 0..86, Y 10..60, display on -Z, parts
+   on +Z. Board frame here: origin = PCB centre, x' = 43 - X (+x' toward the
+   USB-C edge), y' = Y - 35 (+y' toward the speaker-jack edge), display on
+   +z'. Installed: x' -> box +X, y' -> box -Z, so the CN1/P1/microSD edge
+   is at the TOP and the speaker jack at the bottom. */
+crow_pcb_w = 86;            // STEP: 85.98
+crow_pcb_h = 50;            // STEP: 49.97
 crow_pcb_t = 1.6;           // STEP
-crow_hole_w = 78.7;         // Elecrow outline drawing, 4 x d3.2
-crow_hole_h = 47;
-crow_lcm_w = 69.2;          // QD281801 drawing, centred on the PCB (8.25 per side, Elecrow drawing)
+crow_hole_w = 78;           // STEP: holes at X 4 / 82, d 3.4
+crow_hole_h = 42;           //       and Y 14 / 56
+crow_lcm_x0 = -35.5;        // LCD module: not in the STEP. RockBase's case
+crow_lcm_x1 = 35.5;         //   posts leave X 7.2..78.8 for it; keep that clear
 crow_lcm_h = 50;
-crow_lcm_t = 3.5;           // QD281801: 3.50 +/- 0.10
-crow_back_depth = 5.55;     // STEP: deepest back-side part (PH2.0 jacks) below the PCB back
+crow_lcm_t = 3.5;           // 2.8" TFT module; RockBase's case allows ~3.3
+crow_back_depth = 5.55;     // STEP: tallest back-side part 4.65 (speaker jack); 0.9 margin
 crow_glass_gap = 0.6;       // air gap glass -> panel; keeps the bezel off the resistive touch
 crow_standoff_h = crow_lcm_t + crow_glass_gap;
 crow_boss_dia = 8.5;
-crow_pilot_dia = 2.7;       // v13.2: M3 screw threads into the plastic (no insert)
+crow_boss_inner = 35.8;     // |x'| where the standoffs are trimmed flat (screen side)
+crow_pilot_dia = 2.7;       // M3 screw threads into the plastic (no insert)
 crow_pilot_depth = 5.5;     // from the standoff top: 4.1 standoff + 1.4 into the 3 mm panel; M3x6 through the 1.6 PCB engages 4.4
-// Window = touch active area (QD281801: 58.60 x 44.20, starting 2.40 mm from
-// the non-FPC end). In board x it spans -32.2 .. +26.4.
-crow_win_x0 = -32.2;
-crow_win_x1 = 26.4;
+// Window: RockBase's case opening (X 13.71..75.71, centred on Y 35) is
+// 62 x 42.6. Kept 62 wide; 44.2 tall as before (the 2.8" active area is 43.2).
+crow_win_x0 = -32.71;
+crow_win_x1 = 29.29;
 crow_win_h = 44.2;
 crow_win_chamfer = 1.5;     // 45 deg, outer face; printable face-down
-// HY2.0 connectors (STEP, board x): J7 GPIO_D -32.35..-20.35, J6 I2C
-// -14.87..-2.87, J10 UART1 2.62..14.62; openings face the board's +y edge.
-crow_conn_x0 = -32.35;
-crow_conn_x1 = 14.62;
-crow_cable_zone = 15;       // APPROX: plug protrusion (~4) + 26 AWG cable bend, below the board
-crow_top_clear = 8;         // above the board: speaker jack (PH2.0) at board x -17.14..-9.14
-crow_spk_x0 = -17.14; crow_spk_x1 = -9.14;
-// USB-C receptacle (STEP): board y 6.68..15.62, axis 1.13 mm behind the PCB back face
-crow_usb_y = 11.15;
-crow_usb_axis_behind_back = 1.13;
+// 1.25 mm 4-pin connectors on the top edge (STEP, board x'): P1 (IO4, IO8,
+// IO26, GND) -32.76..-22.71, CN1 (3V3, IO9, IO8, GND) -18.03..-7.98.
+// microSD slot between them and the USB edge: x' -4.2..11.9, card enters from the top edge.
+crow_conn_x0 = -32.76;
+crow_conn_x1 = -7.98;
+crow_cable_zone = 13;       // ABOVE the board: plug (~5) + cable bend; ends at the shell top
+crow_bot_zone = 14;         // below the board: speaker jack (unused) and the pocket's low posts
+crow_spk_x0 = 10.55; crow_spk_x1 = 18.16;   // speaker jack (PH2.0, bottom edge)
+// USB-C (STEP): USB-UART port Y 18.56..27.50 -> y' -11.97; axis 1.18 mm behind the PCB back face.
+// (The native-USB port, y' -1.41, is not reachable from outside.)
+crow_usb_y = -11.97;
+crow_usb_axis_behind_back = 1.18;
 usb_slot_along_y = 9;       // opening through the USB wall; fits overmolds up to ~13.5 x 7.5
 usb_slot_along_z = 15;
 usb_plug_t = 6.5;           // keepout for a typical USB-C overmold (APPROX)
@@ -118,7 +140,7 @@ crow_edge_gap = 0.5;        // standoff boss to USB wall
 /* [Box outer dimensions] */
 box_w = 184;                // v13: was 250. 36 mm spare per side on the 256 mm bed
 box_d = 140;                // v13: was 155. KP200 faceplate (129) + 2 behind + 9 in front
-box_h = floor_t + crow_cable_zone + crow_pcb_h + crow_top_clear + lid_t;   // = 83
+box_h = 83;                 // v13.3: fixed (was derived from the CrowPanel's 54 mm board; unchanged)
 
 /* [Low-voltage pocket behind the front panel] -- v13
    Interior: lv_w wide, against the USB wall. Its rear wall is stepped: at
@@ -366,13 +388,13 @@ lv_void_profile = [
 
 // Board placement (box coordinates)
 crow_cx = dc_x_max - crow_edge_gap - (crow_hole_w / 2 + crow_boss_dia / 2);
-crow_cz = floor_t + crow_cable_zone + crow_pcb_h / 2;
+crow_cz = floor_t + crow_bot_zone + crow_pcb_h / 2;   // v13.3: cable zone is above
 crow_pcb_front_y = fp_in - crow_standoff_h;
 crow_pcb_back_y  = crow_pcb_front_y - crow_pcb_t;
 crow_usb_cy = crow_pcb_back_y - crow_usb_axis_behind_back;
 crow_usb_cz = crow_cz - crow_usb_y;
 function bx(x) = crow_cx + x;        // board x -> box X
-function bz(y) = crow_cz - y;        // board y -> box Z (connectors down)
+function bz(y) = crow_cz - y;        // board y' -> box Z (connector edge up)
 
 kp_bottom_z = shell_h - kp_body_z;
 
@@ -431,7 +453,7 @@ tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90], [t
 
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
-echo("=== Compact bench enclosure v13.2 / X1C / CrowPanel 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
+echo("=== Compact bench enclosure v13.3 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
 echo(str("Box: ", box_w, " x ", box_d, " x ", box_h, " mm; shell ", shell_h, "; DC bay interior ", dc_w, " mm"));
 echo(str("CrowPanel centre X/Z ", crow_cx, "/", crow_cz, "; PCB X ", bx(-crow_pcb_w / 2), "-", bx(crow_pcb_w / 2),
          " Z ", bz(crow_pcb_h / 2), "-", bz(-crow_pcb_h / 2), "; PCB front Y ", crow_pcb_front_y));
@@ -451,7 +473,8 @@ assert(bx(-crow_hole_w / 2) - crow_boss_dia / 2 >= dc_x_min + 1, "CrowPanel boss
 assert(bx(crow_pcb_w / 2) <= dc_x_max, "CrowPanel PCB hits USB wall");
 assert(lv_top_d >= crow_standoff_h + crow_pcb_t + crow_back_depth + 4, "pocket too shallow for the display stack");
 assert(floor_t + fp_post_dc_h <= bz(crow_pcb_h / 2) - 2, "pocket post hits board");
-assert(fp_post_dc[0][0] + fp_post_dc[0][1] <= bx(crow_conn_x0) - 2, "pocket post blocks J7 cable");
+assert(bz(-crow_pcb_h / 2) + crow_cable_zone <= shell_h, "no cable room above the board");
+assert(crow_hole_w / 2 - crow_boss_dia / 2 < crow_boss_inner && crow_boss_inner >= crow_lcm_x1 + 0.2 && crow_boss_inner >= -crow_lcm_x0 + 0.2, "standoff trim vs LCD module");
 assert(max_y0 + max_pad_w + max_lip_t <= crow_pcb_back_y - crow_back_depth, "MAX6675 stand reaches under the display's cable zone");
 assert(max_end_x + 10 <= dc_x_max, "no room to dress the thermocouple into the MAX6675 terminals");
 assert(max_pad_x0 >= max_end_x - max_len_min + max_hdr_band, "a 25 mm module's header would land on the stand's pad");
@@ -521,7 +544,7 @@ else if (part == "front_panel") front_panel_print();
 else if (part == "assembly") assembly_view();
 else if (part == "assembly_open") { color("SteelBlue") bottom_shell(); color("DarkSlateGray") front_panel_installed(); component_previews(); }
 else if (part == "keepouts") component_keepouts();
-else if (part == "crowpanel_test_coupon") crowpanel_test_coupon();
+else if (part == "display_test_coupon") display_test_coupon();
 else if (part == "iec_test_coupon") iec_test_coupon();
 else if (part == "kp200_test_coupon") kp200_test_coupon();
 else if (part == "oven_socket_coupon") oven_socket_coupon();
@@ -689,7 +712,7 @@ module front_panel_print() {
             cube([box_w, shell_h, fp_t]);
             // CrowPanel standoffs
             for (p = crow_holes_xz)
-                translate([p[0], p[1], fp_t - eps]) crow_boss(crow_standoff_h + eps);
+                translate([p[0], p[1], fp_t - eps]) crow_boss(crow_standoff_h + eps, p[0]);
         }
 
         // Display window (touch active area) with a 45-degree outer chamfer
@@ -726,8 +749,15 @@ module crow_window_cut(t) {
     translate([x0, z0, c - eps]) cube([x1 - x0, z1 - z0, t - c + 3 * eps]);
 }
 
-module crow_boss(h) {
-    cylinder(d = crow_boss_dia, h = h);
+// standoff at a hole [X, Z]: 8.5 mm round, trimmed flat on the screen side
+// (|x'| < crow_boss_inner) so it clears the LCD module
+module crow_boss(h, X) {
+    xs = X - crow_cx;                 // board x' of this hole
+    intersection() {
+        cylinder(d = crow_boss_dia, h = h);
+        translate([xs > 0 ? crow_boss_inner - xs : abs(xs) - crow_boss_inner - 2 * crow_boss_dia, -crow_boss_dia, -1])
+            cube([2 * crow_boss_dia, 2 * crow_boss_dia, h + 2]);
+    }
 }
 // pilot hole for a display screw, cut after the standoff is joined to the plate
 module crow_pilot() {
@@ -738,10 +768,10 @@ module front_panel_installed() {
     translate([0, box_d, 0]) rotate([90, 0, 0]) front_panel_print();
 }
 
-// CrowPanel fit coupon: the panel's display region 1:1 (same plate, window,
+// Display fit coupon (NM-CYD-C5): the panel's display region 1:1 (same plate, window,
 // chamfer, standoffs, pilot holes), printed the same way. Mount the board
 // on it before printing the full front panel.
-module crowpanel_test_coupon() {
+module display_test_coupon() {
     m = 6;
     u0 = bx(-crow_hole_w / 2) - crow_boss_dia / 2 - m;
     u1 = bx(crow_hole_w / 2) + crow_boss_dia / 2 + m;
@@ -751,11 +781,11 @@ module crowpanel_test_coupon() {
         union() {
             translate([u0, v0, 0]) cube([u1 - u0, v1 - v0, fp_t]);
             for (p = crow_holes_xz)
-                translate([p[0], p[1], fp_t - eps]) crow_boss(crow_standoff_h + eps);
+                translate([p[0], p[1], fp_t - eps]) crow_boss(crow_standoff_h + eps, p[0]);
         }
         crow_window_cut(fp_t);
         for (p = crow_holes_xz) translate([p[0], p[1], 0]) crow_pilot();
-        // orientation mark: notch on the edge that faces the floor (connector edge)
+        // orientation mark: notch on the edge that faces the floor (speaker-jack edge; CN1/P1 go up)
         translate([(u0 + u1) / 2 - 3, v0 - eps, -eps]) cube([6, 2, fp_t + 2 * eps]);
     }
 }
@@ -1086,15 +1116,16 @@ keepouts = [
                    [kp_center_x + kp_body_x / 2, kp_center_y + kp_body_y / 2, shell_h]],
     // Wagos and the meter's CT (free volume above the two cable-tie anchors)
     ["junction_zone", [jz_x0, wall_t, floor_t + tie_h + 0.1], [inlet_center_x - inlet_face_w / 2 - 1, jz_y1, floor_t + jz_h]],
-    // CrowPanel — LCM, PCB + back-side parts, cable plugs below, speaker plug above, USB-C plug
-    ["crow_lcm", [bx(-crow_lcm_w / 2), crow_pcb_front_y, crow_cz - crow_lcm_h / 2],
-                 [bx(crow_lcm_w / 2), crow_pcb_front_y + crow_lcm_t, crow_cz + crow_lcm_h / 2]],
+    // Display board (NM-CYD-C5) — LCM, PCB + back-side parts, cable plugs above, speaker plug below, USB-C plug
+    ["crow_lcm", [bx(crow_lcm_x0), crow_pcb_front_y, crow_cz - crow_lcm_h / 2],
+                 [bx(crow_lcm_x1), crow_pcb_front_y + crow_lcm_t, crow_cz + crow_lcm_h / 2]],
     ["crow_pcb", [bx(-crow_pcb_w / 2), crow_y_back, bz(crow_pcb_h / 2)],
                  [bx(crow_pcb_w / 2), crow_pcb_front_y, bz(-crow_pcb_h / 2)]],
-    ["crow_cable_zone", [bx(crow_conn_x0) - 1, crow_y_back, floor_t],
-                        [bx(crow_conn_x1) + 1, crow_pcb_front_y, bz(crow_pcb_h / 2)]],
-    ["crow_spk_plug", [bx(crow_spk_x0) - 1, crow_y_back, bz(-crow_pcb_h / 2)],
-                      [bx(crow_spk_x1) + 1, crow_pcb_back_y, bz(-crow_pcb_h / 2) + crow_top_clear - 1]],
+    // v13.3: plugs and cables leave the board's top edge
+    ["crow_cable_zone", [bx(crow_conn_x0) - 1, crow_y_back, bz(-crow_pcb_h / 2)],
+                        [bx(crow_conn_x1) + 1, crow_pcb_front_y, bz(-crow_pcb_h / 2) + crow_cable_zone]],
+    ["crow_spk_plug", [bx(crow_spk_x0) - 1, crow_y_back, bz(crow_pcb_h / 2) - 7],
+                      [bx(crow_spk_x1) + 1, crow_pcb_back_y, bz(crow_pcb_h / 2)]],
     ["usb_plug", [bx(crow_pcb_w / 2), crow_usb_cy - usb_plug_t / 2, crow_usb_cz - usb_plug_w / 2],
                  [box_w + 25, crow_usb_cy + usb_plug_t / 2, crow_usb_cz + usb_plug_w / 2]],
     // MAX6675 module on its saddle (longest common module, parts up to 14 mm tall)
