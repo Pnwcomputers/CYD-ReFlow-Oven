@@ -1,13 +1,13 @@
-"""1:1 drilling template (US Letter, landscape) for the five floor screws of the v13.5 add-on
-retainers, for a v13.2-v13.4 bottom shell. Drawn as seen from UNDER the box. Writes docs/drill-template-v13_5.pdf."""
+"""1:1 drilling template (US Letter, landscape) for the seven floor screws of the v13.6 add-on
+retainers, for a v13.2-v13.5 bottom shell. Drawn as seen from UNDER the box. Writes docs/drill-template-v13_6.pdf."""
 import os, re
 R = os.path.join(os.path.dirname(__file__), "..")
-SRC = open(f"{R}/OpenSCAD/reflow-enclosure-compact-v13_5-x1c.scad").read()
+SRC = open(f"{R}/OpenSCAD/reflow-enclosure-compact-v13_6-x1c.scad").read()
 P = lambda n: float(re.search(rf"^{n}\s*=\s*([-0-9.]+)", SRC, re.M).group(1))
 SCREWS = [tuple(map(float, p)) for p in re.findall(r"\[([\d.]+), ([\d.]+)\]", re.search(r"^floor_screws = (.*)$", SRC, re.M).group(1))]
-assert len(SCREWS) == 5
+assert len(SCREWS) == 7
 W, D, INSET, FOOT = P("box_w"), P("box_d") - P("fp_t"), P("foot_inset"), P("foot_dia")
-NAMES = ["bracket", "bracket", "post", "Wago rack", "Wago rack"]
+NAMES = ["bracket", "bracket", "post", "Wago rack", "Wago rack", "CT base", "CT base"]
 K = 72 / 25.4
 PW, PH = 279.4, 215.9
 ox, oy = (PW - W) / 2, 38.0
@@ -36,11 +36,11 @@ for fx in (INSET, W - INSET):
 for i, ((x, y), n) in enumerate(zip(SCREWS, NAMES), 1):
     line(X(x) - 14, Y(y), X(x) + 14, Y(y)); line(X(x), Y(y) - 14, X(x), Y(y) + 14); circ(X(x), Y(y), 3.4)
     text(X(x) + 8, Y(y) + 7, f"{i}  {n}", 9)
-text(X(W), Y(D) + 28, "Reflow box v13.5: floor drilling template, seen from UNDER the box", 13)
+text(X(W), Y(D) + 28, "Reflow box v13.6: floor drilling template, seen from UNDER the box", 13)
 text(X(W), Y(D) + 10, "FRONT edge of the bottom shell (open side, where the front panel goes)", 9)
 text(X(W / 2) - 60, Y(0) - 13, "REAR edge (inlet side)", 9)
 for i, t in enumerate(["Print at 100 % / actual size, never fit to page. The bar must measure exactly 100 mm.",
-                       "Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the five crosses.",
+                       "Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses. v13.5 holes already drilled? Only 4, 5 and 6 are new.",
                        "Box empty. Drill 3.4 mm (or 1/8 in, then 9/64 in) through the 3 mm floor, then countersink from this side until an M3 head sits flush."]):
     text(X(W), Y(0) - 32 - i * 13, t, 9)
 by = Y(0) - 76
@@ -54,4 +54,4 @@ for i, o in enumerate(objs, 1):
     off.append(len(out)); out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
 xref = len(out)
 out += b"xref\n0 6\n0000000000 65535 f \n" + b"".join(b"%010d 00000 n \n" % o for o in off) + b"trailer << /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % xref
-open(f"{R}/docs/drill-template-v13_5.pdf", "wb").write(out)
+open(f"{R}/docs/drill-template-v13_6.pdf", "wb").write(out)

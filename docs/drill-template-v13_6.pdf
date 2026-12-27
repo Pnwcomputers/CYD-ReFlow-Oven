@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 792.00 612.00] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 3698 >>
+<< /Length 4441 >>
 stream
 0.7 w
 135.213 107.717 521.575 388.346 re S
@@ -34,19 +34,27 @@ BT /F1 9 Tf 214.36 381.17 Td (2  bracket) Tj ET
 368.504 303.480 m 368.504 331.480 l S
 373.323 317.480 m 373.323 320.142 371.165 322.299 368.504 322.299 c 365.842 322.299 363.685 320.142 363.685 317.480 c 363.685 314.819 365.842 312.661 368.504 312.661 c 371.165 312.661 373.323 314.819 373.323 317.480 c S
 BT /F1 9 Tf 376.50 324.48 Td (3  post) Tj ET
-469.874 147.402 m 497.874 147.402 l S
-483.874 133.402 m 483.874 161.402 l S
-488.693 147.402 m 488.693 150.063 486.535 152.220 483.874 152.220 c 481.213 152.220 479.055 150.063 479.055 147.402 c 479.055 144.740 481.213 142.583 483.874 142.583 c 486.535 142.583 488.693 144.740 488.693 147.402 c S
-BT /F1 9 Tf 491.87 154.40 Td (4  Wago rack) Tj ET
+216.173 130.394 m 244.173 130.394 l S
+230.173 116.394 m 230.173 144.394 l S
+234.992 130.394 m 234.992 133.055 232.835 135.213 230.173 135.213 c 227.512 135.213 225.354 133.055 225.354 130.394 c 225.354 127.732 227.512 125.575 230.173 125.575 c 232.835 125.575 234.992 127.732 234.992 130.394 c S
+BT /F1 9 Tf 238.17 137.39 Td (4  Wago rack) Tj ET
+143.890 228.756 m 171.890 228.756 l S
+157.890 214.756 m 157.890 242.756 l S
+162.709 228.756 m 162.709 231.417 160.551 233.575 157.890 233.575 c 155.228 233.575 153.071 231.417 153.071 228.756 c 153.071 226.094 155.228 223.937 157.890 223.937 c 160.551 223.937 162.709 226.094 162.709 228.756 c S
+BT /F1 9 Tf 165.89 235.76 Td (5  Wago rack) Tj ET
+527.276 138.898 m 555.276 138.898 l S
+541.276 124.898 m 541.276 152.898 l S
+546.094 138.898 m 546.094 141.559 543.937 143.717 541.276 143.717 c 538.614 143.717 536.457 141.559 536.457 138.898 c 536.457 136.236 538.614 134.079 541.276 134.079 c 543.937 134.079 546.094 136.236 546.094 138.898 c S
+BT /F1 9 Tf 549.28 145.90 Td (6  CT base) Tj ET
 391.638 147.402 m 419.638 147.402 l S
 405.638 133.402 m 405.638 161.402 l S
 410.457 147.402 m 410.457 150.063 408.299 152.220 405.638 152.220 c 402.976 152.220 400.819 150.063 400.819 147.402 c 400.819 144.740 402.976 142.583 405.638 142.583 c 408.299 142.583 410.457 144.740 410.457 147.402 c S
-BT /F1 9 Tf 413.64 154.40 Td (5  Wago rack) Tj ET
-BT /F1 13 Tf 135.21 524.06 Td (Reflow box v13.5: floor drilling template, seen from UNDER the box) Tj ET
+BT /F1 9 Tf 413.64 154.40 Td (7  CT base) Tj ET
+BT /F1 13 Tf 135.21 524.06 Td (Reflow box v13.6: floor drilling template, seen from UNDER the box) Tj ET
 BT /F1 9 Tf 135.21 506.06 Td (FRONT edge of the bottom shell \(open side, where the front panel goes\)) Tj ET
 BT /F1 9 Tf 336.00 94.72 Td (REAR edge \(inlet side\)) Tj ET
 BT /F1 9 Tf 135.21 75.72 Td (Print at 100 % / actual size, never fit to page. The bar must measure exactly 100 mm.) Tj ET
-BT /F1 9 Tf 135.21 62.72 Td (Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the five crosses.) Tj ET
+BT /F1 9 Tf 135.21 62.72 Td (Line the outline up with the shell's edges and the four circles with its foot recesses, tape it on, mark the seven crosses. v13.5 holes already drilled? Only 4, 5 and 6 are new.) Tj ET
 BT /F1 9 Tf 135.21 49.72 Td (Box empty. Drill 3.4 mm \(or 1/8 in, then 9/64 in\) through the 3 mm floor, then countersink from this side until an M3 head sits flush.) Tj ET
 135.213 31.717 m 418.677 31.717 l S
 135.213 26.717 m 135.213 36.717 l S
@@ -64,8 +72,8 @@ xref
 0000000103 00000 n 
 0000000160 00000 n 
 0000000292 00000 n 
-0000004042 00000 n 
+0000004785 00000 n 
 trailer << /Size 6 /Root 1 0 R >>
 startxref
-4112
+4855
 %%EOF

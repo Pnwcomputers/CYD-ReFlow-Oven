@@ -1,5 +1,5 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.5, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.6, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
@@ -57,7 +57,17 @@
 //  - wago_rack: one lipped bay per Wago
 //  The bracket, post and rack are screwed from under the floor. The v13.5
 //  bottom has those five holes; in an older one they are drilled with
-//  docs/drill-template-v13_5.pdf. Lid, front panel and coupons unchanged.
+//  a drilling template. Lid, front panel and coupons unchanged.
+//  v13.6 (2026-12): the meter's CT has a mount, so nothing is loose any more.
+//  - ct_base, ct_jaw, ct_bar: the CT stands between a fixed post and a
+//    sliding jaw; a bar through its own window, beside the wire, clamps it
+//    down. Takes bodies 26-40 deep; sized for the CT sold with this meter
+//    (KWS-AC301 drawings: body 30 wide, 46.5 tall, window 15).
+//  - It only fits where the Wago rack stood, so the rack is redrawn for the
+//    corner between the inlet and the Shelly: wire entries up, reached
+//    from above with the lid off.
+//  - Floor holes: seven. (61, 14) of v13.5 is no longer used, (88.6, 14) is
+//    reused, four are new. Template: docs/drill-template-v13_6.pdf.
 //
 //  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
@@ -104,7 +114,7 @@
 // ============================================================================
 
 /* [Render selector] */
-part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","display_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon","max_adapter","heatsink_frame","heatsink_bar","side_bracket","shelly_tabs","psu_post","psu_clamp","wago_rack","retainers"]
+part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","display_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon","max_adapter","heatsink_frame","heatsink_bar","side_bracket","shelly_tabs","psu_post","psu_clamp","wago_rack","ct_base","ct_jaw","ct_bar","retainers"]
 
 /* [Wall thicknesses] */
 wall_t = 3;
@@ -275,8 +285,8 @@ shelly_lip_h = 8;
 
 /* [Mains side: junction zone (3 x WAGO 221-415 and the meter's CT), floor]
    WAGO 221-415 is 30 x 18.6 x 8.4 mm. v13.5: each sits in its own bay of the
-   add-on wago_rack, which stands over the two old tie anchors. The CT has no
-   mount yet: its size is unknown. */
+   add-on wago_rack. v13.6: the rack stands in the corner between the inlet and
+   the Shelly, and the CT has this zone to itself. */
 jz_x0 = 36;                 // past the oven socket body
 jz_y1 = ssr_y0 - ssr_wire_zone;   // = 40.1; the SSR's terminal zone starts here
 jz_h  = 37;
@@ -303,19 +313,34 @@ psu_pin_zone = 18;          // pins + soldered, sleeved leads in front of the pi
    through the 3 mm floor into a blind pilot), except the heatsink frame, whose
    tabs sit in two of the front panel's intake slots. What you undo for
    service is always screwed from above. On a v13.2-v13.4 bottom the floor
-   holes are drilled with docs/drill-template-v13_5.pdf. */
+   holes are drilled with docs/drill-template-v13_6.pdf. */
 add_pilot = 2.7;
-floor_screws = [[158.9, 66], [158.9, 94], [101.7, 74], [61, 14], [88.6, 14]];
+floor_screws = [[158.9, 66], [158.9, 94], [101.7, 74], [150.5, 8], [176, 42.7], [40.75, 11], [88.6, 14]];
 // heatsink frame + bar
 hf_slot_i = [1, 9];         // intake slots the two uprights stand behind
 hf_w = 8; hf_y0 = 127.8; hf_top_gap = 0.5; hf_bar_t = 3.6; hf_bar_reach = 8;
 // Shelly / 5 V bracket, 5 V clamp
 sb_x0 = 156.3; sb_x1 = 161.5; sb_xa = 153.9;
 pc_t = 2.8; pc_z0_gap = 0.2; pc_x0 = 98; pc_y0 = 69; pc_y1 = 79; pc_tw = 14; pc_tt = 2;
-// Wago rack: 221-415 = 30 x 18.6 x 8.4, 221-413 = 18.8 wide
-wr_x0 = 36.5; wr_y0 = 3.4; wr_z0 = 11; wr_wall = 1.6; wr_shelf = 1.4;
-wr_bay_h = 9.6; wr_lip = 0.9; wr_d = 18.6 + 0.4;
+// Wago rack (v13.6): 221-415 = 30 x 18.6 x 8.4, 221-413 = 18.8 wide. Each stands
+// on its back edge, wire entries up.
+wr_x0 = 146; wr_y0 = 3.4; wr_z0 = 11; wr_wall = 1.6; wr_shelf = 1.4;
+wr_bay_t = 8.8; wr_lip = 0.8; wr_d = 18.6 + 0.4;
 wr_w5 = 30.6; wr_w3 = 19.4;
+// CT mount (v13.6). GL-KH16AL split-core CT sold with the KWS-AC301 / DROK meter.
+// From the meter's published drawings: body 30 wide, 46.5 tall, window 15, 36.5
+// over the hinge and latch. Depth along the wire: 31 assumed (one drawing says
+// 40.6, the photos scale to 26-31, the similar PZCT-02 is 29-31), hence the jaw.
+ct_w = 30; ct_h = 46.5; ct_dep = 31; ct_dep_min = 26; ct_dep_max = 40;
+ct_win = 15.2; ct_win_z = 20.8;     // window, and its lowest point above the CT's base (scaled from the drawing)
+ct_yc = 21;                 // hinge side toward the rear wall or the SSR, either way round
+ct_x0 = 44.5;               // fixed post's face
+ct_z0 = 8.3;                // top of the base plate: just above the two old tie anchors
+ct_post_top = 26.5;         // 2.6 below the bar, so the bar always bears on the CT
+ct_bar_w = 10; ct_bar_h = 5; ct_bar_r = 7;
+ct_bar_z = ct_z0 + ct_win_z;
+ct_jaw_l = 8.5; ct_jaw_s = 4.2;     // jaw length; its face to its screws
+ct_slot_y = 28;
 
 /* [Low-voltage pocket: MAX6675 stand] -- v13.2
    Common modules are 25..32.5 mm long and 15..16 mm wide, with one hole or
@@ -541,7 +566,7 @@ psu_z1 = psu_z0 + psu_w;
 
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
-echo("=== Compact bench enclosure v13.5 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
+echo("=== Compact bench enclosure v13.6 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
 echo(str("Box: ", box_w, " x ", box_d, " x ", box_h, " mm; shell ", shell_h, "; DC bay interior ", dc_w, " mm"));
 echo(str("CrowPanel centre X/Z ", crow_cx, "/", crow_cz, "; PCB X ", bx(-crow_pcb_w / 2), "-", bx(crow_pcb_w / 2),
          " Z ", bz(crow_pcb_h / 2), "-", bz(-crow_pcb_h / 2), "; PCB front Y ", crow_pcb_front_y));
@@ -645,7 +670,10 @@ else if (part == "side_bracket") translate([0, 0, -floor_t]) side_bracket();
 else if (part == "shelly_tabs") translate([0, 0, -sb_top]) { shelly_tab(0); shelly_tab(1); }
 else if (part == "psu_post") translate([0, 0, -floor_t]) psu_post();
 else if (part == "psu_clamp") translate([0, 0, pc_z0 + pc_t]) rotate([180, 0, 0]) psu_clamp();
-else if (part == "wago_rack") on_back(wr_y0) wago_rack();
+else if (part == "wago_rack") translate([-wr_x0, -wr_y0, -floor_t]) wago_rack();
+else if (part == "ct_base") translate([-ct_bx0, 0, -floor_t]) ct_base();
+else if (part == "ct_jaw") translate([-ct_x0 - ct_dep, 0, -ct_z0]) ct_jaw();
+else if (part == "ct_bar") translate([-ct_bx0, 0, ct_bar_z + ct_bar_h]) rotate([180, 0, 0]) ct_bar();
 else if (part == "retainers") retainers();   // all add-ons, installed (used by verify_enclosure.py)
 
 // ============================================================================
@@ -976,38 +1004,87 @@ module psu_clamp() {
     }
 }
 
-// Wago rack: three 221-415 stacked flat, one 221-413 beside them, wire entries
-// toward the SSR. Each sits behind a lip: lift the front edge to pull it out.
-// Stands over the two cable-tie anchors. Prints on its back.
-wr_x1 = wr_x0 + 2 * wr_wall + wr_w5;                 // right side of the tall column's inner wall
-wr_x2 = wr_x1 + wr_w3 + wr_wall;
-wr_y1 = wr_y0 + wr_wall + wr_d + 1.6;
-wr_top = wr_z0 + 3 * wr_bay_h + 3 * wr_shelf;
-module wago_bay(x, w, k) {
-    z = wr_z0 + k * (wr_bay_h + wr_shelf);
-    translate([x, wr_y0 + wr_wall, z]) cube([w, wr_d, wr_bay_h]);
-    hull() {      // mouth, above the lip; the lip's back is a 45-degree ramp
-        translate([x, wr_y0 + wr_wall + wr_d - eps, z]) cube([w, eps, wr_bay_h]);
-        translate([x, wr_y0 + wr_wall + wr_d + wr_lip * 0.7, z + wr_lip]) cube([w, 3, wr_bay_h - wr_lip]);
+// Wago rack: three 221-415 side by side and one 221-413 in front of them, each on
+// its back edge with the wire entries up, under a snap lip. Prints as it stands.
+wr_x1 = wr_x0 + wr_wall + 3 * wr_bay_t + 2 * wr_shelf + wr_wall;
+wr_y1 = wr_y0 + 2 * wr_wall + wr_w5;                 // front of the 221-415 block
+wr_y2 = wr_y1 + wr_bay_t + wr_wall;                  // front of the 221-413 bay
+wr_top = wr_z0 + wr_d + 1.6;
+wr_x3 = wr_x1 - wr_wall - wr_w3;                     // 221-413 bay
+// bay: w along the row of entries, thickness t, mouth up. The middle 14 mm of the
+// low-t wall carries a snap lip: the mouth is 8.0 there for an 8.4 thick Wago, and
+// the 1.4-1.6 wall flexes to let it in and out.
+module wago_bay(w) {
+    cube([wr_bay_t, w, wr_d]);
+    for (y = [-eps, w / 2 + 7]) translate([0, max(y, 0), wr_d - eps]) cube([wr_bay_t, w / 2 - 7, 3]);
+    hull() {
+        translate([0, 0, wr_d - eps]) cube([wr_bay_t, w, eps]);
+        translate([wr_lip, 0, wr_d + wr_lip]) cube([wr_bay_t - wr_lip, w, eps]);
+    }
+    hull() {
+        translate([wr_lip, 0, wr_d + wr_lip]) cube([wr_bay_t - wr_lip, w, eps]);
+        translate([0, 0, wr_d + 2 * wr_lip]) cube([wr_bay_t, w, eps]);
     }
 }
 module wago_rack() {
     difference() {
         union() {
-            translate([wr_x0, wr_y0, wr_z0 - wr_shelf]) cube([wr_x1 - wr_x0, wr_y1 - wr_y0, wr_top - wr_z0 + wr_shelf]);
-            translate([wr_x1 - wr_wall, wr_y0, wr_z0 - wr_shelf]) cube([wr_x2 - wr_x1 + wr_wall, wr_y1 - wr_y0, wr_bay_h + 2 * wr_shelf]);
-            translate([wr_x0, wr_y0, floor_t]) cube([wr_wall + 3, wr_y1 - wr_y0, wr_z0 - floor_t]);
-            translate([floor_screws[3][0] - 5, wr_y0, floor_t]) cube([10, wr_y1 - wr_y0, wr_z0 - floor_t]);
-            translate([85.2, wr_y0, floor_t]) cube([wr_x2 - 85.2, wr_y1 - wr_y0, wr_z0 - floor_t]);
+            translate([wr_x0, wr_y0, floor_t]) cube([wr_x1 - wr_x0, wr_y1 - wr_y0, wr_top - floor_t]);
+            translate([wr_x3 - wr_wall, wr_y1 - wr_wall, floor_t]) cube([wr_w3 + 2 * wr_wall, wr_y2 - wr_y1 + wr_wall, wr_top - floor_t]);
         }
-        for (k = [0 : 2]) wago_bay(wr_x0 + wr_wall, wr_w5, k);
-        wago_bay(wr_x1, wr_w3, 0);
+        for (k = [0 : 2]) translate([wr_x0 + wr_wall + k * (wr_bay_t + wr_shelf), wr_y0 + wr_wall, wr_z0]) wago_bay(wr_w5);
+        translate([wr_x3 + wr_w3, wr_y1, wr_z0]) rotate([0, 0, 90]) wago_bay(wr_w3);
         for (p = [floor_screws[3], floor_screws[4]]) translate([p[0], p[1], floor_t - eps]) cylinder(d = add_pilot, h = 7.2);
+    }
+}
+
+// CT mount. Put together on the bench: CT between post and jaw, bar through its
+// window, wire on top of the bar, CT closed; then lowered in and screwed from below.
+ct_bx0 = 37; ct_bx1 = 93.5;
+module ct_base() {
+    difference() {
+        union() {
+            translate([ct_bx0, 7.5, floor_t]) cube([ct_bx1 - ct_bx0, 27, ct_z0 - floor_t]);
+            translate([ct_bx0, 7.5, floor_t]) cube([ct_x0 - ct_bx0, 27, ct_post_top - floor_t]);
+            translate([85, 10, floor_t]) cube([ct_bx1 - 85, 7.4, 8]);
+        }
+        // the CT's own leads leave through the post; the first tie anchor sits below
+        translate([ct_bx0 - 1, ct_yc - 6, floor_t - 1]) cube([ct_x0 - ct_bx0 + 1 + eps, 12, 15.5]);
+        translate([42.5, 16.7, floor_t - 1]) cube([11, 6.6, 10]);
+        translate([74.7, 16.7, floor_t - 1]) cube([10.8, 6.6, 6.5]);
+        translate([ct_bx0 + 3.75, ct_yc, ct_post_top - 8]) cylinder(d = add_pilot, h = 8 + eps);
+        for (p = [floor_screws[5], floor_screws[6]]) translate([p[0], p[1], floor_t - eps]) cylinder(d = add_pilot, h = 7.2);
+        hull() for (d = [ct_dep_min, ct_dep_max]) translate([ct_x0 + d + ct_jaw_s, ct_slot_y, floor_t - 1]) cylinder(d = 3.4, h = 10);
+        hull() for (d = [ct_dep_min, ct_dep_max]) translate([ct_x0 + d + ct_jaw_s, ct_slot_y, floor_t - eps]) {
+            cylinder(d = 6.8, h = 0.4);
+            translate([0, 0, 0.4 - eps]) cylinder(d1 = 6.8, d2 = 3.4, h = 1.7);
+        }
+    }
+}
+module ct_jaw(dep = ct_dep) {
+    x = ct_x0 + dep;
+    difference() {
+        translate([x, 17.7, ct_z0]) cube([ct_jaw_l, 15.3, ct_post_top - ct_z0]);
+        translate([x + ct_jaw_s, ct_slot_y, ct_z0 - eps]) cylinder(d = add_pilot, h = 7);
+        translate([x + ct_jaw_s, ct_yc, ct_post_top - 12]) cylinder(d = add_pilot, h = 12 + eps);
+    }
+}
+module ct_bar() {
+    difference() {
+        translate([ct_bx0, ct_yc, ct_bar_z]) rotate([90, 0, 90]) linear_extrude(ct_bx1 - ct_bx0) intersection() {
+            translate([0, ct_bar_r]) circle(ct_bar_r, $fn = 96);
+            translate([-ct_bar_w / 2, 0]) square([ct_bar_w, ct_bar_h]);
+        }
+        translate([ct_bx0 + 3.75, ct_yc, ct_bar_z]) csk_hole(ct_bar_h);
+        for (k = [0, 1]) hull() for (d = [ct_dep_min, ct_dep_max]) translate([ct_x0 + d + ct_jaw_s, ct_yc, ct_bar_z]) {
+            if (k == 0) translate([0, 0, -eps]) cylinder(d = 3.4, h = ct_bar_h + 2 * eps);
+            else translate([0, 0, ct_bar_h - 1.7]) cylinder(d1 = 3.4, d2 = 6.6, h = 1.7 + eps);
+        }
     }
 }
 module retainers() {
     max_adapter(); heatsink_frame(); heatsink_bar(); side_bracket(); shelly_tab(0); shelly_tab(1);
-    psu_post(); psu_clamp(); wago_rack();
+    psu_post(); psu_clamp(); wago_rack(); ct_base(); ct_jaw(); ct_bar();
 }
 module on_back(y) { translate([0, 0, -y]) rotate([90, 0, 0]) children(); }
 
@@ -1431,12 +1508,19 @@ keepouts = [
     ["psu_5v_leads_ac", [psu_x0 + psu_l - 12, psu_y0 - psu_pin_zone, psu_z0], [psu_x0 + psu_l, psu_y0, psu_z1]],
     ["kp200_body", [kp_center_x - kp_body_x / 2, kp_center_y - kp_body_y / 2, kp_bottom_z],
                    [kp_center_x + kp_body_x / 2, kp_center_y + kp_body_y / 2, shell_h]],
-    // v13.5: Wagos in their rack, the space in front of their wire entries, and what is left for the meter's CT
-    for (k = [0 : 2]) [str("wago_415_", k + 1), [wr_x0 + wr_wall + 0.3, wr_y0 + wr_wall + 0.1, wr_z0 + 0.05 + k * (wr_bay_h + wr_shelf)],
-                       [wr_x0 + wr_wall + 30.3, wr_y0 + wr_wall + 18.7, wr_z0 + 8.45 + k * (wr_bay_h + wr_shelf)]],
-    ["wago_413", [wr_x1 + 0.3, wr_y0 + wr_wall + 0.1, wr_z0 + 0.05], [wr_x1 + 19.1, wr_y0 + wr_wall + 18.7, wr_z0 + 8.45]],
-    ["wago_wires", [jz_x0, wr_y1 + 0.1, floor_t + tie_h + 0.1], [inlet_center_x - inlet_face_w / 2 - 1, jz_y1, wr_top]],
-    ["ct_space", [wr_x1 + 0.1, wall_t + 0.4, wr_z0 + wr_bay_h + wr_shelf + 0.1], [inlet_center_x - inlet_face_w / 2 - 1, wr_y1, wr_top]],
+    // v13.6: Wagos on their back edges in the corner rack, and the space above their wire entries
+    for (k = [0 : 2]) let (x = wr_x0 + wr_wall + 0.2 + k * (wr_bay_t + wr_shelf))
+        [str("wago_415_", k + 1), [x, wr_y0 + wr_wall + 0.3, wr_z0 + 0.05], [x + 8.4, wr_y0 + wr_wall + 30.3, wr_z0 + 18.65]],
+    ["wago_413", [wr_x3 + 0.3, wr_y1 + 0.2, wr_z0 + 0.05], [wr_x3 + 19.1, wr_y1 + 8.6, wr_z0 + 18.65]],
+    ["wago_wires", [wr_x0, wr_y0, wr_top + 0.1], [171, 31, wr_top + 25]],
+    // v13.6: the meter's CT (body with its window left open, hinge and latch) and the oven wire through it
+    ["ct_lower", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_z0 + 0.02], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_bar_z - 0.02]],
+    ["ct_side_r", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_bar_z], [ct_x0 + ct_dep - 0.02, ct_yc - ct_win / 2, ct_bar_z + ct_win]],
+    ["ct_side_f", [ct_x0 + 0.02, ct_yc + ct_win / 2, ct_bar_z], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_bar_z + ct_win]],
+    ["ct_cap", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_bar_z + ct_win + 0.02], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_z0 + ct_h]],
+    ["ct_ear_r", [ct_x0 + 3, wall_t + 0.2, ct_z0 + 16], [ct_x0 + ct_dep - 3, ct_yc - ct_w / 2, ct_z0 + 34]],
+    ["ct_ear_f", [ct_x0 + 3, ct_yc + ct_w / 2, ct_z0 + 16], [ct_x0 + ct_dep - 3, jz_y1, ct_z0 + 34]],
+    ["ct_wire", [jz_x0, ct_yc - 4, ct_bar_z + ct_bar_h + 0.1], [94, ct_yc + 4, ct_bar_z + ct_win - 0.1]],
     // Display board (NM-CYD-C5) — LCM, PCB + back-side parts, cable plugs above, speaker plug below, USB-C plug
     ["crow_lcm", [bx(crow_lcm_x0), crow_pcb_front_y, crow_cz - crow_lcm_h / 2],
                  [bx(crow_lcm_x1), crow_pcb_front_y + crow_lcm_t, crow_cz + crow_lcm_h / 2]],
@@ -1463,8 +1547,9 @@ keepouts = [
     // DROK meter body under the lid, and its terminal/wire zone below it
     ["drok_meter", [drok_center_x - drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d],
                    [drok_center_x + drok_body_l / 2, drok_center_y + drok_body_w / 2, shell_h]],
-    ["drok_terminals", [drok_center_x - drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d - drok_wire_zone],
-                       [drok_center_x + drok_body_l / 2, drok_center_y + drok_body_w / 2, shell_h - drok_body_d]]
+    // KWS-AC301 photos: one green block recessed in the short end left of the text (+X here), wires leave sideways
+    ["drok_terminals", [drok_center_x + drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d - drok_wire_zone],
+                       [drok_center_x + drok_body_l / 2 + 12, drok_center_y + drok_body_w / 2, shell_h]]
 ];
 for (k = keepouts) echo(str("KO|", k[0], "|", k[1][0], "|", k[1][1], "|", k[1][2], "|", k[2][0], "|", k[2][1], "|", k[2][2]));
 

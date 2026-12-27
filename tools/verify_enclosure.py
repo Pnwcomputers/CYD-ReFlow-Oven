@@ -1,6 +1,6 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_5-x1c.scad
-#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon max_adapter heatsink_frame heatsink_bar side_bracket shelly_tabs psu_post psu_clamp wago_rack retainers; do
+#   S=OpenSCAD/reflow-enclosure-compact-v13_6-x1c.scad
+#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon max_adapter heatsink_frame heatsink_bar side_bracket shelly_tabs psu_post psu_clamp wago_rack ct_base ct_jaw ct_bar retainers; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
 #   python3 tools/verify_enclosure.py OUT $S [CROW_STEP_PARTS_DIR]
@@ -39,9 +39,9 @@ D = sys.argv[1]
 SRC = open(sys.argv[2]).read()
 STEP_DIR = sys.argv[3] if len(sys.argv) > 3 else None
 
-# v13.5 add-on retainers (print files), and the same parts installed in one mesh
+# Add-on retainers (print files), and the same parts installed in one mesh
 ADDONS = ["max_adapter", "heatsink_frame", "heatsink_bar", "side_bracket", "shelly_tabs",
-          "psu_post", "psu_clamp", "wago_rack"]
+          "psu_post", "psu_clamp", "wago_rack", "ct_base", "ct_jaw", "ct_bar"]
 
 log = open(f"{D}/bottom.log").read()
 m = re.search(r"Box: ([\d.]+) x ([\d.]+) x ([\d.]+) mm; shell ([\d.]+)", log)
@@ -251,11 +251,11 @@ RETENTION = {
     "oven socket":    ("clip", "its own snap clips in the side wall", None),
     "5 V module":     ("screw", "2 x M3x10: clamp onto the post and the side bracket", "psu_5v"),
     "MAX6675":        ("screw", "M3x6 through its hole into the adapter; adapter locked by M3x10", "max6675"),
-    "Wago 415 (1)":   ("captive", "rack bay with a front lip; rack 2 x M3x10 from below", "wago_415_1"),
-    "Wago 415 (2)":   ("captive", "rack bay with a front lip", "wago_415_2"),
-    "Wago 415 (3)":   ("captive", "rack bay with a front lip", "wago_415_3"),
-    "Wago 413":       ("captive", "rack bay with a front lip", "wago_413"),
-    "meter CT":       ("loose", "OPEN: needs its measured size", None),
+    "Wago 415 (1)":   ("captive", "snap lip over a rack bay; rack 2 x M3x10 from below", "wago_415_1"),
+    "Wago 415 (2)":   ("captive", "snap lip over a rack bay", "wago_415_2"),
+    "Wago 415 (3)":   ("captive", "snap lip over a rack bay", "wago_415_3"),
+    "Wago 413":       ("captive", "snap lip over a rack bay", "wago_413"),
+    "meter CT":       ("screw", "2 x M3x12: bar through its window onto post and jaw; 3 x M3x10 below", "ct"),
 }
 held = trimesh.boolean.union([shell, panel, solids["retainers"]])
 bx0, bx1 = ko["max6675"]                     # its board has a hole with a screw through it
@@ -272,16 +272,18 @@ def rod(d, y0, y1):
 board = trimesh.boolean.difference([box(bx0, [bx1[0], bx0[1] + 1.6, bx1[2]]), rod(3.2, bx0[1] - 1, bx0[1] + 3)])
 screw = trimesh.boolean.union([rod(2.9, bx0[1] - 4, bx0[1] + 1.7), rod(5.5, bx0[1] + 1.65, bx0[1] + 3.6)])
 held = trimesh.boolean.union([held, screw])
+# The CT as one body: its keepouts leave the window open, which is where the bar sits
+ct_parts = [ko[k] for k in ("ct_lower", "ct_side_r", "ct_side_f", "ct_cap")]
+ct_body = trimesh.boolean.union([box(np.array(lo) - 0.03, np.array(hi) + 0.03) for lo, hi in ct_parts])
 fail3b = []
 for name, (how, what, key) in RETENTION.items():
     bad = how not in ("screw", "clip", "captive")
     note = ""
     if key:
-        lo, hi = np.array(ko[key][0]), np.array(ko[key][1])
         free = []
         for ax, sg in itertools.product(range(3), (-1, 1)):
             d = np.zeros(3); d[ax] = 3.0 * sg
-            b = board.copy() if key == "max6675" else box(lo, hi)
+            b = board.copy() if key == "max6675" else ct_body.copy() if key == "ct" else box(*ko[key])
             b.apply_translation(d)
             if inter_vol(b, held) < 0.5:
                 free.append("-+"[sg > 0] + "XYZ"[ax])
@@ -290,6 +292,19 @@ for name, (how, what, key) in RETENTION.items():
     if bad:
         fail3b.append(name)
     print(f"{name:14s} {how:8s} {what}{note}{'  FAIL' if bad else ''}")
+# The CT's depth is not measured, so its jaw slides: check both ends of the slot
+wt, jl = param("ct_x0"), param("ct_jaw_l")
+for dep in (float(re.search(r"ct_dep_min = ([0-9.]+)", SRC).group(1)), float(re.search(r"ct_dep_max = ([0-9.]+)", SRC).group(1))):
+    jaw = meshes["ct_jaw"].copy()
+    jaw.apply_translation([wt + dep - jaw.bounds[0][0], 17.7 - jaw.bounds[0][1], param("ct_z0") - jaw.bounds[0][2]])
+    others = trimesh.boolean.union([shell, box(*ko["inlet"]), box(*ko["drok_terminals"])])
+    hit = inter_vol(jaw, others)
+    base = meshes["ct_base"].copy()
+    base.apply_translation([param("ct_bx0") - base.bounds[0][0], 7.5 - base.bounds[0][1], FLOOR - base.bounds[0][2]])
+    hit += inter_vol(jaw, base)
+    print(f"CT jaw set for a {dep:.0f} mm deep CT: overlap with shell, base, inlet, meter terminals {hit:.2f} mm3{'  FAIL' if hit > 0.05 else '  ok'}")
+    if hit > 0.05:
+        fail3b.append(f"CT jaw at {dep:.0f} mm")
 vol = sum(float(meshes[p].volume) for p in ADDONS)
 overlap = vol - float(solids["retainers"].volume)
 if abs(overlap) > 1.0:
@@ -311,9 +326,9 @@ live = {
     "oven socket terminals": ([20, osk[0][1], osk[0][2]], osk[1]),
     "Shelly terminals": sh,
 }
-# v13 additions: the meter's terminals, the loose Wagos and CT, and the KP200's
+# v13 additions: the meter's terminals, the Wagos, and the KP200's
 # side screw terminals (3 mm slabs on its two long sides) count as live too.
-for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "wago_wires"),
+for _name, _key in [("meter terminals", "drok_terminals"), ("Wago wires", "wago_wires"), ("CT oven wire", "ct_wire"),
                      ("Wago 1", "wago_415_1"), ("Wago 2", "wago_415_2"), ("Wago 3", "wago_415_3"), ("Wago 413", "wago_413"),
                      ("5 V module (AC pins)", "psu_5v"), ("5 V module AC leads", "psu_5v_leads_ac"),
                      ("5 V module DC leads", "psu_5v_leads_dc")]:

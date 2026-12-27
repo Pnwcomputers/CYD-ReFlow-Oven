@@ -1,8 +1,10 @@
-# Build Guide — v13.5
+# Build Guide — v13.6
 
-Build one controller from the v13.5 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+Build one controller from the v13.6 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
 
-> **v13.5: screwed mounts.** Up to v13.4 the MAX6675 and the 5 V module were held by cable ties, the Wagos were only tied down, and the Shelly and the heatsink were loose whenever the lid was off. Eight small add-on parts now hold all of them. **They fit a v13.4 bottom that is already printed**: it needs five holes drilled in its floor (step 4.1), no reprint. The one part still without a mount is the DROK meter's CT, because its size has not been measured. None of this has been printed or assembled yet; it is checked in the CAD model only.
+> **v13.6: the CT has a mount, so no part is held by a tie or left loose.** Eleven small add-on parts hold the MAX6675, heatsink, Shelly, 5 V module, Wagos and the DROK meter's CT. **They fit a v13.4 or v13.5 bottom that is already printed**: it needs holes drilled in its floor (step 4.1), no reprint. The CT mount was designed from the published drawings of the meter (KWS-AC301), not from your CT, so do the three checks in step 4.6 first. None of this has been printed or assembled yet; it is checked in the CAD model only.
+>
+> **Already printed the v13.5 add-on kit?** Print only `reflow-v13_6-ct-kit`: the three CT parts and a new Wago rack, which moved to make room. Discard the old rack; the other seven parts are unchanged.
 
 > **v13.3: the display board is an NM-CYD-C5, not the Elecrow CrowPanel.** The "NerdMiner 2.8" pack (B0H11B33ZK) shipped RockBase's NM-CYD-C5 (ESP32-C5, CYD footprint). The enclosure is now drawn from RockBase's own 3D model: front panel, bottom shell (USB-C slot) and display coupon changed, the lid did not. The wiring, firmware pins and bench steps below are for this board's CN1 and P1 connectors (1.25 mm, 4-pin). The SSR is now driven **active-high** from IO26.
 
@@ -50,7 +52,8 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | — | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic (M3: 2.7 mm; KP200: 2.8 mm). Drive each one in by hand, snug and no tighter: ASA threads strip if overtightened. To refit a screw, turn it backwards until it drops into its old thread before tightening |
 | 8 | M3 × 10 countersunk | Lid: 3 mm lid + about 7 mm of thread in the boss (holes are 10 mm deep). M3 × 8 also works (5 mm of thread); M3 × 6 is too short |
 | 6 | M3 × 10 countersunk | Front panel: 3 mm panel + 7 mm of thread in the post (holes are 8 mm deep). M3 × 8 also works (5 mm) |
-| 12 | M3 × 10 countersunk | The v13.5 retainers: 5 up through the floor (side bracket 2, post 1, Wago rack 2), 1 locking the MAX6675 adapter, 2 heatsink bar, 2 Shelly retainers, 2 5 V clamp. With the lid and front panel that makes 26 in all |
+| 15 | M3 × 10 countersunk | The retainers: 8 up through the floor (side bracket 2, post 1, Wago rack 2, CT base 2, CT jaw 1), 1 locking the MAX6675 adapter, 2 heatsink bar, 2 Shelly retainers, 2 5 V clamp. With the lid and front panel that makes 29 in all |
+| 2 | M3 × 12 countersunk | CT bar into its post and jaw. M3 × 10 is too short here |
 | 5 | M3 × 6 pan head | 4 hold the display board to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm. 1 holds the MAX6675 board to its adapter |
 | 1 | Metal P-clip and screw, to fit the thermocouple lead | Holds the lead on the outside of the oven (section 5). Metal, not plastic |
 | 2 | #6-32 × 1/2" (or M3 × 12) pan head | KP200 to the lid: threads through the lid and its 7 mm boss. 3/8" to 5/8" all work; **not longer than 5/8" (16 mm)**: the front screw's tip would reach the display pocket's sloped wall. Don't use long wall-box screws |
@@ -69,9 +72,9 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
    * Display coupon: screw the bare board on with 4 × M3 × 6, connector edge (CN1, P1, microSD) away from the notched edge. All four screws must go in without forcing the board, the picture must fill the window, and the glass must not touch the plastic.
    * **Pilot-hole coupon** (`3MF/reflow-v13_2-pilot-hole-coupon.3mf`, new in v13.2, a 10-minute print): five bosses like the lid-screw bosses, with 10 mm deep pilot holes of 2.5 / 2.6 / 2.7 / 2.8 / 2.9 mm (1–5 dimples). Drive an M3 screw into each. The model uses 2.7 for every M3 hole and 2.8 for the KP200. If the 2.7 hole is so tight the boss bulges, or so loose the screw doesn't bite, tell me which hole felt right and I'll re-export the parts at that size.
    * **DROK meter coupon** (`3MF/reflow-v12_1-drok-meter-coupon.3mf`, dimpled side up as exported): six cutouts. Columns are the cutout size (1, 2, 3 dimples on the bottom edge: 45.2 × 73.6, 45.6 × 74.0, 46.0 × 74.4 mm). The row with 1 dimple on its left edge is thinned to 2.0 mm around the hole; the row with 2 dimples is the full 3.0 mm lid thickness. Push the meter in from the smooth side. The lid is modelled on the middle cell of the 3.0 mm row. If another cell holds it better, set `drok_cut_w`, `drok_cut_l` and `drok_panel_t` near the top of the SCAD file to that cell's values and re-export the lid (`part = "lid"`).
-2. **Main parts:** `reflow-v13_5-bottom.stl` (floor down), `reflow-v13_3-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
-   * **Already have a v13.4 bottom? Keep it.** The v13.5 bottom differs only by five screw holes in the floor, which you can drill (step 4.1).
-3. **Add-on kit:** `3MF/reflow-v13_5-addon-kit.3mf`, all eight parts on one plate, already oriented (about 46 cm³). The same parts are in `STL/` as `reflow-v13_5-addon-*.stl`.
+2. **Main parts:** `reflow-v13_6-bottom.stl` (floor down), `reflow-v13_3-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+   * **Already have a v13.4 or v13.5 bottom? Keep it.** The v13.6 bottom differs only by the screw holes in the floor, which you can drill (step 4.1).
+3. **Add-on kit:** `3MF/reflow-v13_6-addon-kit.3mf`, all eleven parts on one plate, already oriented (about 65 cm³). The same parts are in `STL/` as `reflow-v13_6-addon-*.stl`.
    * The model is checked not to need supports, including against Bambu Studio's "floating cantilever" rule. If the slicer still shows a support warning on one of these files, don't print it with the warning: note which part and where.
    * The pocket wall in the bottom shell leans at 45° and the lid bosses hang from the walls on 45° undersides. Both print as they are.
 
@@ -96,8 +99,8 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
 ## 4. Assemble
 
 1. **Screw holes:** there are no inserts. Every hole is a pilot hole the screw cuts its own thread into, so nothing needs doing to them before assembly. If a hole has stringing or a blob in it, clear it with a 2.5 mm drill turned by hand.
-   * **Bottom printed before v13.5:** with the box empty, print [`drill-template-v13_5.pdf`](drill-template-v13_5.pdf) at 100 % (its bar must measure 100 mm), line it up under the box with the edges and the foot recesses, and mark the five crosses. Drill 3.4 mm through the 3 mm floor and countersink from underneath until an M3 head sits flush. Clean out every chip.
-   * Before any wiring, screw the **side bracket** (2), the **post** (1) and the **Wago rack** (2) down from underneath with M3 × 10 countersunk. The rack goes in before the heatsink: lower it about 12 mm forward of its place, then slide it back under the lid boss.
+   * **Bottom printed before v13.6:** with the box empty, print [`drill-template-v13_6.pdf`](drill-template-v13_6.pdf) at 100 % (its bar must measure 100 mm), line it up under the box with the edges and the foot recesses, and mark the seven crosses. If you already drilled the v13.5 holes, only 4, 5 and 6 are new; the old hole beside 7 ends up under the CT base and stays empty. Drill 3.4 mm through the 3 mm floor and countersink from underneath until an M3 head sits flush. Clean out every chip.
+   * Before any wiring, screw the **side bracket** (2), the **post** (1) and the **Wago rack** (2) down from underneath with M3 × 10 countersunk. The rack goes in the rear left corner before the inlet does: lower it to the floor about 10 mm toward the inlet cutout, then slide it into the corner under the lid boss.
 2. **Lid:**
    * On the outer face, inside the two shallow recesses beside the KP200 window, the four holes are closed by a paper-thin printed skin (it lets the recess roof print cleanly without supports). Push a small screwdriver through each one.
    * Fit the KP200 into its window and screw it down with the two #6-32 × 1/2" screws (or M3 × 12), straight into the lid's holes; not longer than 5/8".
@@ -120,8 +123,11 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
    * **MAX6675:** lower the **adapter** over the 24 mm stand in the display pocket from the front, until it rests on the stand, and lock it with one M3 × 10 countersunk through its front strap into the stand's tie tunnel. Stand the board upright on the adapter between the lips, **parts facing the front panel, green terminal block toward the left side wall**, and put one M3 × 6 pan head through its centre hole. Every screw, the two terminal screws included, faces you while the front panel is off. The plugs go on the header at the other end.
      * The adapter takes boards 15 to 16 mm wide with the hole on the centreline. The hole position was scaled from a photo, so if the hole and the pilot don't line up, measure from the hole's centre to the terminal end of the board and tell me.
 6. **AC wiring:** follow [sheet 1](wiring/reflow-wiring-ac-mains.png) and the terminal map below.
-   * **Wagos:** clip each one into its own bay of the rack, wire entries toward the SSR: three 221-415 stacked, the 221-413 beside them. To take one out, lift its front edge over the lip and pull.
-   * **CT clamp:** open it, close it around the SSR `T2` → socket-hot wire only (A15). **It has no mount yet**: its size is not in the listing. Until its holder exists, do not close the box and power it with the CT loose near the SSR's terminals.
+   * **Wagos:** wire them, then push each one straight down into its own bay of the rack, wire entries up, until it clicks under the lip: three 221-415 side by side, the 221-413 in front. To take one out, flex the lip back with a small screwdriver and pull it up.
+   * **CT clamp**, before the heatsink goes in. It goes around the Shelly `O` → SSR `T1` wire only (A14). That wire carries exactly the oven's current and runs straight past the mount.
+     * **Check your CT first.** The drawings give 30 mm wide, 46.5 mm tall, 15 mm hole. Measure: (1) its depth along the wire: 26 to 40 mm fits; (2) from its bottom face to the lowest point of the hole: 18.5 to 22 mm fits; (3) its total height: up to 49 mm fits. If one is outside, stop and tell me the number.
+     * On the bench: start the jaw's M3 × 10 up through the slot in the base. Stand the open CT on the base against the tall post, hinge to one side, its own two leads out through the notch under the post. Lay the **bar** through the CT, flat side up, and start its two M3 × 12 screws into the post and the jaw. Push the jaw against the CT and tighten its screw from below, then snug the two bar screws until the CT can't move. Stop there; more only bends the bar.
+     * Lay A14 on top of the bar and close the CT until it latches. Lower the whole mount in slightly forward of its place, between the oven socket and the inlet, slide it back and screw it down from underneath (2 × M3 × 10).
    * **5 V module:** its `AC/L` lead goes into the HOT Wago's fifth port. Its `AC/N` lead and the meter's neutral go into a 3-port WAGO 221-413, fed by a short 18 AWG jumper from the NEUTRAL Wago's fifth port (the NEUTRAL 5-port is full: inlet, Shelly, KP200, socket, jumper).
    * **Inlet and KP200 wires:** the inlet's leads run forward under the KP200's body (32 mm of height there). A third floor anchor, in the channel between the heatsink and the KP200, holds the KP200's and the Shelly's wires.
    * **Meter leads:** land the two voltage leads and the CT pair on the meter's rear terminals as labelled on the meter. Leave about 150 mm of slack on these and on the KP200 wires, so the lid can be laid on its back beside the box while still wired. Route them down behind the SSR, away from the heatsink and the vent slots.
@@ -146,14 +152,14 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
 | NEUTRAL 2 Wago (221-413) | jumper; DROK meter **N** (18 AWG); 5 V module `AC/N` (18 AWG) |
 | Inlet ground | WAGO 221-415 **GROUND** |
 | GROUND Wago | KP200 **Ground**; socket **ground** (round); heatsink ring terminal |
-| Shelly `O` | SSR `T1` |
-| SSR `T2` | Socket **hot** (narrow slot), **through the DROK CT clamp** |
+| Shelly `O` | SSR `T1`, **through the DROK CT clamp** |
+| SSR `T2` | Socket **hot** (narrow slot) |
 | CT leads | DROK meter CT terminals |
 | Shelly `SW` | not connected (set input to detached) |
 
 Shelly: one wire per terminal, strip 6–7 mm, 0.4 N·m max, 0.2–2.5 mm² (14 AWG is 2.08 mm²). Its manual says not to use its `L` terminals to power other devices, which is why the KP200 is fed from the Wago, not from a second Shelly `L` terminal. **If your box is already wired with the KP200 on a Shelly `L` terminal, move it to the Wago.**
 
-**DROK meter:** the terminal names above are generic. Use the labels printed on the back of your meter for which two screws are the 50–300 V input and which two take the CT. The CT goes around the oven hot wire alone; around hot and neutral together it reads zero. With it there, the meter shows the oven's draw (about 9.6 A / 1150 W while the SSR is on) and the line voltage whenever the rocker is on. If the watts read wrong or negative, turn the clamp around.
+**DROK meter:** the terminal names above are generic. Use the labels printed on the back of your meter for which two screws are the 50–300 V input and which two take the CT. The CT goes around the Shelly `O` → SSR `T1` wire alone; around hot and neutral together it reads zero. With it there, the meter shows the oven's draw (about 9.6 A / 1150 W while the SSR is on) and the line voltage whenever the rocker is on. If the watts read wrong or negative, turn the clamp around.
 
 Identify hot / neutral / ground on the inlet with a meter (the fuse must be in the hot leg), not by lead colour.
 

@@ -2,7 +2,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><pattern id="fins" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c9ced4"/><rect width="6" height="14" fill="#9aa2ab"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e9edf1"/><rect width="3" height="8" fill="#c3cad2"/></pattern></defs>
 <rect width="1800" height="2085" fill="#ffffff"/>
 <text x="30" y="42" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#111">Sheet 3 of 3 — Where everything sits (to scale) and how to get at it</text>
-<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.5, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
+<text x="30" y="68" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="#444">Enclosure v13.6, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. Left and right are as you stand at the front panel, facing the display.</text>
 <text x="70" y="136" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">A. Top view, lid removed (parts that hang from the lid are dashed)</text>
 <rect x="70.0" y="150.0" width="1214.3999999999999" height="924.0" rx="6" fill="#f3f5f7" stroke="#333" stroke-width="3"/>
 <rect x="89.8" y="169.8" width="1174.8" height="884.4" rx="3" fill="#ffffff" stroke="#999" stroke-width="1"/>
@@ -29,7 +29,6 @@
 <rect x="769.5999999999999" y="414.65999999999997" width="409.2" height="92.39999999999999" rx="3" fill="#fff4d6" stroke="#c79a1e" stroke-width="1" stroke-dasharray="5,4"/>
 <rect x="1178.8" y="427.86" width="85.8" height="132.0" rx="3" fill="#ffe9e9" stroke="#b22222" stroke-width="1" stroke-dasharray="4,3"/>
 <rect x="690.4" y="427.86" width="79.19999999999999" height="213.83999999999997" rx="3" fill="#e8f1ff" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="664.0" y="319.62" width="382.79999999999995" height="95.04" rx="3" fill="#e9f7ee" stroke="#1a8f3a" stroke-width="1.5" stroke-dasharray="6,4"/>
 <rect x="334.0" y="169.8" width="316.79999999999995" height="184.79999999999998" rx="3" fill="#262626" stroke="#111" stroke-width="2"/>
 <rect x="334.0" y="354.6" width="316.79999999999995" height="132.0" rx="3" fill="#777" stroke="#111" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.45"/>
 <text x="492.4" y="258.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">FILSHU inlet</text>
@@ -69,8 +68,16 @@
 <rect x="789.4" y="935.4" width="369.59999999999997" height="116.81999999999992" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
 <rect x="203.3199999999999" y="750.6" width="49.5" height="64.02000000000001" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
 <rect x="203.3199999999999" y="536.0999999999999" width="49.5" height="62.699999999999996" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
-<rect x="820.42" y="172.44" width="223.07999999999996" height="146.52" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
-<rect x="681.8199999999999" y="172.44" width="138.6" height="146.52" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
+<rect x="106.95999999999995" y="172.44" width="213.84000000000003" height="291.72" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
+<rect x="667.3" y="199.5" width="372.9" height="178.2" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.9"/>
+<rect x="253.48000000000008" y="184.98" width="55.43999999999985" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
+<rect x="186.15999999999997" y="184.98" width="55.44000000000003" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
+<rect x="118.84000000000003" y="184.98" width="55.44000000000003" height="197.99999999999997" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
+<rect x="119.5" y="396.84" width="124.08000000000007" height="55.43999999999999" rx="3" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
+<text x="208.6" y="437.09999999999997" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#5a3000">413</text>
+<text x="205.95999999999995" y="282.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#5a3000">3 x 415</text>
+<rect x="786.232" y="189.6" width="204.33599999999998" height="198.0" rx="3" fill="#20262d" stroke="#000" stroke-width="1.5"/>
+<text x="888.4" y="226.6" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">CT clamp</text>
 <text x="974.1999999999999" y="997.81" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#5a3000">frame + bar, 2 screws</text>
 <rect x="281.2" y="356.25" width="297.0" height="465.29999999999995" rx="3" fill="#f1f1f1" stroke="#555" stroke-width="2" stroke-dasharray="7,4" fill-opacity="0.72"/>
 <text x="429.7" y="553.8" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#111">KP200 body</text>
@@ -84,16 +91,14 @@
 <rect x="374.59000000000003" y="605.4" width="92.39999999999999" height="229.02" rx="3" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5" fill-opacity="0.85"/>
 <text x="505.59999999999997" y="646.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#5a3000">clamp, 2 screws</text>
 <rect x="149.2" y="163.2" width="561.0" height="851.4" rx="3" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="3,5"/>
-<text x="238.29999999999998" y="308.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#555">KP200 faceplate</text>
-<text x="238.29999999999998" y="325.56" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#555">on top of the lid, 85 x 129</text>
+<text x="238.29999999999998" y="489.9" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#555">KP200 faceplate</text>
+<text x="238.29999999999998" y="507.06" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#555">on top of the lid, 85 x 129</text>
 <rect x="728.3499999999999" y="242.39999999999998" width="504.9" height="316.79999999999995" rx="3" fill="none" stroke="#b22222" stroke-width="2" stroke-dasharray="3,5"/>
 <rect x="738.679" y="252.3" width="484.242" height="297.0" rx="3" fill="#4a90d9" stroke="#b22222" stroke-width="3" stroke-dasharray="8,4" fill-opacity="0.2"/>
 <rect x="752.679" y="371.76" width="456.242" height="63.35999999999999" rx="5" fill="#ffffff" stroke="#b22222" stroke-width="1.5" fill-opacity="0.95"/>
 <text x="980.8" y="391.44000000000005" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#8a1010">DROK meter (in the lid)</text>
 <text x="980.8" y="407.44000000000005" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#8a1010">body 73.4 x 45, z 58.5-80</text>
 <text x="980.8" y="423.44000000000005" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#8a1010">face 76.5 x 48 on top, reads from the front</text>
-<text x="855.4" y="332.15999999999997" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#14592a">wire entries face the SSR</text>
-<text x="855.4" y="349.98" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#14592a">rack: 3 x 415 stacked, 413 beside</text>
 <rect x="756.4" y="736.0799999999999" width="435.59999999999997" height="19.799999999999997" rx="1" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="2,3"/>
 <rect x="756.4" y="775.68" width="435.59999999999997" height="19.799999999999997" rx="1" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="2,3"/>
 <rect x="756.4" y="815.28" width="435.59999999999997" height="19.799999999999997" rx="1" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="2,3"/>
@@ -105,10 +110,10 @@
 <rect x="714.16" y="680.64" width="15.840000000000037" height="287.75999999999993" rx="0" fill="#f5c16c" stroke="#a86a00" stroke-width="1" fill-opacity="0.85"/>
 <rect x="93.1" y="233.16" width="620.4" height="15.840000000000002" rx="0" fill="#f5c16c" stroke="#a86a00" stroke-width="1" fill-opacity="0.85"/>
 <rect x="96.4" y="953.22" width="574.1999999999999" height="15.839999999999943" rx="0" fill="#f5c16c" stroke="#a86a00" stroke-width="1" fill-opacity="0.85"/>
-<polyline points="624,414 704,361" fill="none" stroke="#111" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
-<circle cx="703.5999999999999" cy="361.2" r="5" fill="#111" stroke="#111" stroke-width="0"/>
-<polyline points="189,559 242,506 624,506 704,473 1205,473" fill="none" stroke="#111" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
-<circle cx="1205.2" cy="473.4" r="5" fill="#111" stroke="#111" stroke-width="0"/>
+<polyline points="400,427 321,414 268,348" fill="none" stroke="#111" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
+<circle cx="268.0" cy="348.0" r="5" fill="#111" stroke="#111" stroke-width="0"/>
+<polyline points="189,559 242,506 624,506 657,289 1047,289 1040,407 1185,421 1212,473" fill="none" stroke="#111" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
+<circle cx="1211.8" cy="473.4" r="5" fill="#111" stroke="#111" stroke-width="0"/>
 <polyline points="1232,447 1192,407 1139,368" fill="none" stroke="#111" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
 <circle cx="1139.2" cy="367.79999999999995" r="5" fill="#111" stroke="#111" stroke-width="0"/>
 <polyline points="756,586 717,678 644,810 644,863 545,982" fill="none" stroke="#1f5fa8" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
@@ -118,13 +123,13 @@
 <polyline points="558,671 605,718 638,797 644,863 294,889 228,982" fill="none" stroke="#1f5fa8" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>
 <circle cx="228.39999999999998" cy="981.5999999999999" r="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="0"/>
 <text x="1330" y="150" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#111">What the dotted wire runs are</text>
-<text x="1330" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Black: inlet → Wagos · Shelly O → SSR 1 (along the floor,</text>
-<text x="1330" y="190" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  behind the SSR) · SSR 2 → CT → oven socket hot.</text>
+<text x="1330" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Black: inlet → Wagos · Shelly O → through the CT →</text>
+<text x="1330" y="190" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  SSR 1 · SSR 2 → oven socket hot.</text>
 <text x="1330" y="208" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Blue: SSR 3 / 4 → slot in the pocket wall → P1 · 5 V</text>
 <text x="1330" y="226" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  module → same slot → board's 5 V / GND pads ·</text>
 <text x="1330" y="244" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  thermocouple → hole in the left side wall → MAX6675.</text>
 <text x="1330" y="262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange bars: ribs on the underside of the lid.</text>
-<text x="1330" y="280" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange blocks: v13.5 screwed retainers. Small green</text>
+<text x="1330" y="280" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">Orange blocks: screwed retainers. Small green</text>
 <text x="1330" y="298" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#333">  outlines on the floor: anchors for tying wires only.</text>
 <text x="1330" y="336" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111">Mounting, part by part</text>
 <text x="1330" y="360" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Heatsink + SSR</text>
@@ -142,13 +147,13 @@
 <text x="1330" y="588" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  2 x M3x10 into the post and the bracket.</text>
 <text x="1330" y="607" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="626" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">Wagos</text>
-<text x="1330" y="645" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Each in its own bay of the rack, behind a lip. To take</text>
-<text x="1330" y="664" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  one out, lift its front edge over the lip and pull.</text>
+<text x="1330" y="645" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Each in its own bay of the rack, entries up, under a</text>
+<text x="1330" y="664" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  snap lip. To take one out, flex the lip and pull up.</text>
 <text x="1330" y="683" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Rack: 2 x M3x10 up through the floor.</text>
 <text x="1330" y="702" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="721" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">CT</text>
-<text x="1330" y="740" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Around the SSR 2 → socket hot wire only. Its holder is</text>
-<text x="1330" y="759" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  still to be designed: it needs the CT's measured size.</text>
+<text x="1330" y="740" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Bar through its window: 2 x M3x12 into post and jaw.</text>
+<text x="1330" y="759" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  Base and sliding jaw: 3 x M3x10 up from below.</text>
 <text x="1330" y="778" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333"></text>
 <text x="1330" y="797" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">MAX6675</text>
 <text x="1330" y="816" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Upright on its adapter, facing the front: M3x6 through</text>
@@ -191,15 +196,16 @@
 <rect x="636.04" y="1256.34" width="15.899999999999999" height="18.02" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
 <rect x="667.8399999999999" y="1256.34" width="15.899999999999999" height="18.02" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
 <rect x="699.64" y="1256.34" width="15.899999999999999" height="18.02" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
-<rect x="206.20999999999998" y="1464.1" width="76.32000000000001" height="190.26999999999998" rx="2" fill="#e9f7ee" stroke="#1a8f3a" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="244.36999999999998" y="1554.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#14592a">wires</text>
-<rect x="88.02" y="1464.1" width="117.66000000000001" height="217.29999999999998" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5"/>
-<rect x="97.03" y="1594.215" width="98.58" height="44.51999999999999" rx="2" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
-<text x="146.32" y="1620.475" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Wago</text>
-<rect x="97.03" y="1535.915" width="98.58" height="44.51999999999999" rx="2" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
-<text x="146.32" y="1562.175" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Wago</text>
-<rect x="97.03" y="1477.615" width="98.58" height="44.52000000000003" rx="2" fill="#efe3b0" stroke="#7a5c00" stroke-width="1"/>
-<text x="146.32" y="1503.875" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111">Wago</text>
+<rect x="109.75" y="1653.31" width="143.1" height="28.090000000000003" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.5"/>
+<rect x="101.8" y="1543.176" width="159.0" height="110.02799999999999" rx="2" fill="#20262d" stroke="#20262d" stroke-width="1"/>
+<rect x="101.8" y="1462.51" width="39.22" height="80.55999999999997" rx="2" fill="#20262d" stroke="#20262d" stroke-width="1"/>
+<rect x="221.58" y="1462.51" width="39.21999999999999" height="80.55999999999997" rx="2" fill="#20262d" stroke="#20262d" stroke-width="1"/>
+<rect x="101.8" y="1406.8600000000001" width="159.0" height="55.54399999999998" rx="2" fill="#20262d" stroke="#20262d" stroke-width="1"/>
+<rect x="154.8" y="1516.57" width="53.0" height="26.5" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1"/>
+<circle cx="181.3" cy="1501.2" r="10.6" fill="#1a1a1a" stroke="#b22222" stroke-width="2"/>
+<text x="181.3" y="1607.2" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">CT clamp</text>
+<text x="181.3" y="1535.12" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#5a3000">bar</text>
+<text x="181.3" y="1440.25" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#fff">wire above the bar</text>
 <rect x="747.3399999999999" y="1413.75" width="47.16999999999995" height="267.65" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.2"/>
 <rect x="700.6999999999999" y="1392.02" width="93.80999999999993" height="19.080000000000005" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1.2"/>
 <rect x="794.5099999999999" y="1539.8899999999999" width="14.84000000000006" height="26.5" rx="2" fill="#f7a34b" stroke="#8a4b00" stroke-width="1"/>
@@ -212,10 +218,8 @@
 <text x="612.1899999999999" y="1548.9" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Heatsink</text>
 <rect x="152.14999999999998" y="1273.3" width="238.5" height="113.791" rx="2" fill="#0b2a5c" stroke="#b22222" stroke-width="2.5"/>
 <rect x="144.2" y="1244.15" width="254.39999999999998" height="13.25" rx="2" fill="#1d1d1d" stroke="#000" stroke-width="2"/>
-<rect x="152.14999999999998" y="1387.091" width="238.5" height="37.1" rx="2" fill="#e9f7ee" stroke="#1a8f3a" stroke-width="1.5" stroke-dasharray="5,4"/>
 <text x="271.4" y="1323.65" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#fff">DROK meter body</text>
 <text x="271.4" y="1347.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#cfe0f5">21.5 deep, clips grip the lid</text>
-<text x="271.4" y="1413.22" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#14592a">7 mm: its screws + wires</text>
 <rect x="496.12" y="1273.3" width="12.719999999999954" height="135.15" rx="2" fill="#f5c16c" stroke="#a86a00" stroke-width="1.5"/>
 <text x="525.8" y="1347.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#7a4d00">hold-down rib</text>
 <text x="525.8" y="1368.7" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#7a4d00">0.5 above the heatsink</text>
@@ -331,8 +335,8 @@
 <text x="1210" y="1933.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  with a component, no straight probe path through any slot</text>
 <text x="1210" y="1952.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  to a live terminal.</text>
 <text x="1210" y="1972.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">• Inlet, socket, KP200 and meter coupons from v12 still hold;</text>
-<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the display coupon is new in v13.3 (NM-CYD-C5). v13.5 adds</text>
-<text x="1210" y="2011.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the eight add-on retainers; lid and panel unchanged.</text>
+<text x="1210" y="1991.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  the display coupon is new in v13.3 (NM-CYD-C5). v13.5 and</text>
+<text x="1210" y="2011.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#333">  v13.6 add the retainers; lid and panel unchanged.</text>
 <rect x="610" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 <rect x="1200" y="1775" width="5" height="20" rx="1" fill="#b22222" stroke="#b22222" stroke-width="0"/>
 </svg>
