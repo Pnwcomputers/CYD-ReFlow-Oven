@@ -1,10 +1,12 @@
-# Build Guide — v13.4
+# Build Guide — v13.5
 
-Build one controller from the v13.4 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+Build one controller from the v13.5 design (the compact 184 × 140 × 83 mm enclosure): what to buy, what to print, what order to do it in, and what to check at each step.
+
+> **v13.5: screwed mounts.** Up to v13.4 the MAX6675 and the 5 V module were held by cable ties, the Wagos were only tied down, and the Shelly and the heatsink were loose whenever the lid was off. Eight small add-on parts now hold all of them. **They fit a v13.4 bottom that is already printed**: it needs five holes drilled in its floor (step 4.1), no reprint. The one part still without a mount is the DROK meter's CT, because its size has not been measured. None of this has been printed or assembled yet; it is checked in the CAD model only.
 
 > **v13.3: the display board is an NM-CYD-C5, not the Elecrow CrowPanel.** The "NerdMiner 2.8" pack (B0H11B33ZK) shipped RockBase's NM-CYD-C5 (ESP32-C5, CYD footprint). The enclosure is now drawn from RockBase's own 3D model: front panel, bottom shell (USB-C slot) and display coupon changed, the lid did not. The wiring, firmware pins and bench steps below are for this board's CN1 and P1 connectors (1.25 mm, 4-pin). The SSR is now driven **active-high** from IO26.
 
-> **v13.4: the display is powered inside the box.** A sealed Mean Well IRM-05-5 5 V module sits on a cradle on the mains floor under the KP200, fed from the HOT and NEUTRAL junctions. Its 5 V pair is soldered to the board's 5 V / GND test pads (S3 / S1), because the board's USB-C ports and its P5 power connector all face the side wall. The KP200 and its USB adapter no longer power the display; the USB-C slot is for flashing only. Only the bottom shell changed (`reflow-v13_4-bottom`).
+> **v13.4: the display is powered inside the box.** A sealed Mean Well IRM-05-5 5 V module sits on a cradle on the mains floor under the KP200, fed from the HOT and NEUTRAL junctions. Its 5 V pair is soldered to the board's 5 V / GND test pads (S3 / S1), because the board's USB-C ports and its P5 power connector all face the side wall. The KP200 and its USB adapter no longer power the display; the USB-C slot is for flashing only.
 
 **Wiring sheets** (in [`docs/wiring/`](wiring/), also as one [printable PDF](wiring/reflow-wiring-all-sheets.pdf)):
 
@@ -48,11 +50,13 @@ Everything needed to build one from scratch. Product links for the main parts ar
 | — | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic (M3: 2.7 mm; KP200: 2.8 mm). Drive each one in by hand, snug and no tighter: ASA threads strip if overtightened. To refit a screw, turn it backwards until it drops into its old thread before tightening |
 | 8 | M3 × 10 countersunk | Lid: 3 mm lid + about 7 mm of thread in the boss (holes are 10 mm deep). M3 × 8 also works (5 mm of thread); M3 × 6 is too short |
 | 6 | M3 × 10 countersunk | Front panel: 3 mm panel + 7 mm of thread in the post (holes are 8 mm deep). M3 × 8 also works (5 mm) |
-| 4 | M3 × 6 pan head | Display board to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm |
+| 12 | M3 × 10 countersunk | The v13.5 retainers: 5 up through the floor (side bracket 2, post 1, Wago rack 2), 1 locking the MAX6675 adapter, 2 heatsink bar, 2 Shelly retainers, 2 5 V clamp. With the lid and front panel that makes 26 in all |
+| 5 | M3 × 6 pan head | 4 hold the display board to its standoffs: 1.6 mm PCB + 4.4 mm of thread (holes are 5.5 mm deep). M3 × 5 also works (3.4 mm). Not longer than 6 mm. 1 holds the MAX6675 board to its adapter |
+| 1 | Metal P-clip and screw, to fit the thermocouple lead | Holds the lead on the outside of the oven (section 5). Metal, not plastic |
 | 2 | #6-32 × 1/2" (or M3 × 12) pan head | KP200 to the lid: threads through the lid and its 7 mm boss. 3/8" to 5/8" all work; **not longer than 5/8" (16 mm)**: the front screw's tip would reach the display pocket's sloped wall. Don't use long wall-box screws |
 | 4 | Self-adhesive rubber feet, ≤ 12 mm diameter | Recesses are 12 mm, 0.8 mm deep |
-| 8 | Small cable ties, about 2.5 mm wide | One for the MAX6675 on its stand, one for the thermocouple lead at its anchor in the display pocket, one round the 5 V module on its cradle; the rest for the Wagos, the CT and the wiring at the three mains-floor anchors |
-| 1 | Incandescent lamp in a plug-in holder | Test load for section 5, in place of the oven |
+| 6 | Small cable ties, about 2.5 mm wide | For wires only, at the floor anchors: the thermocouple lead's strain relief, the 5 V pair, the KP200 and Shelly wires. No component is held by one |
+| 1 | Incandescent lamp in a plug-in holder | Test load for section 6, in place of the oven |
 | ~1 kg | ASA filament | Bottom shell, front panel, lid, coupons |
 
 ## 2. Print
@@ -65,7 +69,9 @@ All files are in `STL/` and `3MF/`, already oriented. No supports. ASA, ≥ 3 pe
    * Display coupon: screw the bare board on with 4 × M3 × 6, connector edge (CN1, P1, microSD) away from the notched edge. All four screws must go in without forcing the board, the picture must fill the window, and the glass must not touch the plastic.
    * **Pilot-hole coupon** (`3MF/reflow-v13_2-pilot-hole-coupon.3mf`, new in v13.2, a 10-minute print): five bosses like the lid-screw bosses, with 10 mm deep pilot holes of 2.5 / 2.6 / 2.7 / 2.8 / 2.9 mm (1–5 dimples). Drive an M3 screw into each. The model uses 2.7 for every M3 hole and 2.8 for the KP200. If the 2.7 hole is so tight the boss bulges, or so loose the screw doesn't bite, tell me which hole felt right and I'll re-export the parts at that size.
    * **DROK meter coupon** (`3MF/reflow-v12_1-drok-meter-coupon.3mf`, dimpled side up as exported): six cutouts. Columns are the cutout size (1, 2, 3 dimples on the bottom edge: 45.2 × 73.6, 45.6 × 74.0, 46.0 × 74.4 mm). The row with 1 dimple on its left edge is thinned to 2.0 mm around the hole; the row with 2 dimples is the full 3.0 mm lid thickness. Push the meter in from the smooth side. The lid is modelled on the middle cell of the 3.0 mm row. If another cell holds it better, set `drok_cut_w`, `drok_cut_l` and `drok_panel_t` near the top of the SCAD file to that cell's values and re-export the lid (`part = "lid"`).
-2. **Main parts:** `reflow-v13_4-bottom.stl` (floor down; v13.4 adds the 5 V module cradle, otherwise the same as v13.3), `reflow-v13_3-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (unchanged since v13.2) (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+2. **Main parts:** `reflow-v13_5-bottom.stl` (floor down), `reflow-v13_3-front-panel.stl` (outer face down, as exported), `reflow-v13_2-lid.stl` (outer face down, pre-mirrored: don't mirror it in the slicer). Print the pilot-hole coupon before them. They are 184 mm wide, so a normal brim fits on the 256 mm plate.
+   * **Already have a v13.4 bottom? Keep it.** The v13.5 bottom differs only by five screw holes in the floor, which you can drill (step 4.1).
+3. **Add-on kit:** `3MF/reflow-v13_5-addon-kit.3mf`, all eight parts on one plate, already oriented (about 46 cm³). The same parts are in `STL/` as `reflow-v13_5-addon-*.stl`.
    * The model is checked not to need supports, including against Bambu Studio's "floating cantilever" rule. If the slicer still shows a support warning on one of these files, don't print it with the warning: note which part and where.
    * The pocket wall in the bottom shell leans at 45° and the lid bosses hang from the walls on 45° undersides. Both print as they are.
 
@@ -90,6 +96,8 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
 ## 4. Assemble
 
 1. **Screw holes:** there are no inserts. Every hole is a pilot hole the screw cuts its own thread into, so nothing needs doing to them before assembly. If a hole has stringing or a blob in it, clear it with a 2.5 mm drill turned by hand.
+   * **Bottom printed before v13.5:** with the box empty, print [`drill-template-v13_5.pdf`](drill-template-v13_5.pdf) at 100 % (its bar must measure 100 mm), line it up under the box with the edges and the foot recesses, and mark the five crosses. Drill 3.4 mm through the 3 mm floor and countersink from underneath until an M3 head sits flush. Clean out every chip.
+   * Before any wiring, screw the **side bracket** (2), the **post** (1) and the **Wago rack** (2) down from underneath with M3 × 10 countersunk. The rack goes in before the heatsink: lower it about 12 mm forward of its place, then slide it back under the lid boss.
 2. **Lid:**
    * On the outer face, inside the two shallow recesses beside the KP200 window, the four holes are closed by a paper-thin printed skin (it lets the recess roof print cleanly without supports). Push a small screwdriver through each one.
    * Fit the KP200 into its window and screw it down with the two #6-32 × 1/2" screws (or M3 × 12), straight into the lid's holes; not longer than 5/8".
@@ -105,13 +113,15 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
    * Pre-form the two AC wires' bends toward the rear: the channel between the SSR's end and the side wall is 13 mm wide.
    * Fit the ring terminal and green wire under a heatsink screw.
 5. **Bottom shell:**
-   * Heatsink into its fence (fins front-to-back, SSR facing the rear wall). The fence is 5 mm high; a rib under the lid holds the heatsink down once the lid is on.
-   * Shelly: land its wires first, on the bench, as with the SSR: `L`, `N` and `O` in 14 AWG, each long enough to reach the Wagos and SSR `T1` (see the terminal map). Then drop it into its pocket on the left side wall, behind the display pocket, **screw heads facing into the box and wire entries up**. The pocket leaves under a millimetre between its back and the side wall, so its terminals can't be reached with it turned the other way.
+   * Heatsink into its fence (fins front-to-back, SSR facing the rear wall). Stand the **heatsink frame** in the gap in front of it, tabs forward, lay the **bar** over the heatsink's front edge and screw it to the frame (2 × M3 × 10 countersunk). When the front panel goes on, the frame's two tabs enter its 2nd and 10th intake slots and lock it. While the panel is off, the frame is not locked: don't tip the box.
+   * Shelly: land its wires first, on the bench, as with the SSR: `L`, `N` and `O` in 14 AWG, each long enough to reach the Wagos and SSR `T1` (see the terminal map). Then drop it into its pocket on the left side wall, behind the display pocket, **screw heads facing into the box and wire entries up**. The pocket leaves under a millimetre between its back and the side wall, so its terminals can't be reached with it turned the other way. Screw a **Shelly retainer** over each end into the side bracket (2 × M3 × 10 countersunk, from above). They must sit on the case, not on a wire: if your Shelly's wire entries fall under one, stop and tell me.
    * Inlet into the rear wall and socket into the right side wall (both snap in).
-   * **5 V module (Mean Well IRM-05-5)**, on the bench first: the pin names are printed on its label. Solder an 18 AWG black wire to `AC/L` and an 18 AWG white wire to `AC/N`, each long enough to reach the Wagos (about 20 cm). Solder the other ends of the board's red and black 5 V leads (D8 / D9, about 30 cm, already on the board) to `+V` (red) and `−V` (black) later, once the panel is in; for now leave `+V` / `−V` bare and tape them. Slide heat-shrink over **every** joint so no metal shows, and shrink it. Then thread a cable tie under the cradle on the mains floor (under where the KP200 will hang, against the display pocket's wall, between the two 3 mm rails), stand the module on its long side on the rails between the two end stops, **pins facing the inlet (rear wall)** and the `AC` pins at the end toward the Shelly, and close the tie round it.
-   * MAX6675 onto its stand in the display pocket (the 24 mm column near the left end of the pocket floor). Thread a cable tie through the tunnel in the column, lay the board on the pad between the lips with its screw terminals toward the left side wall and its terminal end about 8 mm past the pad, then close the tie over the board's middle (not over the terminal block or the header). The header end hangs free, so the DuPont plugs go underneath if your module's pins point down, or on top if they point up. Plug the DuPont ends on before tightening the tie if the pins point down. The stand takes boards 25 to 32.5 mm long and up to 16 mm wide; if yours is a little wider, trim the lips with a knife.
+   * **5 V module (Mean Well IRM-05-5)**, on the bench first: the pin names are printed on its label. Solder an 18 AWG black wire to `AC/L` and an 18 AWG white wire to `AC/N`, each long enough to reach the Wagos (about 20 cm). Solder the other ends of the board's red and black 5 V leads (D8 / D9, about 30 cm, already on the board) to `+V` (red) and `−V` (black) later, once the panel is in; for now leave `+V` / `−V` bare and tape them. Slide heat-shrink over **every** joint so no metal shows, and shrink it. Stand the module on its long side on the two 3 mm rails on the mains floor (under where the KP200 will hang, against the display pocket's wall), between the two end stops, **pins facing the inlet (rear wall)** and the `AC` pins at the end toward the Shelly. Lower the **5 V clamp** over it, one tongue in front and one behind, clear of the pins, and screw it to the post and the side bracket (2 × M3 × 10 countersunk).
+   * **MAX6675:** lower the **adapter** over the 24 mm stand in the display pocket from the front, until it rests on the stand, and lock it with one M3 × 10 countersunk through its front strap into the stand's tie tunnel. Stand the board upright on the adapter between the lips, **parts facing the front panel, green terminal block toward the left side wall**, and put one M3 × 6 pan head through its centre hole. Every screw, the two terminal screws included, faces you while the front panel is off. The plugs go on the header at the other end.
+     * The adapter takes boards 15 to 16 mm wide with the hole on the centreline. The hole position was scaled from a photo, so if the hole and the pilot don't line up, measure from the hole's centre to the terminal end of the board and tell me.
 6. **AC wiring:** follow [sheet 1](wiring/reflow-wiring-ac-mains.png) and the terminal map below.
-   * **CT clamp:** open it, close it around the SSR `T2` → socket-hot wire only (A15), and let it lie on the floor between the oven socket and the inlet with the Wagos (a 58 × 37 mm zone, free to 37 mm above the floor). Tie the CT and the Wagos down through the two floor anchors there, so nothing can drift toward the SSR's terminals.
+   * **Wagos:** clip each one into its own bay of the rack, wire entries toward the SSR: three 221-415 stacked, the 221-413 beside them. To take one out, lift its front edge over the lip and pull.
+   * **CT clamp:** open it, close it around the SSR `T2` → socket-hot wire only (A15). **It has no mount yet**: its size is not in the listing. Until its holder exists, do not close the box and power it with the CT loose near the SSR's terminals.
    * **5 V module:** its `AC/L` lead goes into the HOT Wago's fifth port. Its `AC/N` lead and the meter's neutral go into a 3-port WAGO 221-413, fed by a short 18 AWG jumper from the NEUTRAL Wago's fifth port (the NEUTRAL 5-port is full: inlet, Shelly, KP200, socket, jumper).
    * **Inlet and KP200 wires:** the inlet's leads run forward under the KP200's body (32 mm of height there). A third floor anchor, in the channel between the heatsink and the KP200, holds the KP200's and the Shelly's wires.
    * **Meter leads:** land the two voltage leads and the CT pair on the meter's rear terminals as labelled on the meter. Leave about 150 mm of slack on these and on the KP200 wires, so the lid can be laid on its back beside the box while still wired. Route them down behind the SSR, away from the heatsink and the vent slots.
@@ -119,7 +129,7 @@ The bench sketch and the reflow firmware were compiled with the real ESP32-C5 to
    * From the P1 cable, take the pin 3 (IO26) and pin 4 (GND) wires. Cut off their DuPont ends, slide the 600 V heat-shrink over both, thread them through the slot in the display pocket's rear wall (at the heatsink end of the pocket, 9 mm above the floor), and land IO26 (P1 pin 3) on `T3` (+) and GND (P1 pin 4) on `T4` (−). The heat-shrink covers the pair from the slot to the SSR. These wires are thin (about 28 AWG): strip 6 mm, fold the end double before clamping, or crimp a ferrule.
    * **5 V pair (D8 red, D9 black):** slide 600 V heat-shrink over the pair, pass it from the display pocket through the same slot as the SSR pair into the mains bay, and solder red to the module's `+V` and black to `−V`. Heat-shrink both joints and shrink the 600 V sleeve so it covers the pair from the slot to the module. Tie the pair to the floor anchor beside the slot on the mains side.
    * P1 pin 1 (IO4) goes to the MAX6675 SCK. Insulate the unused P1 pin 2 end.
-   * Route the CN1 cable and the P1 pin 1 wire to the MAX6675 on its stand. Land the thermocouple in its screw terminals now, before the front panel goes on: the pocket's sloped wall is above the board, so the screws are reached from the front at an angle. Pass the thermocouple through the hole in the left side wall, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the MAX6675's terminals. A pull on the lead from outside then stops at the tie.
+   * Route the CN1 cable and the P1 pin 1 wire to the MAX6675. Pass the thermocouple through the hole in the left side wall, land it in the module's screw terminals from the front, tie its lead down to the anchor just inside the hole, and leave a little slack between the anchor and the terminals. A pull on the lead from outside then stops at the tie.
 8. **Close up:**
    * Front panel on (6 × M3 × 10 countersunk).
    * Lid on (8 × M3 × 10 countersunk; every screw is outside the KP200's faceplate). Lower it straight down: its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink, and its front rib into the top of the display pocket behind the board. Check that the meter's leads fold down behind the SSR and nothing is pinched: the meter body ends 7.5 mm above the SSR.
@@ -165,7 +175,22 @@ Identify hot / neutral / ground on the inlet with a meter (the fuse must be in t
 
 Pin numbers are from RockBase's schematic. CN1 is also the bus of the board's on-board AHT20 sensor; the MAX6675 shares it safely (the firmware never talks to the AHT20). Cable colours vary, so check each wire against its pin with a meter before landing it.
 
-## 5. First power
+## 5. Probe in the oven
+
+Your kit's probe has a threaded end (about M6) with a nut, so it mounts through a hole in the oven wall. The inside of this oven has not been looked at for this guide, so the first step decides where the hole goes.
+
+1. **Unplug the oven, let it cool, and take its outer cover off.** Find the heating elements, the ends they plug into and the wiring. On toaster ovens these sit in the hollow space between the inner and outer side walls, usually on the controls side but possibly on both.
+2. **Pick the spot** on a side or rear wall that meets all of these:
+   * no wiring or element terminal behind it, or within about 25 mm of it;
+   * level with the rack the board will sit on, or just above, so the probe reads the air at the board;
+   * not in line of sight of an element closer than about 25 mm. The probe must not touch an element, the rack or the wall.
+3. **Drill from the inside out** if you can reach, with the wall backed by wood. The two fork lugs on the lead have to pass through, or be taken off and refitted: about 6.5 mm for an M6 thread and small lugs, but measure your thread and lugs first. Deburr both faces and vacuum up every chip.
+4. **Fix it with its own nut** against the metal wall, with a metal washer. If the oven has two walls, the lead crosses the gap between them: it must stay clear of every terminal and moving part there, and the outer hole needs an edge guard rated for the heat (metal or silicone, not PVC).
+5. **Clamp the lead** outside with a metal P-clip within about 50 mm of the hole, on its own screw. **Don't print this clip:** ASA softens at about 100 °C and an oven's skin can get hotter than that.
+6. **Check before plugging in:** meter from the probe's metal body and from both lugs to each blade of the oven's plug. All must read open. The probe's metal body may be connected to the oven's chassis and to the thermocouple itself, so a wiring fault inside the oven could reach the controller's low-voltage side. If the oven has a two-blade plug its chassis is not earthed: stop there and ask before going on.
+7. **Compare it with the board:** on the first empty runs, put a second thermocouple on a scrap PCB. The fixed probe reads air, and the board lags behind it.
+
+## 6. First power
 
 1. Cord unplugged:
    * Continuity: inlet ground pin → socket ground, KP200 ground, heatsink.
@@ -184,7 +209,7 @@ Pin numbers are from RockBase's schematic. CN1 is also the bus of the board's on
 
 Leave the oven's own thermostat in circuit (set to maximum): it stays an independent hardware temperature limit outside the controller's firmware.
 
-## 6. Reflow firmware
+## 7. Reflow firmware
 
 The firmware is in [`firmware/reflow_controller/`](../firmware/reflow_controller/). [Its README](../firmware/reflow_controller/README.md) has the Arduino IDE setup, every abort message and the tuning notes. It compiles for the ESP32-C5 and has been tested on a PC against a simulated oven and Shelly ([`firmware/host_test/`](../firmware/host_test/README.md)), not on hardware, so the first runs are bench work, in this order:
 
@@ -199,11 +224,13 @@ The firmware is in [`firmware/reflow_controller/`](../firmware/reflow_controller
 4. **Thermal run with the oven as the load** (empty oven, probe in the middle, bake profile, watch the whole time): log the Shelly's own temperature (`temperature.tC` in its status page) with the lid closed. The Shelly is rated to 40 °C ambient. The firmware limits a run to 15 minutes.
 5. **First reflow run** on the low-temp profile, empty oven. Then tune from the CSV log.
 
-## 7. Service
+## 8. Service
 
 * Everything in the mains bay is reached by taking the lid off (8 screws, all visible). The meter and KP200 lift with it; with the slack from step 4.6 the lid lies on its back beside the box.
 * DROK meter out: lid off, squeeze the clips on the two long sides, push it up and out.
-* Display, its two cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the bead under the lid's front edge. Refit top edge first.
+* Display, its two cables and MAX6675: front panel (6 screws). With the lid on, swing the panel's bottom edge out and lower it out of the bead under the lid's front edge. Refit top edge first, with the heatsink frame's tabs in their slots. The MAX6675 comes off with one screw.
+* Heatsink + SSR: lid and front panel off, two bar screws, frame out, lift.
+* Shelly: lid off, two retainer screws, lift.
 * Fuse: in the inlet's drawer, from outside, cord unplugged.
-* 5 V module: lid off, cut its cable tie, lift it off the cradle. Its four leads are soldered, so swap it by cutting and re-soldering them (or unscrew its two AC leads from the Wagos and unsolder the 5 V pair at the module).
+* 5 V module: lid off, two clamp screws, lift it off the cradle. Its four leads are soldered, so swap it by cutting and re-soldering them (or take its two AC leads out of the Wagos and unsolder the 5 V pair at the module).
 * Firmware updates: plug a USB-C cable into the slot in the left side wall. Nothing else needs opening.

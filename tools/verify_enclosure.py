@@ -1,6 +1,6 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_4-x1c.scad
-#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon; do
+#   S=OpenSCAD/reflow-enclosure-compact-v13_5-x1c.scad
+#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon max_adapter heatsink_frame heatsink_bar side_bracket shelly_tabs psu_post psu_clamp wago_rack retainers; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
 #   python3 tools/verify_enclosure.py OUT $S [CROW_STEP_PARTS_DIR]
@@ -9,7 +9,7 @@
 # named sNNN.stl in STEP order (see tools/step_parts.py). Enables check 5
 # (real board vs printed parts). v13.3: was Elecrow's CrowPanel STEP.
 # Needs: trimesh, numpy, scipy, manifold3d, shapely, rtree, networkx.
-"""Verification for the v12 enclosure.
+"""Verification for the enclosure.
 
 Checks, all on freshly rendered meshes:
   1. Mesh health: weld, watertight, consistent winding, bed fit (X1C 256 x 256).
@@ -21,6 +21,8 @@ Checks, all on freshly rendered meshes:
      from its source (TreeSupport::detect_overhangs), run on 0.2 mm slices.
   3. Interference: shell, installed lid and installed front panel vs every
      component keepout box and vs each other; keepout-vs-keepout overlaps.
+  3b. Retention: every component must be screwed, clipped or captive with the
+     lid off; the add-on-held ones are pushed 3 mm each way on the model.
   4. Probe rays: straight rigid probes through every lid outlet slot, front
      intake slot, the USB-C slot and the thermocouple hole; the first thing
      each ray hits must not be a live part.
@@ -36,6 +38,10 @@ from shapely.ops import unary_union
 D = sys.argv[1]
 SRC = open(sys.argv[2]).read()
 STEP_DIR = sys.argv[3] if len(sys.argv) > 3 else None
+
+# v13.5 add-on retainers (print files), and the same parts installed in one mesh
+ADDONS = ["max_adapter", "heatsink_frame", "heatsink_bar", "side_bracket", "shelly_tabs",
+          "psu_post", "psu_clamp", "wago_rack"]
 
 log = open(f"{D}/bottom.log").read()
 m = re.search(r"Box: ([\d.]+) x ([\d.]+) x ([\d.]+) mm; shell ([\d.]+)", log)
@@ -72,7 +78,7 @@ def inter_vol(a, b):
 
 # ---------------------------------------------------------------- 1 + 2
 parts = ["bottom", "lid", "front_panel", "display_test_coupon", "oven_socket_coupon",
-         "iec_test_coupon", "kp200_test_coupon", "iec_trim_plate", "drok_meter_coupon", "pilot_hole_coupon"]
+         "iec_test_coupon", "kp200_test_coupon", "iec_trim_plate", "drok_meter_coupon", "pilot_hole_coupon"] + ADDONS
 print(f"Box {BOX_W} x {BOX_D} x {BOX_H}, shell {SHELL_H}")
 print("== 1. Mesh health and bed fit ==")
 ok1 = True
@@ -208,7 +214,7 @@ T[:3, 3] = [0, BOX_D, 0]
 panel.apply_transform(T)               # translate([0, box_d, 0]) rotate([90, 0, 0])
 print(f"installed lid   bounds {np.round(lid.bounds, 2).tolist()}")
 print(f"installed panel bounds {np.round(panel.bounds, 2).tolist()}")
-solids = {"shell": shell, "lid": lid, "panel": panel}
+solids = {"shell": shell, "lid": lid, "panel": panel, "retainers": load("retainers")}
 fail3 = 0
 for (an, a), (bn, b) in itertools.combinations(solids.items(), 2):
     v = inter_vol(a, b)
@@ -229,6 +235,68 @@ for (a, (la, ha)), (b_, (lb, hb)) in itertools.combinations(ko.items(), 2):
         print(f"   FAIL {a} x {b_}: overlap {float(np.prod(ov)):.1f} mm3")
 print(f"-> {'PASS' if fail3 == 0 else 'FAIL'} ({fail3} problems)")
 
+# ---------------------------------------------------------------- 3b
+print("\n== 3b. Retention: what holds each part, with the lid OFF ==")
+# Every component needs an entry. "tie", "loose", "lid-held" or a missing entry
+# fails. Parts marked "moved" are also tested on the model: their box is pushed
+# 3 mm in all six directions, and something printed or screwed must stop it.
+RETENTION = {
+    "display board":  ("screw", "4 x M3x6 into the front panel's standoffs", None),
+    "heatsink":       ("screw", "2 x M3x10: bar onto the frame, frame tabbed into the front panel", "heatsink"),
+    "SSR":            ("screw", "its own screws into the heatsink", None),
+    "KP200":          ("screw", "2 screws into the lid's bosses", None),
+    "Shelly":         ("screw", "2 x M3x10: end retainers onto the side bracket", "shelly"),
+    "DROK meter":     ("clip", "its own snap clips in the lid cutout", None),
+    "inlet":          ("clip", "its own snap clips in the rear wall", None),
+    "oven socket":    ("clip", "its own snap clips in the side wall", None),
+    "5 V module":     ("screw", "2 x M3x10: clamp onto the post and the side bracket", "psu_5v"),
+    "MAX6675":        ("screw", "M3x6 through its hole into the adapter; adapter locked by M3x10", "max6675"),
+    "Wago 415 (1)":   ("captive", "rack bay with a front lip; rack 2 x M3x10 from below", "wago_415_1"),
+    "Wago 415 (2)":   ("captive", "rack bay with a front lip", "wago_415_2"),
+    "Wago 415 (3)":   ("captive", "rack bay with a front lip", "wago_415_3"),
+    "Wago 413":       ("captive", "rack bay with a front lip", "wago_413"),
+    "meter CT":       ("loose", "OPEN: needs its measured size", None),
+}
+held = trimesh.boolean.union([shell, panel, solids["retainers"]])
+bx0, bx1 = ko["max6675"]                     # its board has a hole with a screw through it
+hx, hz = param("ma_end_x") - param("ma_hole_from_end"), (bx0[2] + bx1[2]) / 2
+
+
+def rod(d, y0, y1):
+    c = trimesh.creation.cylinder(radius=d / 2, height=y1 - y0, sections=32)
+    c.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    c.apply_translation([hx, (y0 + y1) / 2, hz])
+    return c
+
+
+board = trimesh.boolean.difference([box(bx0, [bx1[0], bx0[1] + 1.6, bx1[2]]), rod(3.2, bx0[1] - 1, bx0[1] + 3)])
+screw = trimesh.boolean.union([rod(2.9, bx0[1] - 4, bx0[1] + 1.7), rod(5.5, bx0[1] + 1.65, bx0[1] + 3.6)])
+held = trimesh.boolean.union([held, screw])
+fail3b = []
+for name, (how, what, key) in RETENTION.items():
+    bad = how not in ("screw", "clip", "captive")
+    note = ""
+    if key:
+        lo, hi = np.array(ko[key][0]), np.array(ko[key][1])
+        free = []
+        for ax, sg in itertools.product(range(3), (-1, 1)):
+            d = np.zeros(3); d[ax] = 3.0 * sg
+            b = board.copy() if key == "max6675" else box(lo, hi)
+            b.apply_translation(d)
+            if inter_vol(b, held) < 0.5:
+                free.append("-+"[sg > 0] + "XYZ"[ax])
+        note = "  stopped in all 6 directions" if not free else "  FREE toward " + " ".join(free)
+        bad |= bool(free)
+    if bad:
+        fail3b.append(name)
+    print(f"{name:14s} {how:8s} {what}{note}{'  FAIL' if bad else ''}")
+vol = sum(float(meshes[p].volume) for p in ADDONS)
+overlap = vol - float(solids["retainers"].volume)
+if abs(overlap) > 1.0:
+    fail3b.append("add-on parts overlap each other")
+print(f"add-on parts overlapping each other: {overlap:.2f} mm3")
+print(f"-> {'PASS' if not fail3b else 'FAIL: ' + ', '.join(fail3b)}")
+
 # ---------------------------------------------------------------- 4
 print("\n== 4. Probe rays through every opening ==")
 vent_w, vent_len, vent_n, vent_gap = param("vent_slot_w"), param("vent_slot_len"), int(param("vent_slot_count")), param("vent_slot_gap")
@@ -245,8 +313,10 @@ live = {
 }
 # v13 additions: the meter's terminals, the loose Wagos and CT, and the KP200's
 # side screw terminals (3 mm slabs on its two long sides) count as live too.
-for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "junction_zone"),
-                     ("5 V module (AC pins)", "psu_5v"), ("5 V module leads", "psu_5v_leads")]:
+for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "wago_wires"),
+                     ("Wago 1", "wago_415_1"), ("Wago 2", "wago_415_2"), ("Wago 3", "wago_415_3"), ("Wago 413", "wago_413"),
+                     ("5 V module (AC pins)", "psu_5v"), ("5 V module AC leads", "psu_5v_leads_ac"),
+                     ("5 V module DC leads", "psu_5v_leads_dc")]:
     if _key in ko:
         live[_name] = ko[_key]
 kp = ko["kp200_body"]
@@ -256,7 +326,8 @@ block = {
     "heatsink (grounded)": ko["heatsink"],
     "SSR body (insulating)": ([ssr[0][0], ssr[0][1] + 3, ssr[0][2]], ssr[1]),
     "KP200 body": ko["kp200_body"],
-    "CrowPanel PCB": ko["crow_pcb"],
+    "CrowPanel PCB": (np.min([v[0] for k, v in ko.items() if k.startswith("crow_pcb")], axis=0),
+                      np.max([v[1] for k, v in ko.items() if k.startswith("crow_pcb")], axis=0)),
 }
 scene, labels = [], []
 for name, mesh in solids.items():

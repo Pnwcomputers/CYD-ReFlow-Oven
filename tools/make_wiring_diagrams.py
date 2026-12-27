@@ -1,4 +1,4 @@
-"""Generate the v13.4 illustrated wiring and layout sheets (SVG).
+"""Generate the v13.5 illustrated wiring and layout sheets (SVG).
 
 Usage: python3 tools/make_wiring_diagrams.py
 Writes into docs/wiring/:
@@ -357,7 +357,7 @@ def table(s, x, y, cols, rows, widths, size=13, rh=22, swatch=None):
 # ====================================================================== sheet 1
 def sheet_ac(path):
     s = Sheet(1800, 1840, "Sheet 1 of 3 — AC mains wiring (120 V)",
-              "Reflow oven controller v13.4. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. "
+              "Reflow oven controller v13.5. Schematic, not to scale. Every wire has a tag (A1…A18) that matches the table. "
               "UNPLUG the cord before touching anything on this sheet.")
     flow(s, 30, 84, [("Wall outlet", "120 V AC"), ("Inlet", "15 A fuse + rocker"), ("HOT Wago", "splits the feed"),
                      ("Shelly relay", "safety cut-off"), ("SSR", "pulsed by the ESP32"), ("CT clamp", "meter reads amps"),
@@ -547,9 +547,9 @@ def sheet_lv(path):
     # MAX6675, header down, to the right of the board, above the USB cable
     mx = max6675(s, 1090, 200, header_down=True)
     s.text(1076, 250, "MAX6675 module", 14, "bold", "end")
-    s.text(1076, 268, "on its stand on the pocket floor,", 11.5, anchor="end", fill="#444")
-    s.text(1076, 284, "cable-tied (drawn beside the", 11.5, anchor="end", fill="#444")
-    s.text(1076, 300, "board here for clarity)", 11.5, anchor="end", fill="#444")
+    s.text(1076, 268, "screwed to its adapter in the display", 11.5, anchor="end", fill="#444")
+    s.text(1076, 284, "pocket, behind the board (drawn beside", 11.5, anchor="end", fill="#444")
+    s.text(1076, 300, "it here for clarity)", 11.5, anchor="end", fill="#444")
     lanes = [  # (pin x, MAX pin, colour, tag, lane height)
         (p1[1], "SCK", WHT, "D3", 352, 760),
         (cn1[4], "GND", BLK, "D4", 366, 960),
@@ -642,12 +642,15 @@ HOLD = dict(x0=10, x1=86.4, y0=80.4, y1=82.8, yend=124, z=54.5)
 LID_RIBS = [(86.5, 180.5, 12.6, 15.0), (93, 180, 121.7, 124.1)]   # x0, x1, y0, y1; both 8 mm tall
 KP_FACE = (87, 2, 172, 131)
 DROK_FACE = (7.75, 14, 84.25, 62)
-STAND = (148, 106.5, 158, 125.3)   # MAX6675 stand (v13.2): one 24 mm column under the board's middle
+STAND = (148, 106.5, 158, 125.3)   # the 24 mm column the MAX6675 adapter drops onto
+ADAPTER = (127.5, 106.3, 161.25, 112.7)      # v13.5 add-on retainers, plan boxes
+ADDON = [(19, 119, 75, 136.7), (156.3, 91, 163.8, 100.7), (156.3, 58.5, 163.8, 68), (98, 69, 161.5, 79),
+         (123.85, 69, 137.85, 103.7), (36.5, 3.4, 70.3, 25.6), (70.3, 3.4, 91.3, 25.6)]
 
 
 def sheet_layout(path, ko):
     s = Sheet(1800, 2085, "Sheet 3 of 3 — Where everything sits (to scale) and how to get at it",
-              "Enclosure v13.4, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its verified keep-out boxes. "
+              "Enclosure v13.5, 184 x 140 x 83 mm. Dimensions in mm, from the OpenSCAD model and its keep-out boxes. "
               "Left and right are as you stand at the front panel, facing the display.")
     K = 6.6
     ox, oy = 70, 150
@@ -685,31 +688,41 @@ def sheet_layout(path, ko):
     s.text(px(BOX_W) - 10, py(62), "LEFT SIDE WALL: USB-C slot + thermocouple hole", 12, "bold", "middle", "#555", rot=-90)
     s.text(px(0) + 18, py(84), "RIGHT SIDE WALL: oven socket", 12, "bold", "middle", "#555", rot=90)
 
-    (x0, y0, z0), (x1, y1, z1) = k("heatsink"); prect(x0, y0, x1, y1, "url(#fins)", "#6f7780"); plabel(x0, y0 + 26, x1, y1, ["Heatsink", "drops into its fence, top at z 54"])
+    (x0, y0, z0), (x1, y1, z1) = k("heatsink"); prect(x0, y0, x1, y1, "url(#fins)", "#6f7780"); plabel(x0, y0 + 26, x1, y1, ["Heatsink", "in its fence, bar over its front edge"])
     (x0, y0, z0), (x1, y1, z1) = k("ssr"); prect(x0, y0, x1, y1, "#f2f2f2", "#222", 2); plabel(x0, y0, x1, y1, ["SSR-40DA"])
     s.text(px(x0) - 6, py((y0 + y1) / 2) + 4, "1 2", 11, "bold", "end", "#b22222"); s.text(px(x1) + 6, py((y0 + y1) / 2) + 4, "3 4", 11, "bold", "start", BLUE)
     (x0, y0, z0), (x1, y1, z1) = k("ssr_wiring_zone"); prect(x0, y0, x1, y1, "#fff4d6", "#c79a1e", 1, "5,4")
     (a0, b0, c0), (a1, b1, c1) = k("ssr_ac_wire_channel"); prect(a0, b0, a1, b1, "#ffe9e9", "#b22222", 1, "4,3")
     (a0, b0, c0), (a1, b1, c1) = k("ssr_dc_wire_zone"); prect(a0, b0, a1, b1, "#e8f1ff", BLUE, 1, "4,3")
-    (x0, y0, z0), (x1, y1, z1) = k("junction_zone"); prect(x0, y0, x1, y1, "#e9f7ee", "#1a8f3a", 2, "6,4")
+    (x0, y0, z0), (x1, y1, z1) = k("wago_wires"); prect(x0, y0, x1, y1, "#e9f7ee", "#1a8f3a", 1.5, "6,4")
     (x0, y0, z0), (x1, y1, z1) = k("inlet"); prect(x0, y0, x1, y0 + 28, "#262626", "#111", 2); prect(x0, y0 + 28, x1, y1, "#777", "#111", 1, "4,3", 0.45)
     plabel(x0, y0, x1, y0 + 28, ["FILSHU inlet", "z 5-33"], 12, "#fff")
     (x0, y0, z0), (x1, y1, z1) = k("oven_socket"); prect(x0, y0, x1, y1, "#2a2a2a", "#111", 2); plabel(x0, y0, x1, y1, ["Oven", "socket"], 12, "#fff")
     (x0, y0, z0), (x1, y1, z1) = k("shelly"); prect(x0, y0, x1, y1, "#1c3f6e", "#0d2240", 2); s.text(px((x0 + x1) / 2) + 4, py((y0 + y1) / 2), "Shelly 1PM", 12, "bold", "middle", "#fff", rot=-90)
-    (x0, y0, z0), (x1, y1, z1) = k("max6675"); prect(x0, y0, x1, y1, "#1b4fa0", "#0d2a59", 2); plabel(x0, y0, x1, y1, ["MAX6675"], 12, "#fff")
-    prect(*STAND, "none", "#cfd8e3", 2, "4,3")
-    (x0, y0, z0), (x1, y1, z1) = k("crow_pcb"); prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["NM-CYD-C5 on the front panel"], 11.5, "#fff")
+    prect(*STAND, "none", "#8896a5", 2, "4,3")
+    prect(*ADAPTER, "#f7a34b", "#8a4b00", 1.5)
+    (x0, y0, z0), (x1, y1, z1) = k("max6675"); prect(x0, y0, x1, y1, "#1b4fa0", "#0d2a59", 2)
+    (a0, b0, c0), (a1, b1, c1) = k("max6675_terminals"); prect(a0, b0, a1, b1, "#3fae49", "#1d5c23", 1.5)
+    s.text(px(140), py(121.5), "MAX6675, upright", 11.5, "bold", "middle", "#0d2a59")
+    y0 = 125.75; x0, x1, y1 = 94.25, 180.25, 132.9; prect(x0, y0, x1, y1, "#12233a", "#0a1322", 2); plabel(x0, y0, x1, y1, ["NM-CYD-C5 on the front panel"], 11.5, "#fff")
     for bx_, by_ in LID_SCREWS:
         s.circ(px(bx_), py(by_), 4.0 * K, "#dfe4ea", "#555", 1.5); s.circ(px(bx_), py(by_), 1.6 * K, "#fff", "#555", 1)
     for ax, ay in TIE_ANCHORS:   # on the floor; drawn over the wall-hung lid bosses above them
         prect(ax - 4.5, ay - 2.5, ax + 4.5, ay + 2.5, "#ffffff", "#1a8f3a", 1.5, rx=1)
 
+    # v13.5 add-on retainers
+    for a in ADDON[:3] + ADDON[5:]:
+        prect(*a, "#f7a34b", "#8a4b00", 1.5, op=0.9)
+    plabel(*ADDON[0], ["frame + bar, 2 screws"], 11, "#5a3000")
     # lid-mounted parts (dashed)
     (x0, y0, z0), (x1, y1, z1) = k("kp200_body"); prect(x0, y0, x1, y1, "#f1f1f1", "#555", 2, "7,4", 0.72); plabel(x0, 52, x1, 74, ["KP200 body", "hangs from the lid, z 35-80", "inlet wires run underneath"], 12)
     # v13.4: 5 V module on its floor cradle, under the KP200 (drawn over the dashed body)
     (x0, y0, z0), (x1, y1, z1) = k("psu_5v"); prect(x0, y0, x1, y1, "#2b2b2b", "#111", 2)
     plabel(x0, y0, x1, y1, ["5 V module", "IRM-05-5, z 6-31"], 11.5, "#fff")
     s.text(px(x1) + 4, py(y0) - 4, "pins", 10.5, "bold", "start", "#b22222")
+    for a in ADDON[3:5]:
+        prect(*a, "#f7a34b", "#8a4b00", 1.5, op=0.85)
+    s.text(px(118), py(75) + 1, "clamp, 2 screws", 11, "bold", "middle", "#5a3000")
     prect(*KP_FACE, "none", "#555", 1.5, "3,5")
     s.text(px(158.5), py(24), "KP200 faceplate", 10.5, "bold", "middle", "#555")
     s.text(px(158.5), py(26.6), "on top of the lid, 85 x 129", 10.5, anchor="middle", fill="#555")
@@ -718,8 +731,8 @@ def sheet_layout(path, ko):
     prect(x0, y0, x1, y1, "#4a90d9", "#b22222", 3, "8,4", 0.2)
     s.rect(px(x1) + 14, py(33.6), (x1 - x0) * K - 28, 9.6 * K, "#ffffff", "#b22222", 1.5, 5, op=0.95)
     plabel(x0, 33.6, x1, 43.2, ["DROK meter (in the lid)", "body 73.4 x 45, z 58.5-80", "face 76.5 x 48 on top, reads from the front"], 12, "#8a1010")
-    s.text(px(65), py(27.6), "Wagos + CT on the floor", 11.5, "bold", "middle", "#14592a")
-    s.text(px(65), py(30.3), "58 x 37, free to z 40", 10.5, anchor="middle", fill="#14592a")
+    s.text(px(65), py(27.6), "wire entries face the SSR", 11.5, "bold", "middle", "#14592a")
+    s.text(px(65), py(30.3), "rack: 3 x 415 stacked, 413 beside", 10.5, anchor="middle", fill="#14592a")
     for i in range(VENT["n"]):
         vy = VENT["yc"] - (VENT["n"] - 1) * VENT["gap"] / 2 + i * VENT["gap"] - VENT["w"] / 2
         prect(VENT["x0"], vy, VENT["x1"], vy + VENT["w"], "none", "#888", 1, "2,3", rx=1)
@@ -742,7 +755,7 @@ def sheet_layout(path, ko):
         s.raw(f'<polyline points="{d}" fill="none" stroke="{col}" stroke-width="3.5" stroke-dasharray="2,7" stroke-linecap="round"/>')
         s.circ(px(pts[-1][0]), py(pts[-1][1]), 5, col, col, 0)
 
-    run([(100, 40), (92, 30)], "#111")
+    run([(100, 40), (88, 32)], "#111")
     run([(166, 62), (158, 54), (100, 54), (88, 49), (12, 49)], "#111")
     run([(8, 45), (14, 39), (22, 33)], "#111")
     run([(80, 66), (86, 80), (97, 100), (97, 108), (112, 126)], BLUE)
@@ -759,52 +772,53 @@ def sheet_layout(path, ko):
         "  module → same slot → board's 5 V / GND pads ·",
         "  thermocouple → hole in the left side wall → MAX6675.",
         "Orange bars: ribs on the underside of the lid.",
-        "Green outlines on the floor: cable-tie anchors.",
+        "Orange blocks: v13.5 screwed retainers. Small green",
+        "  outlines on the floor: anchors for tying wires only.",
     ], 12, lh=18)
-    s.text(nx, 318, "Mounting, part by part", 16, "bold")
-    s.note(nx, 342, [
+    s.text(nx, 336, "Mounting, part by part", 16, "bold")
+    s.note(nx, 360, [
         "Heatsink + SSR",
-        "• Wire the SSR on the bench, then lower the pair into",
-        "  the 5 mm fence. Terminals 1 / 2 end up toward the",
-        "  oven socket, 3 / 4 toward the display pocket.",
-        "• An L-shaped rib under the lid stops 0.5 mm above",
-        "  the heatsink, so it cannot lift out of the fence.",
-        "",
-        "DROK meter",
-        "• Snaps into a 74.0 x 45.6 mm hole in the lid from",
-        "  above, long side left-to-right. Turn it so the digits",
-        "  are upright from the front. Fit the coupon first.",
-        "",
-        "KP200",
-        "• Two screws into the lid bosses, as before. Its body",
-        "  hangs over the inlet wiring; its faceplate reaches",
-        "  over the display pocket.",
-        "",
-        "Wagos and CT",
-        "• Loose on the floor between the oven socket and the",
-        "  inlet, held by cable ties through the two anchors.",
-        "  Clip the CT around the SSR 2 → socket hot wire only.",
+        "• Lower the wired pair into the fence. The frame stands",
+        "  in front, its two tabs in the front panel's intake slots.",
+        "  The bar goes over the front edge: 2 x M3x10.",
         "",
         "Shelly",
-        "• Drops into its pocket on the left side wall. The lid",
-        "  boss behind it is clear of its way in.",
+        "• Drops into its pocket, wires up. A retainer over each",
+        "  end: 2 x M3x10 into the bracket.",
         "",
         "5 V module (Mean Well IRM-05-5)",
-        "• Solder and sleeve its 4 leads first. It stands on its",
-        "  long side on two rails under the KP200, pins toward",
-        "  the inlet; a cable tie goes round it between the rails.",
+        "• Stands on its long side on two rails, pins toward the",
+        "  inlet. The clamp's tongues go down its front and back:",
+        "  2 x M3x10 into the post and the bracket.",
+        "",
+        "Wagos",
+        "• Each in its own bay of the rack, behind a lip. To take",
+        "  one out, lift its front edge over the lip and pull.",
+        "• Rack: 2 x M3x10 up through the floor.",
+        "",
+        "CT",
+        "• Around the SSR 2 → socket hot wire only. Its holder is",
+        "  still to be designed: it needs the CT's measured size.",
         "",
         "MAX6675",
-        "• On a 24 mm stand: tie through the pad's tunnel,",
-        "  terminals toward the left wall, header end free",
-        "  (DuPont plugs below or above). 25-32.5 x 16 mm.",
+        "• Upright on its adapter, facing the front: M3x6 through",
+        "  its hole. Adapter locked to the stand by one M3x10.",
+        "  With the front panel off, every screw faces you.",
+        "",
+        "DROK meter",
+        "• Snaps into a 74.0 x 45.6 mm hole in the lid from above,",
+        "  digits upright from the front. Fit the coupon first.",
+        "",
+        "KP200",
+        "• Two screws into the lid bosses. Its body hangs over",
+        "  the inlet wiring.",
         "",
         "Display",
-        "• Four standoffs on the back of the front panel,",
-        "  CN1 / P1 edge up, USB-C toward the left side wall.",
+        "• Four M3x6 on the back of the front panel, CN1 / P1",
+        "  edge up, USB-C toward the left side wall.",
     ], 12.5, lh=19)
-    for row in (0, 7, 12, 17, 22, 26, 31, 36):
-        s.rect(nx - 10, 342 + row * 19 - 14, 5, 19, "#b22222", "#b22222", 0, 1)
+    for row in (0, 5, 9, 14, 19, 23, 28, 32, 36):
+        s.rect(nx - 10, 360 + row * 19 - 14, 5, 19, "#b22222", "#b22222", 0, 1)
 
     # ---------------------------------------------------------------- sections
     Ks = 5.3
@@ -851,9 +865,11 @@ def sheet_layout(path, ko):
     for i in range(VENT["n"]):
         vy = VENT["yc"] - (VENT["n"] - 1) * VENT["gap"] / 2 + i * VENT["gap"] - VENT["w"] / 2
         s.rect(qy(vy), qz(BOX_H + 0.2), VENT["w"] * Ks, 3.4 * Ks, "#ffffff", "#ffffff", 0, 0)
-    (a0, b0, c0), (a1, b1, c1) = k("junction_zone"); qrect(b0, c0, b1, c1, "#e9f7ee", "#1a8f3a", 1.5, "6,4")
-    s.text(qy((b0 + b1) / 2), qz(27), "Wagos + CT", 12, "bold", "middle", "#14592a"); s.text(qy((b0 + b1) / 2), qz(22.5), "loose, cable-tied", 11, anchor="middle", fill="#14592a")
-    qrect(17.5, 3, 22.5, 8, "#ffffff", "#1a8f3a", 1.5)
+    (a0, b0, c0), (a1, b1, c1) = k("wago_wires"); qrect(b0, c0, b1, c1, "#e9f7ee", "#1a8f3a", 1.5, "6,4"); s.text(qy((b0 + b1) / 2), qz(27), "wires", 11, anchor="middle", fill="#14592a")
+    qrect(3.4, 3, 25.6, 44, "#f7a34b", "#8a4b00", 1.5)
+    for n in (1, 2, 3):
+        (a0, b0, c0), (a1, b1, c1) = k(f"wago_415_{n}"); qrect(b0, c0, b1, c1, "#efe3b0", "#7a5c00", 1); s.text(qy((b0 + b1) / 2), qz((c0 + c1) / 2) + 4, "Wago", 11, "bold", "middle")
+    qrect(127.8, 3, 136.7, 53.5, "#f7a34b", "#8a4b00", 1.2); qrect(119, 54, 136.7, 57.6, "#f7a34b", "#8a4b00", 1.2); qrect(136.7, 24.7, 139.5, 29.7, "#f7a34b", "#8a4b00", 1)
     (a0, b0, c0), (a1, b1, c1) = k("ssr_wiring_zone"); qrect(b0, c0, b1, c1, "#fff4d6", "#c79a1e", 1, "5,4"); s.text(qy((b0 + b1) / 2), qz(30), "SSR", 11, "bold", "middle", "#7a5c00"); s.text(qy((b0 + b1) / 2), qz(26), "screws", 11, "bold", "middle", "#7a5c00")
     (a0, b0, c0), (a1, b1, c1) = k("ssr"); qrect(b0, c0, b1, c1, "#f2f2f2", "#222", 2); s.text(qy((b0 + b1) / 2), qz(28), "SSR", 13, "bold", "middle")
     (a0, b0, c0), (a1, b1, c1) = k("heatsink"); qrect(b0, c0, b1, c1, "url(#fins)", "#6f7780", 2); s.text(qy((b0 + b1) / 2), qz(28), "Heatsink", 13, "bold", "middle")
@@ -866,7 +882,7 @@ def sheet_layout(path, ko):
     qrect(HOLD["y0"], HOLD["z"], HOLD["y1"], SHELL_H, "#f5c16c", "#a86a00", 1.5)
     s.text(qy(86), qz(66), "hold-down rib", 11, "bold", fill="#7a4d00"); s.text(qy(86), qz(62), "0.5 above the heatsink", 10.5, fill="#7a4d00")
     s.text(qy(105), qz(BOX_H + 3.2), "vent slots", 11, anchor="middle", fill="#555")
-    s.text(qy(132), qz(42), "intake", 10.5, "bold", "middle", "#555", rot=-90)
+    s.text(qy(133), qz(38), "frame", 10.5, "bold", "middle", "#5a3000", rot=-90)
     hdim(127, FP_IN, 58, "10", True)
     vdim(70, 51, 58.53, "7.5", -1)
     vdim(118, 54, 80, "26 to the lid")
@@ -893,11 +909,13 @@ def sheet_layout(path, ko):
     s.text(qy(45), qz(BOX_H + 4.2), "KP200 faceplate, 129 long", 11, "bold", "middle", "#444")
     for rx0, rx1, ry0, ry1 in LID_RIBS:
         qrect(ry0, 72, ry1, SHELL_H, "#f5c16c", "#a86a00", 1.2)
-    (a0, b0, c0), (a1, b1, c1) = k("max6675"); qrect(STAND[1], 3, STAND[3], c0 + 2, "#cfd8e3", "#555", 1); qrect(b0, c0, b1, c0 + 8, "#1b4fa0", "#0d2a59", 1.5)
-    s.text(qy((b0 + b1) / 2), qz(c0 + 2.5), "MAX", 10.5, "bold", "middle", "#fff"); s.text(qy((b0 + b1) / 2), qz(14), "stand", 10, anchor="middle", fill="#555")
-    (a0, b0, c0), (a1, b1, c1) = k("crow_pcb"); qrect(b0, c0, b1 - 1.6, c1, "#31486b", "#0a1322", 1, "3,3", 0.45); qrect(b1 - 1.6, c0, b1, c1, "#12233a", "#0a1322", 1.5)
+    qrect(STAND[1], 3, STAND[3], 27, "#cfd8e3", "#555", 1); qrect(106.3, 29.3, 128.7, 32.8, "#f7a34b", "#8a4b00", 1); qrect(106.3, 32.8, 109.3, 50.6, "#f7a34b", "#8a4b00", 1); qrect(125.5, 22.7, 128.7, 29.3, "#f7a34b", "#8a4b00", 1)
+    (a0, b0, c0), (a1, b1, c1) = k("max6675"); qrect(b0, c0, b0 + 1.6, c1, "#1b4fa0", "#0d2a59", 1.2)
+    (a0, b0, c0), (a1, b1, c1) = k("max6675_terminals"); qrect(b0, c0, b1, c1, "#3fae49", "#1d5c23", 1.2)
+    s.text(qy(118.5), qz(40), "MAX", 10.5, "bold", "middle", "#fff"); s.text(qy(116), qz(14), "stand", 10, anchor="middle", fill="#555")
+    b0, b1, c0, c1 = 125.75, 132.9, 17, 67; qrect(b0, c0, b1 - 1.6, c1, "#31486b", "#0a1322", 1, "3,3", 0.45); qrect(b1 - 1.6, c0, b1, c1, "#12233a", "#0a1322", 1.5)
     (a0, b0, c0), (a1, b1, c1) = k("crow_lcm"); qrect(b0, c0, b1, c1, "#8fb8e8", "#0a1322", 1)
-    s.text(qy(113), qz(44), "display", 11, "bold", "middle", BLUE); s.text(qy(113), qz(40), "pocket", 11, "bold", "middle", BLUE); s.text(qy(113), qz(36), "3.3 / 5 V", 10.5, anchor="middle", fill=BLUE)
+    s.text(qy(128), qz(74), "pocket", 10.5, "bold", "middle", BLUE)
     (a0, b0, c0), (a1, b1, c1) = k("psu_5v"); qrect(b0, c0, b1, c1, "#2b2b2b", "#111", 1.5); qrect(b0 + 1.5, 3, b0 + 19.5, c0, "#aeb7c1", "#555", 1)
     s.text(qy((b0 + b1) / 2), qz(20), "5 V", 11, "bold", "middle", "#fff"); s.text(qy((b0 + b1) / 2), qz(16), "module", 10.5, anchor="middle", fill="#fff")
     s.text(qy(68), qz(29), "mains bay:", 11.5, "bold", "middle", "#b22222"); s.text(qy(68), qz(25), "wiring space", 11, anchor="middle", fill="#b22222")
@@ -946,8 +964,8 @@ def sheet_layout(path, ko):
         "  with a component, no straight probe path through any slot",
         "  to a live terminal.",
         "• Inlet, socket, KP200 and meter coupons from v12 still hold;",
-        "  the display coupon is new in v13.3 (NM-CYD-C5). v13.4 changes",
-        "  only the bottom (5 V module cradle).",
+        "  the display coupon is new in v13.3 (NM-CYD-C5). v13.5 adds",
+        "  the eight add-on retainers; lid and panel unchanged.",
     ], 12.5, lh=19.5)
     for xx in (cx1, cx2):
         s.rect(xx - 10, by0 - 15, 5, 20, "#b22222", "#b22222", 0, 1)
@@ -963,7 +981,7 @@ def read_keepouts(scad_log_lines):
     return ko
 
 
-# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.4.
+# Keep-out boxes echoed by the SCAD model (openscad -o x.echo ...; grep "KO|"), v13.5.
 # The crow_* names are kept from v13.2; since v13.3 they are the NM-CYD-C5.
 KEEPOUTS = """KO|heatsink|7|77.6|3|87|127|54
 KO|ssr|16|54.1|6|78|77.6|51
@@ -974,16 +992,28 @@ KO|inlet|96|3|5.25|144|51|32.75
 KO|oven_socket|2.5|7.5|8.5|35|34.5|35.5
 KO|shelly|164.4|58.6|3|180.4|100.6|40
 KO|psu_5v|108|80|6|153.7|101.5|31.4
-KO|psu_5v_leads|108|62|6|153.7|80|31.4
+KO|psu_5v_leads_dc|108|62|6|120|80|31.4
+KO|psu_5v_leads_ac|141.7|62|6|153.7|80|31.4
 KO|kp200_body|107|31.25|35|152|101.75|80
-KO|junction_zone|36|3|8.1|94|40.1|40
+KO|wago_415_1|38.4|5.1|11.05|68.4|23.7|19.45
+KO|wago_415_2|38.4|5.1|22.05|68.4|23.7|30.45
+KO|wago_415_3|38.4|5.1|33.05|68.4|23.7|41.45
+KO|wago_413|70.6|5.1|11.05|89.4|23.7|19.45
+KO|wago_wires|36|25.7|8.1|94|40.1|44
+KO|ct_space|70.4|3.4|22.1|94|25.6|44
 KO|crow_lcm|101.75|132.9|17|172.75|136.4|67
-KO|crow_pcb|94.25|125.75|17|180.25|132.9|67
+KO|crow_pcb|94.25|125.75|17|144|132.9|67
+KO|crow_pcb_2|162|125.75|17|180.25|132.9|67
+KO|crow_pcb_3|144|126.6|17|162|132.9|22.4
+KO|crow_pcb_4|144|125.75|33.2|162|132.9|67
+KO|crow_pcb_window|144|129.5|22.4|162|132.9|33.2
 KO|crow_cable_zone|103.49|125.75|67|130.27|132.9|80
 KO|crow_spk_plug|146.8|125.75|10|156.41|131.3|17
 KO|usb_plug|180.25|126.87|47.77|209|133.37|60.17
-KO|max6675|133.5|107.9|27.05|166|123.9|50.6
-KO|max6675_plugs_below|133.5|107.9|5|146|123.9|27
+KO|max6675|128|111.32|33.4|160|115.4|48.4
+KO|max6675_terminals|148.5|115.4|33.4|160|124.3|48.4
+KO|max6675_plugs|101|111.3|34.3|127.4|120.3|47.5
+KO|max6675_lugs|161.4|112.9|33.4|180|124.3|48.4
 KO|drok_meter|9.315|15.5|58.53|82.685|60.5|80
 KO|drok_terminals|9.315|15.5|51.53|82.685|60.5|58.53""".splitlines()
 

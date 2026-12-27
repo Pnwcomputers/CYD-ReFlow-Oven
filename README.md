@@ -8,7 +8,7 @@ This is a custom-built, cost-conscious reflow toaster oven controller for solder
 
 The controller is housed in a standalone, 3D-printed bench enclosure next to the toaster oven. The touchscreen sits in **landscape on the front panel** (the long side). A panel meter in the lid shows what the oven is drawing.
 
-**Current version: v13.3** (compact enclosure, wiring sheets and firmware all in this repo).
+**Current version: v13.5** (compact enclosure, wiring sheets and firmware all in this repo). Not yet assembled or run as a complete unit.
 
 | If you want to… | Go to |
 | :--- | :--- |
@@ -38,7 +38,7 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 | **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. Compiles with the real ESP32-C5 toolchain (no warnings). The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, each of the three boards) |
 | **Shelly supervisor script** | 🟡 Written and PC-tested, not yet installed | `firmware/shelly/reflow_supervisor.js`: max on-time, over-temperature, power-while-idle, and a 5-minute lockout after any trip |
 | **Metering** | 🟡 Designed in | DROK AC multimeter ([B0B3WVG2V9](https://www.amazon.com/dp/B0B3WVG2V9)) snaps into the lid; its split-core CT goes on the oven hot wire |
-| **Enclosure** | 🟡 v13.2 modelled and checked, print pending | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test and probe-ray test (see [Slicer Configurations](#slicer-configurations)) |
+| **Enclosure** | 🟡 v13.5 modelled, checked in CAD only | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test, retention test and probe-ray test (see [Slicer Configurations](#slicer-configurations)). **Open:** the meter's CT has no mount yet |
 | **Wiring documentation** | ✅ Done | Three illustrated sheets with tagged wires and wire lists |
 
 **Carried forward from the CYD era (validated on the CYD):** resistive touch UI, MAX6675 reading with a live graph, SSR switching at 3.3 V drive.
@@ -78,8 +78,8 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 | **Internal AC wire** | 14 AWG stranded UL 1015 (600 V, 105 °C), black / white / green, ~1 m each | Plus a 14 AWG ring terminal for the heatsink ground bond |
 | **Sleeving** | 600 V heat-shrink over the SSR control cable, small heat-shrink for unused DuPont ends | The control cable runs a short way through the mains bay |
 | **Screw holes** | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic: M3 2.7 mm, KP200 2.8 mm. Snug by hand; refit a screw by turning it backwards into its old thread first |
-| **Screws** | 8 × M3 × 10 countersunk (lid), 6 × M3 × 10 countersunk (front panel), 4 × M3 × 6 pan head (display), 2 × #6-32 × 1/2" or M3 × 12 pan head (KP200) | Thread engagement: lid ~7 mm, panel 7 mm, display 4.4 mm, KP200 10 mm. M3 × 8 also works for the lid and panel (5 mm). KP200: **not** longer than 5/8" (16 mm): a longer front screw hits the display pocket's sloped wall |
-| **Cable ties** | 7, about 2.5 mm wide | One holds the MAX6675 on its stand, one the thermocouple lead at its anchor; the rest tie the Wagos, the CT and the wiring to the three mains-floor anchors |
+| **Screws** | 26 × M3 × 10 countersunk (8 lid, 6 front panel, 12 retainers), 5 × M3 × 6 pan head (4 display, 1 MAX6675), 2 × #6-32 × 1/2" or M3 × 12 pan head (KP200) | Thread engagement: lid ~7 mm, panel 7 mm, display 4.4 mm, KP200 10 mm. M3 × 8 also works for the lid and panel (5 mm). KP200: **not** longer than 5/8" (16 mm): a longer front screw hits the display pocket's sloped wall |
+| **Cable ties** | 6, about 2.5 mm wide | For wires only, at the floor anchors. No component is held by one |
 | **Enclosure Material** | **ASA**, about 1 kg | Glass transition ~100 °C vs PETG ~81 °C; the heatsink stands on the printed floor. **Do not use PLA** |
 
 ---
@@ -89,9 +89,11 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 ```text
 CYD-ReFlow-Oven/
 ├── 3MF/
-│   ├── reflow-v13_4-bottom.3mf                     # print files (same parts as the STLs): v13.4 bottom,
+│   ├── reflow-v13_5-bottom.3mf                     # print files (same parts as the STLs): v13.5 bottom,
 │   ├── reflow-v13_3-front-panel.3mf                #   v13.3 front panel, v13.2 lid (unchanged since)
 │   ├── reflow-v13_2-lid.3mf
+│   ├── reflow-v13_5-addon-kit.3mf                  # v13.5 screwed retainers, 8 parts on one plate; also fit a v13.4 bottom
+│   ├── legacy-v13_4/                               # v13.4 bottom (v13.5 without the five floor holes)
 │   ├── reflow-v13_2-pilot-hole-coupon.3mf          # 5 pilot-hole sizes for direct-threaded M3 screws — print FIRST
 │   ├── reflow-v13_3-display-coupon.3mf             # NM-CYD-C5 display coupon with pilot holes — print FIRST
 │   ├── reflow-v12_0-coupons.3mf                    # Socket + inlet coupons (its CrowPanel coupon is superseded) — print FIRST
@@ -103,11 +105,13 @@ CYD-ReFlow-Oven/
 │   ├── legacy-v11_0/
 │   └── legacy-v10_3/
 ├── OpenSCAD/
-│   ├── reflow-enclosure-compact-v13_4-x1c.scad     # ✅ CURRENT master source of record
+│   ├── reflow-enclosure-compact-v13_5-x1c.scad     # ✅ CURRENT master source of record
 │   ├── legacy-v12_1/                               # v12.1 source (250 × 155 mm box, full-depth low-voltage bay)
 │   └── legacy-v11_0/                               # v11 source (230 mm box, CYD on the lid)
 ├── STL/
-│   ├── reflow-v13_4-bottom.stl                     # Bottom shell: floor, walls, display pocket, posts, lid bosses, 5 V module cradle
+│   ├── reflow-v13_5-bottom.stl                     # Bottom shell: floor, walls, display pocket, posts, lid bosses, 5 V module cradle
+│   ├── reflow-v13_5-addon-*.stl                    # The eight v13.5 retainers, one file each
+│   ├── legacy-v13_4/                               # v13.4 bottom
 │   ├── reflow-v13_3-front-panel.stl                # Front panel with display window, printed face down
 │   ├── reflow-v13_2-lid.stl                        # Lid: KP200 mount, DROK cutout, vents, ribs; pre-mirrored for printing
 │   ├── reflow-v13_2-pilot-hole-coupon.stl          # 5 bosses, pilot holes 2.5-2.9 mm
@@ -145,13 +149,17 @@ CYD-ReFlow-Oven/
 │   │   ├── reflow-wiring-low-voltage.*             #    Sheet 2: display, sensor, SSR drive, 5 V power, USB, Wi-Fi link, D1–D9
 │   │   ├── reflow-layout-clearances.*              #    Sheet 3: to-scale layout, clearances, service access
 │   │   └── reflow-wiring-all-sheets.pdf            #    All three, for printing
-│   ├── VERIFY-v13_4.txt                            # Output of tools/verify_enclosure.py for v13.4 (current)
+│   ├── VERIFY-v13_5.txt                            # Output of tools/verify_enclosure.py for v13.5 (current; fails on the CT mount)
+│   ├── drill-template-v13_5.pdf                    # 1:1 template: five floor holes for a bottom printed before v13.5
+│   ├── VERIFY-v13_4.txt                            # Same, for v13.4
 │   ├── VERIFY-v13_3.txt                            # Same, for v13.3
 │   ├── VERIFY-v13_1.txt                            # Same, for v13.1
 │   ├── VERIFY-v13_0.txt                            # Same, for v13.0
 │   └── DESIGN-REVIEW-2026-10.md                    # Design re-review (Oct 2026) + v11, v12 and v13 updates
 ├── tools/
-│   ├── verify_enclosure.py                         # Mesh health, supports, slicer-warning rule, interference, probe rays, real-board fit
+│   ├── verify_enclosure.py                         # Mesh health, supports, slicer-warning rule, interference, retention, probe rays, real-board fit
+│   ├── export_parts.py                             # Rendered STLs to print files (binary STL + 3MF)
+│   ├── make_drill_template.py                      # Draws the drilling template
 │   ├── step_parts.py                               # Splits a board STEP (v13.3: RockBase NM-CYD-C5) into per-solid STLs for the fit check
 │   ├── make_wiring_diagrams.py                     # Generates the three wiring / layout sheets (SVG)
 │   └── render_diagrams.js                          # SVG → PNG + PDF (Playwright)
@@ -170,7 +178,7 @@ CYD-ReFlow-Oven/
 >
 > 5. **Pilot-hole coupon** (`reflow-v13_2-pilot-hole-coupon`, v13.2): five bosses with 10 mm deep pilot holes of 2.5–2.9 mm (1–5 dimples). Drive an M3 screw into each. The parts use 2.7 mm for M3 and 2.8 mm for the KP200's screws; if 2.7 is clearly too tight or too loose on your printer, set `boss_pilot_dia` / `fp_pilot_dia` / `crow_pilot_dia` and re-export.
 >
-> Then print `reflow-v13_4-bottom`, `reflow-v13_3-front-panel` and `reflow-v13_2-lid`. The parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
+> Then print `reflow-v13_5-bottom`, `reflow-v13_3-front-panel`, `reflow-v13_2-lid` and `reflow-v13_5-addon-kit`. A v13.4 bottom you already have is fine: drill its five floor holes with [the template](docs/drill-template-v13_5.pdf). The big parts are 184 mm wide, which leaves 36 mm on each side of the 256 mm plate, so a normal brim fits.
 
 ---
 
@@ -242,7 +250,7 @@ The Shelly has **no ground terminal** — it is double-insulated. The SSR has **
 ### DROK panel meter
 
 * **Voltage leads:** two thin wires from the hot and neutral Wagos to the meter's 50–300 V input. They carry almost no current but sit behind the 15 A fuse, so use 600 V rated wire and keep them short.
-* **CT clamp:** open it and close it around the SSR `T2` → socket-hot wire **only**. Around hot and neutral together it reads zero. It lies on the floor between the oven socket and the inlet with the Wagos (a 58 × 37 mm zone, free to 37 mm above the floor, with two cable-tie anchors); tie it down so it cannot wander toward the SSR's terminals.
+* **CT clamp:** open it and close it around the SSR `T2` → socket-hot wire **only**. Around hot and neutral together it reads zero. Its holder is not designed yet (size unknown); it must not lie loose near the SSR's terminals.
 * **What it shows:** line voltage whenever the rocker is on, and the oven's own draw: about 9.6 A / 1150 W while the SSR is on, pulsing during a run. If the watts read wrong or negative, turn the clamp around.
 * **Terminals:** the drawings show the rear terminals generically. Use the labels printed on the back of your meter for which two screws are the voltage input and which two take the CT.
 * **Service slack:** leave about 150 mm of slack on the meter's leads (and the KP200's), so the lid can be laid on its back beside the box while still wired.
@@ -435,16 +443,17 @@ v12 gave the display a full-depth bay of its own, 89 mm wide, for a board stack 
 * **DROK meter.** In the lid at the right rear, long side left-to-right, so the digits read from the front. Same 74.0 × 45.6 mm snap-in cutout. It sits 7.5 mm above the SSR and 26.8 mm from the vent slots.
 * **Under the lid.** An L-shaped rib stops 0.5 mm above the heatsink, so the heatsink cannot lift out of its 5 mm fence; the same rib screens the meter's terminals and the KP200 from anything pushed through the vent slots. Two 8 mm ribs, behind and in front of the KP200, stiffen the lid against plug-in and pull-out forces. A bead along the front edge sits in a chamfer on the front panel's top edge and keeps the panel from bowing out.
 * **Lid screws.** 8 (was 9), in bosses that hang from the walls on 45° undersides and in the two front posts. None stands on the floor and none is hidden under the KP200 faceplate.
-* **MAX6675.** (v13.2) A stand on the pocket floor: one 10 mm pad with side lips under the board's middle, 24 mm high, with a tunnel for the cable tie. The board's screw-terminal end points at the left side wall and its header end hangs free, so the DuPont plugs fit under the board (pre-soldered modules usually have the pins pointing down) or on top. It takes boards 25 to 32.5 mm long and up to 16 mm wide. (v13.0's low two-pad saddle put a pins-down header onto a pad 4 mm above the floor.)
-* **Wiring aids.** Three cable-tie anchors on the mains floor: two in the Wago zone, one in the channel between the heatsink and the KP200. A fourth (v13.1) sits on the display-pocket floor in line with the thermocouple hole: tie the thermocouple lead to it so a tug from outside lands on the anchor, not on the MAX6675's screw terminals.
+* **MAX6675.** (v13.5) The board stands upright on an adapter that drops over the 24 mm stand, parts facing the front, with one M3 × 6 through its own centre hole and side lips against rotation. One M3 × 10 locks the adapter to the stand. Terminals point at the left side wall, plugs at the other end.
+* **Retainers.** (v13.5) A frame and bar in the intake gap hold the heatsink; a bracket beside the Shelly carries its two retainers and one end of the 5 V module's clamp; a rack holds each Wago in a lipped bay. The frame covers about 2 of the 11 intake slots, so the thermal run has to confirm the airflow is still enough.
+* **Wiring aids.** Cable-tie anchors on the mains floor and, in line with the thermocouple hole, on the display-pocket floor. They are for wires only: a tug on the thermocouple lead lands on the anchor, not on the MAX6675's screw terminals.
 
 ### Assembly order
 Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
 1. No inserts: every screw threads into a pilot hole. Pierce the four thin skins in the lid's KP200 holes.
 2. Plug the two 1.25 mm cables into CN1 and P1, then screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall.
-3. Bench-wire the SSR (see SSR wiring), set the heatsink in its fence, fit the Shelly, inlet and socket. Cable-tie the MAX6675 to its stand: tie through the tunnel in the pad, board on the pad with its screw terminals toward the left side wall, then close the tie over the board's middle. Snap the DROK meter into the lid.
-4. AC wiring per sheet 1, including the CT clamp on the SSR `T2` → socket-hot wire and the meter's leads. Tie the Wagos and the CT to the floor anchors.
+3. Screw the bracket, post and Wago rack to the floor. Bench-wire the SSR (see SSR wiring), set the heatsink in its fence and screw its bar down, fit the Shelly and its retainers, the 5 V module and its clamp, the inlet and the socket. Screw the MAX6675 adapter to its stand and the board to the adapter. Snap the DROK meter into the lid.
+4. AC wiring per sheet 1, including the CT clamp on the SSR `T2` → socket-hot wire and the meter's leads. Each Wago goes in its own bay of the rack.
 5. Thread the P1 cable's two bare ends (pins 3 and 4) through the slot in the pocket wall: pin 3 (IO26) to `T3`, pin 4 (GND) to `T4`. The CN1 cable and P1 pin 1 go to the MAX6675 on its stand; P1 pin 2 is capped.
 6. Fit the front panel (6 × M3 × 10 countersunk).
 7. Fit the lid. Its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink and its front rib into the top of the display pocket. Check that the meter's leads fold down behind the SSR and nothing is pinched. Plug the USB-C cable in through the side wall.
@@ -466,12 +475,14 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * **v12.1:** DROK AC multimeter (face 76.5 × 48, body 73.4 × 45 × 21.5 mm, measured) snaps into a 45.6 × 74.0 mm cutout in the lid over the AC bay, above the inlet, long axis front-to-back. **Only the lid changed**; the bottom shell and front panel are the v12.0 parts. New `drok_meter_coupon` part, new keepouts for the meter body and its terminal zone, and asserts that keep it clear of the divider, the lid screw, the vent slots, the inlet and the SSR. The lid was re-exported in 2026-11 with one-layer skins over the four KP200 holes, after Bambu Studio warned about them (see Slicer Configurations).
 * **v13.0:** Compact layout, **184 × 140 × 83 mm** (was 250 × 155 × 83), same parts and wire list. The full-depth low-voltage bay became a display pocket behind the front panel with the KP200 above it; the inlet moved 12 mm down; the DROK meter turned crosswise so it reads from the front; the lid bosses hang from the walls; new lid ribs, front-panel bead, MAX6675 saddle and cable-tie anchors. All three big parts are new; the five coupons are unchanged. Printed volume drops from about 450 to 320 cm³. Details: *How the compact layout works* above.
 * **v13.1 (2026-12 pre-print review):** One change, bottom shell only: a cable-tie anchor on the display-pocket floor in line with the thermocouple hole, as the lead's strain relief.
-* **v13.4 (Current, 2026-12-19):** The display is now powered inside the box. Up to v13.3 a USB adapter in the KP200 fed it through a cable that left the box and came back in through the side wall. A sealed Mean Well IRM-05-5 (5 V, 1 A, UL-listed, 46 × 25 × 22 mm) now stands on a printed cradle on the mains floor under the KP200, fed from the HOT Wago and a new 3-port NEUTRAL 2 Wago, and its 5 V pair runs through the SSR control slot to the board's 5 V / GND pads (S3 / S1); the board's USB-C ports and P5 face the side wall, so no plug fits from inside. The USB-C slot stays, for flashing only. Only the bottom shell changes (cradle: two 3 mm rails and two end stops, +1.6 cm³). Verification: [docs/VERIFY-v13_4.txt](docs/VERIFY-v13_4.txt), with the module and its leads added as live keep-outs.
+* **v13.5 (Current, 2026-12-27):** Screwed mounts. v13.4 and earlier held the MAX6675 and the 5 V module with cable ties, only tied the Wagos down, and left the Shelly and the heatsink loose with the lid off. Eight add-on parts now hold all of them, and they fit an already printed v13.4 bottom after drilling five floor holes. The checking script now fails if any part is held by a tie, by the lid or by nothing; it still fails on the CT, whose size is unknown. Probe installation added to the build guide.
+* **v13.4 (2026-12-19):** The display is now powered inside the box. Up to v13.3 a USB adapter in the KP200 fed it through a cable that left the box and came back in through the side wall. A sealed Mean Well IRM-05-5 (5 V, 1 A, UL-listed, 46 × 25 × 22 mm) now stands on a printed cradle on the mains floor under the KP200, fed from the HOT Wago and a new 3-port NEUTRAL 2 Wago, and its 5 V pair runs through the SSR control slot to the board's 5 V / GND pads (S3 / S1); the board's USB-C ports and P5 face the side wall, so no plug fits from inside. The USB-C slot stays, for flashing only. Only the bottom shell changes (cradle: two 3 mm rails and two end stops, +1.6 cm³). Verification: [docs/VERIFY-v13_4.txt](docs/VERIFY-v13_4.txt), with the module and its leads added as live keep-outs.
 * **v13.3 (2026-12 first print):** The "NerdMiner 2.8" boards arrived as RockBase NM-CYD-C5 (ESP32-C5), not Elecrow CrowPanels, and the first printed front panel's standoffs missed the board's holes (78 × 42 mm apart; the panel had 78.7 × 47). Display mount redrawn from RockBase's STEP model and case: standoffs on the 78 × 42 pattern, trimmed flat on the screen side to clear the LCD module; window 62 × 44.2 from RockBase's case; the board's connector edge (CN1, P1, microSD) now faces up, so the cable zone moved above the board; the USB-C slot moved to the board's USB-UART port, 20 mm higher in the same side wall. Front panel, bottom shell and display coupon change; the lid does not. Verification as for v13.2, with check 5 now run against RockBase's STEP (268 solids, no intersection): [docs/VERIFY-v13_3.txt](docs/VERIFY-v13_3.txt).
 * **v13.2 (2026-12 pre-print audit):** (1) The MAX6675 saddle is replaced by a raised stand: on the old 4 mm saddle a pre-soldered module with its header pins pointing down would not sit, and its DuPont plugs had nowhere to go. (2) No heat-set inserts anywhere: every screw threads straight into a pilot hole (M3: 2.7 mm, lid holes 10 deep, front-panel holes 8 deep, display standoffs 5.5 deep; KP200: 2.8 mm through the lid and boss). Screws are M3 × 10 countersunk for the lid and front panel, M3 × 6 pan head for the display, #6-32 × 1/2" for the KP200 (not longer than 5/8"). A pilot-hole coupon checks the hole size. The bottom, lid, front panel and CrowPanel coupon all change. The audit also ran the Elecrow STEP check on the v13 layout for the first time (pass).
 
 ### Slicer Configurations
 * **Orientation:** All STL assets are pre-oriented for printing. No supports are required. The front panel and the lid print **outer face down**; the lid is already mirrored, so don't mirror it in the slicer. In the lid, the four KP200 holes are closed by a one-layer (0.2 mm) skin inside the two ear recesses: push a small screwdriver through each before fitting the KP200.
+* **v13.5 check run** (`tools/verify_enclosure.py`, output in [docs/VERIFY-v13_5.txt](docs/VERIFY-v13_5.txt)): every section passes except retention, which fails on the CT alone. CAD only: no v13.5 part has been sliced or printed.
 * **v13.2 verification** (fresh OpenSCAD renders, `tools/verify_enclosure.py`; full output in [docs/VERIFY-v13_2.txt](docs/VERIFY-v13_2.txt); earlier runs in docs/VERIFY-v13_1.txt and VERIFY-v13_0.txt):
   * All ten parts, including the coupons, are watertight with consistent winding and fit the 256 × 256 mm bed.
   * The downward-surface scan finds only bridges (48 mm inlet top edge, 24.75 mm socket edge, the 5 mm tie tunnel in the MAX6675 stand, 9 mm USB slot, 12 mm foot-recess ceilings at 0.8 mm, 5 mm cable-tie tunnels, and on the lid the two 22 × 15.5 mm roofs of the KP200 ear recesses, 1.2 mm above the bed), small round holes (screw pilot holes, thermocouple hole, control slot), and surfaces at 45° or steeper (the leaning part of the pocket wall, the undersides of the wall-hung bosses, lead-in chamfers, the front panel's window chamfer and countersinks).
@@ -514,9 +525,9 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [ ] Print the DROK meter coupon; note which cell fits; re-export the lid if it isn't the middle 3.0 mm cell.
 * [ ] Slice the three parts in Bambu Studio and confirm there is no support warning.
 * [ ] Print the pilot-hole coupon and the v13.3 display coupon (NM-CYD-C5).
-* [ ] Print the v13.4 bottom, the v13.3 front panel and the v13.2 lid in ASA.
+* [ ] Print the v13.5 add-on kit and drill the v13.4 bottom (or print the v13.5 bottom), with the v13.3 front panel and the v13.2 lid, in ASA.
 * [ ] Fit the Mean Well IRM-05-5 and solder its 5 V pair to the board's S3 / S1 pads.
-* [ ] Check the MAX6675 module (25–32.5 × ≤ 16 mm) and the meter's CT against the Wago zone (58 × 37 × 37 mm).
+* [ ] Measure the meter's CT and design its holder; check the MAX6675 board against its adapter.
 
 **Bench (USB power only, no mains):**
 * [ ] NM-CYD-C5 bench checks (build guide section 3): colour bars and orientation, SSR drive voltage, SSR off through reset, thermocouple reading.
@@ -527,11 +538,11 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [ ] Check there is a third 5-port Wago (221-415) for the hot junction.
 * [ ] Wire SSR `T2` through the CT clamp to the oven socket hot (narrow slot); neutral and ground via Wagos; meter leads.
 * [ ] Confirm the inlet fuse body is ceramic, and record the rating molded on the FILSHU module.
-* [ ] Finalize oven chassis entry point for the K-type thermocouple probe.
+* [ ] Open the oven and choose the probe's hole ([build guide, section 5](docs/BUILD-GUIDE.md#5-probe-in-the-oven)).
 
 **First power and tuning:**
 * [ ] Configure the Shelly (table above) and install the supervisor script.
-* [ ] Lamp-load test from the build guide, section 5, then with the firmware and `SHELLY_REQUIRED true`. This is the first time the firmware talks to the real Shelly: confirm the serial log shows `# SSR off, Shelly reads 0.0 W` (or close to it) and no `Shelly status not understood` line.
+* [ ] Lamp-load test from the build guide, section 6, then with the firmware and `SHELLY_REQUIRED true`. This is the first time the firmware talks to the real Shelly: confirm the serial log shows `# SSR off, Shelly reads 0.0 W` (or close to it) and no `Shelly status not understood` line.
 * [ ] Dummy-load thermal run: log the Shelly's own temperature (`temperature.tC`) during 10 min at 100 % and 30 min at 50 % with the lid closed. The SSR can dissipate up to 15.4 W (9.6 A × 1.6 V max drop); the Shelly is rated to 40 °C ambient.
 * [ ] First oven run empty, on the low-temp or bake profile; then tune the PID from the CSV log.
 
@@ -553,7 +564,7 @@ Do not connect the device to wall power until every item below is explicitly che
 - [ ] **SSR Drive:** `T3` on P1 pin 3 (IO26), `T4` on P1 pin 4 (GND). SSR LED stays off through power-up, RESET and flashing.
 - [ ] **Ground Path Bonding:** Confirm solid earth ground continuity from the inlet ground pin to the KP200, the SSR heatsink, and the oven socket ground.
 - [ ] **Isolation Separation:** Low-voltage lines leave the display pocket only through the control slot and are sleeved in 600 V heat-shrink from there to the SSR.
-- [ ] **Panel Meter:** The CT clamp is around the oven hot wire only and tied to it; the meter's voltage leads are 600 V rated, fully under their screws, and routed clear of the heatsink and vent slots. Nothing is pinched under the lid.
+- [ ] **Panel Meter:** The CT clamp is around the oven hot wire only and fixed in its holder; the meter's voltage leads are 600 V rated, fully under their screws, and routed clear of the heatsink and vent slots. Nothing is pinched under the lid.
 - [ ] **Touch Protection:** No exposed live AC terminals or loose strands. `T1` and `T2` are live whenever the Shelly relay is closed; every strand must be under its clamp plate.
 - [ ] **Thermal Clearance:** Front intake slots and lid outlet slots unblocked.
 - [ ] **Logic Verification:** Test the complete firmware logic path with the AC lines disconnected.
