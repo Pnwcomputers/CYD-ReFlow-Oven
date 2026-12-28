@@ -1,6 +1,6 @@
 # Usage:
-#   S=OpenSCAD/reflow-enclosure-compact-v13_5-x1c.scad
-#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon max_adapter heatsink_frame heatsink_bar side_bracket shelly_tabs psu_post psu_clamp wago_rack retainers; do
+#   S=OpenSCAD/reflow-enclosure-compact-v14_0-x1c.scad
+#   for p in bottom lid front_panel display_test_coupon oven_socket_coupon iec_test_coupon kp200_test_coupon iec_trim_plate drok_meter_coupon pilot_hole_coupon heatsink_bar side_clamp wago_bar ct_jaw ct_bar lead_clamp retainers; do
 #     openscad -o OUT/$p.stl -D "part=\"$p\"" $S > OUT/$p.log 2>&1; done
 #   grep -h "KO|" OUT/bottom.log | sed "s/ECHO: //" > OUT/keepouts.txt
 #   python3 tools/verify_enclosure.py OUT $S [CROW_STEP_PARTS_DIR]
@@ -39,9 +39,8 @@ D = sys.argv[1]
 SRC = open(sys.argv[2]).read()
 STEP_DIR = sys.argv[3] if len(sys.argv) > 3 else None
 
-# v13.5 add-on retainers (print files), and the same parts installed in one mesh
-ADDONS = ["max_adapter", "heatsink_frame", "heatsink_bar", "side_bracket", "shelly_tabs",
-          "psu_post", "psu_clamp", "wago_rack"]
+# The six loose clamps (print files), and the same parts installed in one mesh
+ADDONS = ["heatsink_bar", "side_clamp", "wago_bar", "ct_jaw", "ct_bar", "lead_clamp"]
 
 log = open(f"{D}/bottom.log").read()
 m = re.search(r"Box: ([\d.]+) x ([\d.]+) x ([\d.]+) mm; shell ([\d.]+)", log)
@@ -242,20 +241,20 @@ print("\n== 3b. Retention: what holds each part, with the lid OFF ==")
 # 3 mm in all six directions, and something printed or screwed must stop it.
 RETENTION = {
     "display board":  ("screw", "4 x M3x6 into the front panel's standoffs", None),
-    "heatsink":       ("screw", "2 x M3x10: bar onto the frame, frame tabbed into the front panel", "heatsink"),
+    "heatsink":       ("screw", "bar over its front edge, 2 x M3x10 into the front posts", "heatsink"),
     "SSR":            ("screw", "its own screws into the heatsink", None),
     "KP200":          ("screw", "2 screws into the lid's bosses", None),
-    "Shelly":         ("screw", "2 x M3x10: end retainers onto the side bracket", "shelly"),
+    "Shelly":         ("screw", "side clamp, 1 x M3x10", "shelly"),
     "DROK meter":     ("clip", "its own snap clips in the lid cutout", None),
     "inlet":          ("clip", "its own snap clips in the rear wall", None),
     "oven socket":    ("clip", "its own snap clips in the side wall", None),
-    "5 V module":     ("screw", "2 x M3x10: clamp onto the post and the side bracket", "psu_5v"),
-    "MAX6675":        ("screw", "M3x6 through its hole into the adapter; adapter locked by M3x10", "max6675"),
-    "Wago 415 (1)":   ("captive", "rack bay with a front lip; rack 2 x M3x10 from below", "wago_415_1"),
-    "Wago 415 (2)":   ("captive", "rack bay with a front lip", "wago_415_2"),
-    "Wago 415 (3)":   ("captive", "rack bay with a front lip", "wago_415_3"),
-    "Wago 413":       ("captive", "rack bay with a front lip", "wago_413"),
-    "meter CT":       ("loose", "OPEN: needs its measured size", None),
+    "5 V module":     ("screw", "side clamp, the same M3x10", "psu_5v"),
+    "MAX6675":        ("screw", "M3x6 through its hole into the pedestal", "max6675"),
+    "Wago 415 (1)":   ("screw", "bay + bar, 1 x M3x10 for all four", "wago_415_1"),
+    "Wago 415 (2)":   ("screw", "bay + bar", "wago_415_2"),
+    "Wago 415 (3)":   ("screw", "bay + bar", "wago_415_3"),
+    "Wago 413":       ("screw", "bay + bar", "wago_413"),
+    "meter CT":       ("screw", "bar through its window, 2 x M3x16; jaw 1 x M3x10", "ct"),
 }
 held = trimesh.boolean.union([shell, panel, solids["retainers"]])
 bx0, bx1 = ko["max6675"]                     # its board has a hole with a screw through it
@@ -272,16 +271,19 @@ def rod(d, y0, y1):
 board = trimesh.boolean.difference([box(bx0, [bx1[0], bx0[1] + 1.6, bx1[2]]), rod(3.2, bx0[1] - 1, bx0[1] + 3)])
 screw = trimesh.boolean.union([rod(2.9, bx0[1] - 4, bx0[1] + 1.7), rod(5.5, bx0[1] + 1.65, bx0[1] + 3.6)])
 held = trimesh.boolean.union([held, screw])
+# The CT as one body: its keepouts leave the window open, which is where the bar sits
+ct_parts = [ko[k] for k in ("ct_lower", "ct_side_r", "ct_side_f", "ct_cap")]
+ct_body = trimesh.boolean.union([box(np.array(lo) - 0.03, np.array(hi) + 0.03) for lo, hi in ct_parts])
+ct_move = trimesh.boolean.union([box(np.array(lo) - [0, 0, 0.0], np.array(hi) + [0, 0, 0.03]) for lo, hi in ct_parts])   # clear of its seat by 0.02
 fail3b = []
 for name, (how, what, key) in RETENTION.items():
     bad = how not in ("screw", "clip", "captive")
     note = ""
     if key:
-        lo, hi = np.array(ko[key][0]), np.array(ko[key][1])
         free = []
         for ax, sg in itertools.product(range(3), (-1, 1)):
             d = np.zeros(3); d[ax] = 3.0 * sg
-            b = board.copy() if key == "max6675" else box(lo, hi)
+            b = board.copy() if key == "max6675" else ct_body.copy() if key == "ct" else box(*ko[key])
             b.apply_translation(d)
             if inter_vol(b, held) < 0.5:
                 free.append("-+"[sg > 0] + "XYZ"[ax])
@@ -290,12 +292,186 @@ for name, (how, what, key) in RETENTION.items():
     if bad:
         fail3b.append(name)
     print(f"{name:14s} {how:8s} {what}{note}{'  FAIL' if bad else ''}")
+# The CT's depth is not measured, so its jaw slides: check both ends of the slot
+wt, jl = param("ct_x0"), param("ct_jaw_l")
+for dep in (float(re.search(r"ct_dep_min = ([0-9.]+)", SRC).group(1)), float(re.search(r"ct_dep_max = ([0-9.]+)", SRC).group(1))):
+    jaw = meshes["ct_jaw"].copy()
+    jaw.apply_translation([wt + dep - jaw.bounds[0][0], 16 - jaw.bounds[0][1], param("ct_z0") - jaw.bounds[0][2]])
+    others = trimesh.boolean.union([shell, box(*ko["inlet"]), box(*ko["drok_terminals"])])
+    hit = inter_vol(jaw, others)
+    lo, hi = np.array(ko["ct_lower"][0], float), np.array(ko["ct_cap"][1], float)      # CT of that depth, window ignored
+    lo[2] += 0.02; hi[0] = wt + dep - 0.02; hi[2] = 24
+    hit += inter_vol(box(lo, hi), shell) + inter_vol(box(lo, hi), jaw)
+    print(f"CT jaw set for a {dep:.0f} mm deep CT: overlap with shell, inlet, meter terminals {hit:.2f} mm3{'  FAIL' if hit > 0.05 else '  ok'}")
+    if hit > 0.05:
+        fail3b.append(f"CT jaw at {dep:.0f} mm")
 vol = sum(float(meshes[p].volume) for p in ADDONS)
 overlap = vol - float(solids["retainers"].volume)
 if abs(overlap) > 1.0:
-    fail3b.append("add-on parts overlap each other")
-print(f"add-on parts overlapping each other: {overlap:.2f} mm3")
+    fail3b.append("clamps overlap each other")
+print(f"clamps overlapping each other: {overlap:.2f} mm3")
 print(f"-> {'PASS' if not fail3b else 'FAIL: ' + ', '.join(fail3b)}")
+
+m_vent_x = float(re.search(r"Vent centre X/Y ([\d.]+)/", log).group(1))
+
+# ---------------------------------------------------------------- 3c
+print("\n== 3c. Assembly in order, straight down with the lid and front panel off; adjustment ranges ==")
+fail3c = []
+
+
+def way_in(name, m, waypoints, others=()):
+    """Move m along straight legs of offsets, ending installed at 0,0,0."""
+    obs = trimesh.boolean.union([shell, *others]) if others else shell
+    pts = [np.array(waypoints[0], float)]
+    for a, b in zip(waypoints, waypoints[1:]):
+        n = max(2, int(np.ceil(np.abs(np.subtract(b, a)).max() / 0.75)) + 1)
+        pts += [np.array(a) + (np.array(b) - np.array(a)) * t for t in np.linspace(0, 1, n)[1:]]
+    worst, at = 0.0, None
+    for d in pts:
+        c = m.copy(); c.apply_translation(d)
+        w = inter_vol(c, obs)
+        if w > worst:
+            worst, at = w, d.round(1).tolist()
+    print(f"way in, {name}: worst overlap {worst:.2f} mm3" + (f"  FAIL at offset {at}" if worst > 0.1 else "  ok"))
+    if worst > 0.1:
+        fail3c.append("way in, " + name)
+
+
+def installed(x, y, z):
+    """The installed clamp whose bounds hold this point and are the smallest."""
+    c = [b for b in solids["retainers"].split(only_watertight=False)
+         if np.all(b.bounds[0] <= [x, y, z]) and np.all(b.bounds[1] >= [x, y, z])]
+    return min(c, key=lambda b: np.prod(b.extents))
+
+
+def kbox(k):
+    return box(np.array(ko[k][0]) + 0.02, np.array(ko[k][1]) - 0.02)
+
+
+hs = trimesh.boolean.union([kbox("heatsink"), box(np.array(ko["ssr"][0]) + 0.02, np.array(ko["ssr"][1]) + [0, 1, 0])])
+shy, mod = kbox("shelly"), kbox("psu_5v")
+wagos = trimesh.util.concatenate([kbox(k) for k in ("wago_415_1", "wago_415_2", "wago_415_3", "wago_413")])
+hbar, clamp, wbar = installed(47, 132, 55), installed(130, 95, 30), installed(160, 30, 34)
+jaw_, bar_, cap_ = installed(80, 30, 10), installed(60, 21, 30), installed(175, 111, 5)
+socket = box(*ko["oven_socket"]); inlet = box(*ko["inlet"])
+UP = [(0, 0, 80), (0, 0, 0)]
+way_in("CT, jaw and bar", trimesh.util.concatenate([ct_move, jaw_, bar_]), UP, [socket, inlet])
+way_in("four Wagos", wagos, UP, [inlet])
+way_in("Wago bar", wbar, [(0, 2.2, 80), (0, 2.2, 0.3), (0, 0, 0.3), (0, 0, 0)], [wagos, inlet])
+way_in("5 V module", mod, UP, [inlet])
+way_in("Shelly", shy, UP, [mod])
+way_in("5 V and Shelly clamp", clamp, UP, [mod, shy])
+way_in("heatsink with SSR", hs, UP, [ct_move, bar_, jaw_])
+way_in("heatsink bar", hbar, UP, [hs])
+way_in("probe lead clamp", cap_, [(0, 0, 40), (0, 0, 0)])
+# Service: each part comes out with every other part still in place
+rest = {"heatsink with SSR": hs, "Shelly": shy, "5 V module": mod, "CT": ct_move, "Wagos": wagos}
+for nm, own in (("heatsink with SSR", (hbar,)), ("Shelly", (clamp,)), ("5 V module", (clamp,)), ("CT", (bar_, jaw_)), ("Wagos", (wbar,))):
+    others = [m for k, m in rest.items() if k != nm] + [m for m in (hbar, clamp, wbar, bar_, jaw_) if not any(m is q for q in own)]
+    way_in(f"service, {nm} out alone", rest[nm], UP, others)
+# Adjustment: what the part has to cover against what it does cover
+hf = solids["retainers"]
+i0 = m_vent_x - (int(param("intake_slot_count")) - 1) * param("intake_slot_gap") / 2
+clear = 0
+areas = []
+for i in range(int(param("intake_slot_count"))):
+    c = box([i0 + i * param("intake_slot_gap") - param("intake_slot_w") / 2, FP_IN - 9.5, FLOOR + 3],
+            [i0 + i * param("intake_slot_gap") + param("intake_slot_w") / 2, FP_IN + FP_T, param("intake_z1")])
+    sec = trimesh.boolean.intersection([c, hf])
+    covered = 0.0
+    if len(sec.faces):
+        t = sec.triangles[sec.face_normals[:, 1] > 0.5]
+        covered = unary_union([Polygon(q[:, [0, 2]]).buffer(0) for q in t]).area
+    areas.append(1 - covered / (param("intake_slot_w") * (param("intake_z1") - FLOOR - 3)))
+print("front intake slots, share left open in front of the heatsink: " + " ".join(f"{a * 100:.0f}%" for a in areas))
+if min(areas) < 0.8:
+    fail3c.append("intake slots covered")
+lo, hi = ko["shelly_wires"]
+over = inter_vol(box(lo, hi), hf) + inter_vol(box(lo, hi), shell)
+print(f"Shelly wire entries (faces less the 3.4 mm solid ends, 12 mm out), clamp over them: {over:.2f} mm3{'  FAIL' if over > 0.05 else '  ok'}")
+if over > 0.05:
+    fail3c.append("Shelly terminals covered")
+adj = [float(q) for q in re.search(r"ma_adj = \[([\d.]+), ([\d.]+)\]", SRC).groups()]
+for dx in (-adj[0], 0, adj[1]):
+    c = rod(2.95, bx0[1] - 4.5, bx0[1] - 0.05); c.apply_translation([dx, 0, 0])
+    bite = inter_vol(c, shell)
+    print(f"MAX6675 screw {dx:+.1f} mm from the estimated hole: thread bites {bite:.1f} mm3 of plastic{'  ok' if bite > 2 else '  FAIL'}")
+    if bite <= 2:
+        fail3c.append("MAX6675 slot")
+print(f"-> {'PASS' if not fail3c else 'FAIL: ' + ', '.join(fail3c)}")
+
+# ---------------------------------------------------------------- 3e
+print("\n== 3e. One-sided clamps: largest and smallest published part, and can a part tilt out? ==")
+fail3e = []
+# [size at its largest], [at its smallest]; seated as in the keepout, against floor and stop
+SPREAD = {"shelly": ([16.5, 37.5, 42.5], [15.5, 36.5, 41.5]), "psu_5v": ([46.2, 22.0, 25.9], [45.2, 21.0, 24.9]),
+          "wago_415_1": ([18.8, 8.6, 30.0], [18.6, 8.3, 29.9]), "wago_413": ([18.8, 8.6, 18.7], [18.6, 8.3, 18.6])}
+fixed = trimesh.boolean.union([shell, solids["retainers"]])
+steps = [-0.6, -0.3, 0.0, 0.3, 0.6]
+for k, (big, small) in SPREAD.items():
+    lo, hi = np.array(ko[k][0]), np.array(ko[k][1])
+    mid = (lo + hi) / 2
+    fits = False
+    for dx, dy in itertools.product(steps, steps):
+        c = mid + [dx, dy, 0]
+        b = box([c[0] - big[0] / 2, c[1] - big[1] / 2, lo[2] + 0.01], [c[0] + big[0] / 2, c[1] + big[1] / 2, lo[2] + big[2]])
+        if inter_vol(b, fixed) < 0.05:
+            fits = True; break
+    s = np.array(small)
+    b0 = box([mid[0] - s[0] / 2, mid[1] - s[1] / 2, lo[2] + 0.01], [mid[0] + s[0] / 2, mid[1] + s[1] / 2, lo[2] + s[2]])
+    free = []
+    for ax, sg in itertools.product(range(3), (-1, 1)):
+        d = np.zeros(3); d[ax] = 3.0 * sg
+        b = b0.copy(); b.apply_translation(d)
+        if inter_vol(b, fixed) < 0.5:
+            free.append("-+"[sg > 0] + "XYZ"[ax])
+    ok = fits and not free
+    print(f"{k:12s} largest {big} {'fits' if fits else 'DOES NOT FIT'}; smallest {small} " + ("held in all 6 directions" if not free else "FREE toward " + " ".join(free)) + ("" if ok else "  FAIL"))
+    if not ok:
+        fail3e.append(k)
+for nm, k, axis, sg in (("5 V module, DC end up", "psu_5v", 1, 1), ("Shelly, top toward the rear", "shelly", 0, 1),
+                        ("heatsink, SSR side up", "heatsink", 0, -1), ("heatsink, socket end up", "heatsink", 1, 1)):
+    lo, hi = map(np.array, ko[k])
+    body_ = box(lo, hi)
+    ax = np.eye(3)[axis]
+    out = None
+    for other in itertools.product((-3, -2, -1, 0, 1, 2, 3), (0, 1, 2, 3, 4, 5, 6)):
+        c = body_.copy()
+        c.apply_transform(trimesh.transformations.rotation_matrix(np.radians(8 * sg), ax, (lo + hi) / 2))
+        d = np.zeros(3); d[1 - axis] = other[0]; d[2] = lo[2] - c.bounds[0][2] + other[1]
+        c.apply_translation(d)
+        if inter_vol(c, fixed) < 0.5:
+            out = other; break
+    print(f"tilt 8 degrees, {nm}: " + ("blocked" if out is None else f"FREE at {out}  FAIL"))
+    if out is not None:
+        fail3e.append(nm)
+print(f"-> {'PASS' if not fail3e else 'FAIL: ' + ', '.join(fail3e)}")
+
+# ---------------------------------------------------------------- 3d
+print("\n== 3d. Can a screwdriver reach every mount screw, and does each part come out alone? ==")
+# A 6.5 mm shaft, 90 mm long, straight out from each screw head. The lid (KP200,
+# DROK meter) is off for the "up" screws, the front panel (display) for the "front" ones.
+# 6 mm shaft, 90 mm long, straight out from each head ("up5": leaning 5 degrees
+# toward the open front, past the pocket's sloped wall). The lid (with KP200 and
+# meter) is off for "up", the front panel (with the display) for "front". Loose
+# wires and lugs are pushed aside and not counted.
+fail3d = []
+LID_OR_PANEL = ("kp200", "drok", "crow", "usb")
+SOFT = ("ct_wire", "wago_wires", "max6675_lugs", "max6675_plugs", "leads", "wiring", "channel", "wire_zone", "wires")
+solid_ko = {k: v for k, v in ko.items() if not k.startswith(LID_OR_PANEL) and not any(q in k for q in SOFT)}
+for nm, x, y, z, way, size in re.findall(r"DRV\|([^|]+)\|([-\d.]+)\|([-\d.]+)\|([-\d.]+)\|(\w+)\|([^\"]+)", log):
+    c = trimesh.creation.cylinder(radius=3.0, height=90, sections=32)
+    c.apply_translation([0, 0, 45.15])
+    lean = {"front": -90, "up5": -5}.get(way, 0)
+    c.apply_transform(trimesh.transformations.rotation_matrix(np.radians(lean), [1, 0, 0]))
+    c.apply_translation([float(x), float(y), float(z)])
+    hits = {"shell": inter_vol(c, shell), "clamps": inter_vol(c, solids["retainers"])}
+    hits.update({k: inter_vol(c, box(*v)) for k, v in solid_ko.items()})
+    hits = {k: round(v, 1) for k, v in hits.items() if v > 0.5}
+    print(f"{nm:26s} {size:10s} driver from {way:5s} " + ("clear" if not hits else f"BLOCKED by {hits}  FAIL"))
+    if hits:
+        fail3d.append(nm)
+print(f"-> {'PASS' if not fail3d else 'FAIL: ' + ', '.join(fail3d)}")
 
 # ---------------------------------------------------------------- 4
 print("\n== 4. Probe rays through every opening ==")
@@ -311,9 +487,9 @@ live = {
     "oven socket terminals": ([20, osk[0][1], osk[0][2]], osk[1]),
     "Shelly terminals": sh,
 }
-# v13 additions: the meter's terminals, the loose Wagos and CT, and the KP200's
+# v13 additions: the meter's terminals, the Wagos, and the KP200's
 # side screw terminals (3 mm slabs on its two long sides) count as live too.
-for _name, _key in [("meter terminals", "drok_terminals"), ("Wago / CT zone", "wago_wires"),
+for _name, _key in [("meter terminals", "drok_terminals"), ("Wago wires", "wago_wires"), ("CT oven wire", "ct_wire"),
                      ("Wago 1", "wago_415_1"), ("Wago 2", "wago_415_2"), ("Wago 3", "wago_415_3"), ("Wago 413", "wago_413"),
                      ("5 V module (AC pins)", "psu_5v"), ("5 V module AC leads", "psu_5v_leads_ac"),
                      ("5 V module DC leads", "psu_5v_leads_dc")]:

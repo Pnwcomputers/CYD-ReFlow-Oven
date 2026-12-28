@@ -1,0 +1,239 @@
+Box 184.0 x 140.0 x 83.0, shell 80.0
+== 1. Mesh health and bed fit ==
+bottom                 extents [184.0, 137.0, 80.0] watertight True winding True bed-fit True -> PASS
+lid                    extents [184.0, 140.0, 28.5] watertight True winding True bed-fit True -> PASS
+front_panel            extents [184.0, 80.0, 7.1] watertight True winding True bed-fit True -> PASS
+display_test_coupon    extents [98.5, 62.5, 7.1] watertight True winding True bed-fit True -> PASS
+oven_socket_coupon     extents [114.0, 114.0, 3.0] watertight True winding True bed-fit True -> PASS
+iec_test_coupon        extents [66.0, 46.0, 3.0] watertight True winding True bed-fit True -> PASS
+kp200_test_coupon      extents [105.0, 149.0, 10.0] watertight True winding True bed-fit True -> PASS
+iec_trim_plate         extents [58.0, 48.0, 1.5] watertight True winding True bed-fit True -> PASS
+drok_meter_coupon      extents [168.0, 169.0, 3.0] watertight True winding True bed-fit True -> PASS
+pilot_hole_coupon      extents [70.0, 20.0, 13.0] watertight True winding True bed-fit True -> PASS
+heatsink_bar           extents [66.4, 17.6, 3.6] watertight True winding True bed-fit True -> PASS
+side_clamp             extents [57.4, 19.6, 17.7] watertight True winding True bed-fit True -> PASS
+wago_bar               extents [8.6, 51.9, 3.6] watertight True winding True bed-fit True -> PASS
+ct_jaw                 extents [8.5, 20.2, 17.2] watertight True winding True bed-fit True -> PASS
+ct_bar                 extents [58.0, 10.0, 5.0] watertight True winding True bed-fit True -> PASS
+lead_clamp             extents [14.65, 14.8, 10.6] watertight True winding True bed-fit True -> PASS
+-> PASS
+
+== 2. Downward surfaces in print orientation (above z 0.3) ==
+bottom                 37 regions; largest flat-bridge region dimension 48.0 mm; 18 non-flat regions steeper than 45 deg; 12 faces at exactly 45 deg
+    bridge x 97.5-102.5 y 81.5-86.5 z 6.0  size 5.0 x 5.0  area 25 mm2
+    bridge x 7.3-7.7 y 129.0-137.0 z 13.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 7.3-7.7 y 129.0-137.0 z 66.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 85.3-85.7 y 129.0-137.0 z 13.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 85.3-85.7 y 129.0-137.0 z 66.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 96.3-96.7 y 129.0-137.0 z 10.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 176.3-176.7 y 129.0-137.0 z 10.3  size 0.4 x 8.0  area 3 mm2
+    bridge x 155.9-165.1 y 1.4-3.0 z 37.1  size 9.2 x 1.6  area 15 mm2
+    bridge x 37.0-44.5 y 15.0-27.0 z 13.3  size 7.5 x 12.0  area 90 mm2
+    bridge x 137.3-145.2 y 106.2-111.4 z 42.1  size 7.8 x 5.2  area 41 mm2
+    bridge x 96.0-144.0 y 0.0-3.0 z 32.8  size 48.0 x 3.0  area 144 mm2
+    bridge x 0.0-2.5 y 8.6-33.4 z 34.4  size 2.5 x 24.8  area 62 mm2
+    bridge x 6.0-18.0 y 6.0-18.0 z 0.8  size 12.0 x 12.0  area 113 mm2
+    bridge x 6.0-18.0 y 119.0-131.0 z 0.8  size 12.0 x 12.0  area 113 mm2
+    bridge x 166.0-178.0 y 6.0-18.0 z 0.8  size 12.0 x 12.0  area 113 mm2
+    bridge x 166.0-178.0 y 119.0-131.0 z 0.8  size 12.0 x 12.0  area 113 mm2
+    bridge x 181.0-184.0 y 115.5-116.5 z 18.0  size 3.0 x 1.0  area 3 mm2
+    bridge x 181.0-184.0 y 125.6-134.6 z 61.5  size 3.0 x 9.0  area 27 mm2
+    bridge x 96.6-97.4 y 104.0-106.0 z 30.0  size 0.8 x 2.0  area 2 mm2
+    STEEP  x 7.7-8.5 y 129.0-137.0 z 13.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 6.5-7.3 y 129.0-137.0 z 13.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 7.7-8.5 y 129.0-137.0 z 66.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 6.5-7.3 y 129.0-137.0 z 66.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 85.7-86.5 y 129.0-137.0 z 13.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 84.5-85.3 y 129.0-137.0 z 13.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 85.7-86.5 y 129.0-137.0 z 66.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 84.5-85.3 y 129.0-137.0 z 66.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 96.7-97.5 y 129.0-137.0 z 10.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 95.5-96.3 y 129.0-137.0 z 10.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 176.7-177.5 y 129.0-137.0 z 10.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 175.5-176.3 y 129.0-137.0 z 10.0  size 0.8 x 8.0  area 7 mm2
+    STEEP  x 136.7-137.3 y 106.2-111.4 z 41.7  size 0.7 x 5.2  area 4 mm2
+    STEEP  x 145.2-145.8 y 106.2-111.4 z 41.7  size 0.7 x 5.2  area 4 mm2
+    STEEP  x 181.0-184.0 y 113.2-115.5 z 16.8  size 3.0 x 2.3  area 8 mm2
+    STEEP  x 181.0-184.0 y 116.5-118.8 z 16.8  size 3.0 x 2.3  area 8 mm2
+    STEEP  x 97.4-99.1 y 104.0-106.0 z 29.1  size 1.7 x 2.0  area 4 mm2
+    STEEP  x 94.9-96.6 y 104.0-106.0 z 29.1  size 1.7 x 2.0  area 4 mm2
+lid                    6 regions; largest flat-bridge region dimension 22.0 mm; 4 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    bridge x 118.5-140.5 y 109.5-125.0 z 1.2  size 22.0 x 15.5  area 337 mm2
+    bridge x 118.5-140.5 y 22.0-37.5 z 1.2  size 22.0 x 15.5  area 337 mm2
+    STEEP  x 117.3-121.5 y 122.0-126.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 137.5-141.7 y 122.0-126.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 117.3-121.5 y 20.8-25.0 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 137.5-141.7 y 20.8-25.0 z 0.0  size 4.2 x 4.2  area 9 mm2
+front_panel            none steeper than 45 deg (2 faces at exactly 45 deg)
+display_test_coupon    none steeper than 45 deg (0 faces at exactly 45 deg)
+oven_socket_coupon     none steeper than 45 deg (0 faces at exactly 45 deg)
+iec_test_coupon        none steeper than 45 deg (0 faces at exactly 45 deg)
+kp200_test_coupon      6 regions; largest flat-bridge region dimension 22.0 mm; 4 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    bridge x 41.5-63.5 y 23.0-38.5 z 1.2  size 22.0 x 15.5  area 337 mm2
+    bridge x 41.5-63.5 y 110.5-126.0 z 1.2  size 22.0 x 15.5  area 337 mm2
+    STEEP  x 40.3-44.5 y 21.8-26.0 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 60.5-64.7 y 21.8-26.0 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 40.3-44.5 y 123.0-127.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+    STEEP  x 60.5-64.7 y 123.0-127.2 z 0.0  size 4.2 x 4.2  area 9 mm2
+iec_trim_plate         none steeper than 45 deg (0 faces at exactly 45 deg)
+drok_meter_coupon      none steeper than 45 deg (0 faces at exactly 45 deg)
+pilot_hole_coupon      none steeper than 45 deg (0 faces at exactly 45 deg)
+heatsink_bar           0 regions; largest flat-bridge region dimension 0.0 mm; 0 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+side_clamp             1 regions; largest flat-bridge region dimension 0.0 mm; 1 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    STEEP  x 40.7-43.1 y 0.0-3.6 z 9.9  size 2.4 x 3.6  area 7 mm2
+wago_bar               none steeper than 45 deg (0 faces at exactly 45 deg)
+ct_jaw                 none steeper than 45 deg (0 faces at exactly 45 deg)
+ct_bar                 none steeper than 45 deg (0 faces at exactly 45 deg)
+lead_clamp             2 regions; largest flat-bridge region dimension 2.5 mm; 1 non-flat regions steeper than 45 deg; 0 faces at exactly 45 deg
+    bridge x 10.5-13.0 y 11.2-11.6 z 7.0  size 2.5 x 0.4  area 1 mm2
+    STEEP  x 10.5-14.7 y 10.2-12.6 z 6.5  size 4.2 x 2.4  area 9 mm2
+
+== 2b. Bambu Studio 'floating cantilever' rule (0.2 mm layers, supports off) ==
+bottom                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+lid                    0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+front_panel            0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+display_test_coupon    0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+oven_socket_coupon     0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+iec_test_coupon        0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+kp200_test_coupon      0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+iec_trim_plate         0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+drok_meter_coupon      0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+pilot_hole_coupon      0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+heatsink_bar           0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+side_clamp             0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+wago_bar               0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+ct_jaw                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+ct_bar                 0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+lead_clamp             0 flagged area(s); largest distance 0.0 mm -> no slicer warning
+-> PASS
+
+== 3. Interference (installed orientation) ==
+installed lid   bounds [[0.0, 0.0, 54.5], [184.0, 140.0, 83.0]]
+installed panel bounds [[0.0, 132.9, 0.0], [184.0, 140.0, 80.0]]
+shell vs lid  :     0.000 mm3 ok
+shell vs panel:     0.000 mm3 ok
+shell vs retainers:     0.000 mm3 ok
+lid   vs panel:     0.000 mm3 ok
+lid   vs retainers:     0.000 mm3 ok
+panel vs retainers:     0.000 mm3 ok
+heatsink               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ssr                    shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ssr_wiring_zone        shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ssr_ac_wire_channel    shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ssr_dc_wire_zone       shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+inlet                  shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+oven_socket            shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+shelly                 shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+shelly_wires           shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+psu_5v                 shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+psu_5v_leads_dc        shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+psu_5v_leads_ac        shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+kp200_body             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+wago_415_1             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+wago_415_2             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+wago_415_3             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+wago_413               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+wago_wires             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_lower               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_side_r              shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_side_f              shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_cap                 shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_ear_r               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_ear_f               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+ct_wire                shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_lcm               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_pcb               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_pcb_2             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_pcb_3             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_pcb_4             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_pcb_window        shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_cable_zone        shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+crow_spk_plug          shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+usb_plug               shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+max6675                shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+max6675_terminals      shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+max6675_plugs          shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+max6675_lugs           shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+drok_meter             shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+drok_terminals         shell    0.000  lid    0.000  panel    0.000  retainers    0.000  ok
+keepout vs keepout (positive-volume overlaps only):
+-> PASS (0 problems)
+
+== 3b. Retention: what holds each part, with the lid OFF ==
+display board  screw    4 x M3x6 into the front panel's standoffs
+heatsink       screw    bar over its front edge, 2 x M3x10 into the front posts  stopped in all 6 directions
+SSR            screw    its own screws into the heatsink
+KP200          screw    2 screws into the lid's bosses
+Shelly         screw    side clamp, 1 x M3x10  stopped in all 6 directions
+DROK meter     clip     its own snap clips in the lid cutout
+inlet          clip     its own snap clips in the rear wall
+oven socket    clip     its own snap clips in the side wall
+5 V module     screw    side clamp, the same M3x10  stopped in all 6 directions
+MAX6675        screw    M3x6 through its hole into the pedestal  stopped in all 6 directions
+Wago 415 (1)   screw    bay + bar, 1 x M3x10 for all four  stopped in all 6 directions
+Wago 415 (2)   screw    bay + bar  stopped in all 6 directions
+Wago 415 (3)   screw    bay + bar  stopped in all 6 directions
+Wago 413       screw    bay + bar  stopped in all 6 directions
+meter CT       screw    bar through its window, 2 x M3x16; jaw 1 x M3x10  stopped in all 6 directions
+CT jaw set for a 25 mm deep CT: overlap with shell, inlet, meter terminals 0.00 mm3  ok
+CT jaw set for a 42 mm deep CT: overlap with shell, inlet, meter terminals 0.00 mm3  ok
+clamps overlapping each other: -0.00 mm3
+-> PASS
+
+== 3c. Assembly in order, straight down with the lid and front panel off; adjustment ranges ==
+way in, CT, jaw and bar: worst overlap 0.00 mm3  ok
+way in, four Wagos: worst overlap 0.00 mm3  ok
+way in, Wago bar: worst overlap 0.00 mm3  ok
+way in, 5 V module: worst overlap 0.00 mm3  ok
+way in, Shelly: worst overlap 0.00 mm3  ok
+way in, 5 V and Shelly clamp: worst overlap 0.00 mm3  ok
+way in, heatsink with SSR: worst overlap 0.00 mm3  ok
+way in, heatsink bar: worst overlap 0.00 mm3  ok
+way in, probe lead clamp: worst overlap 0.00 mm3  ok
+way in, service, heatsink with SSR out alone: worst overlap 0.00 mm3  ok
+way in, service, Shelly out alone: worst overlap 0.00 mm3  ok
+way in, service, 5 V module out alone: worst overlap 0.00 mm3  ok
+way in, service, CT out alone: worst overlap 0.00 mm3  ok
+way in, service, Wagos out alone: worst overlap 0.00 mm3  ok
+front intake slots, share left open in front of the heatsink: 100% 100% 100% 100% 100% 100% 100% 100% 100% 100% 100%
+Shelly wire entries (faces less the 3.4 mm solid ends, 12 mm out), clamp over them: 0.00 mm3  ok
+MAX6675 screw -5.0 mm from the estimated hole: thread bites 6.5 mm3 of plastic  ok
+MAX6675 screw +0.0 mm from the estimated hole: thread bites 2.8 mm3 of plastic  ok
+MAX6675 screw +2.5 mm from the estimated hole: thread bites 6.5 mm3 of plastic  ok
+-> PASS
+
+== 3e. One-sided clamps: largest and smallest published part, and can a part tilt out? ==
+shelly       largest [16.5, 37.5, 42.5] fits; smallest [15.5, 36.5, 41.5] held in all 6 directions
+psu_5v       largest [46.2, 22.0, 25.9] fits; smallest [45.2, 21.0, 24.9] held in all 6 directions
+wago_415_1   largest [18.8, 8.6, 30.0] fits; smallest [18.6, 8.3, 29.9] held in all 6 directions
+wago_413     largest [18.8, 8.6, 18.7] fits; smallest [18.6, 8.3, 18.6] held in all 6 directions
+tilt 8 degrees, 5 V module, DC end up: blocked
+tilt 8 degrees, Shelly, top toward the rear: blocked
+tilt 8 degrees, heatsink, SSR side up: blocked
+tilt 8 degrees, heatsink, socket end up: blocked
+-> PASS
+
+== 3d. Can a screwdriver reach every mount screw, and does each part come out alone? ==
+CT bar into the post       M3x16 csk  driver from up    clear
+CT bar into the jaw        M3x16 csk  driver from up    clear
+CT jaw into the plinth     M3x10 csk  driver from up    clear
+Wago bar                   M3x10 csk  driver from up    clear
+5 V and Shelly clamp       M3x10 csk  driver from up    clear
+heatsink bar 1             M3x10 csk  driver from up    clear
+heatsink bar 2             M3x10 csk  driver from up    clear
+probe lead clamp           M3x10 csk  driver from up5   clear
+MAX6675 board              M3x6 pan   driver from front clear
+-> PASS
+
+== 4. Probe rays through every opening ==
+43393 rays
+   lid slot           heatsink (grounded) 1190, lid 6131, panel 22, retainers 375, shell 6106
+   intake slot        heatsink (grounded) 9754, retainers 3436, shell 12154
+   USB-C slot         CrowPanel PCB 2100, lid 44, panel 944, retainers 32, shell 480
+   thermocouple hole  retainers 354, shell 271
+-> PASS: no straight probe reaches a live part (0 rays reach live parts)
+
+== 5. NM-CYD-C5 STEP board (convex hull per solid) vs printed parts ==
+PCB placed at x 94.26-180.24 y 131.30-132.90 z 17.02-66.99
+   268 board solids checked
+-> PASS (0 intersections)

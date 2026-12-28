@@ -1,5 +1,5 @@
 // ============================================================================
-//  DIY Reflow Oven Controller — Compact Bench Enclosure (v13.5, X1C)
+//  DIY Reflow Oven Controller — Compact Bench Enclosure (v14.0, X1C)
 //  Parametric OpenSCAD model for Bambu X1C. PRINT IN ASA. No supports.
 //
 //  v13.0 (2026-11, compact layout): 250 x 155 x 83 -> 184 x 140 x 83 mm.
@@ -55,9 +55,27 @@
 //  - side_bracket, shelly_tabs, psu_post, psu_clamp: hold the Shelly and the
 //    5 V module from above
 //  - wago_rack: one lipped bay per Wago
-//  The bracket, post and rack are screwed from under the floor. The v13.5
-//  bottom has those five holes; in an older one they are drilled with
-//  docs/drill-template-v13_5.pdf. Lid, front panel and coupons unchanged.
+//  Lid, front panel and coupons unchanged.
+//  v13.6 (2026-12): the meter's CT has a mount, so nothing is loose any more.
+//  - ct_base, ct_jaw, ct_bar: the CT stands between a fixed post and a
+//    sliding jaw; a bar through its own window, beside the wire, clamps it
+//    down. Takes bodies 26-40 deep; sized for the CT sold with this meter
+//    (KWS-AC301 drawings: body 30 wide, 46.5 tall, window 15).
+//  - It only fits where the Wago rack stood, so the rack is redrawn for the
+//    corner between the inlet and the Shelly: wire entries up, reached
+//    from above with the lid off.
+//  v13.7 (2026-12, never merged or printed): the v13.5/v13.6 add-ons reworked to
+//  fit the v13.4 bottom without drilling. Fourteen parts; rejected as too complicated.
+//  v14.0 (2026-12): one new bottom with the mounts printed into it. It takes the
+//  printed v13.2 lid and v13.3 front panel unchanged. Six small clamps and nine
+//  screws hold everything:
+//  - heatsink_bar: over the heatsink's front edge, on ledges of the front posts
+//  - side_clamp: the 5 V module and the Shelly. The Shelly now stands with its
+//    terminals facing the rear, toward the Wagos.
+//  - wago_bar: four Wagos on end in open-topped bays, entries to the USB wall
+//  - ct_jaw + ct_bar: the meter's CT, 25-42 mm deep
+//  - lead_clamp: the probe's lead
+//  The MAX6675 board screws straight onto a pedestal on the pocket's rear wall.
 //
 //  v13.0 changes.  Same parts, same wire list. What changed, and why:
 //  - The low-voltage bay was a full-depth 89 mm column holding a display that
@@ -104,7 +122,7 @@
 // ============================================================================
 
 /* [Render selector] */
-part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","display_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon","max_adapter","heatsink_frame","heatsink_bar","side_bracket","shelly_tabs","psu_post","psu_clamp","wago_rack","retainers"]
+part = "assembly"; // ["bottom","lid","front_panel","assembly","assembly_open","keepouts","display_test_coupon","iec_test_coupon","kp200_test_coupon","oven_socket_coupon","iec_trim_plate","drok_meter_coupon","pilot_hole_coupon","max_adapter","heatsink_frame","heatsink_bar","side_bracket","shelly_tabs","psu_post","psu_clamp","wago_rack","ct_base","ct_jaw","ct_bar","ct_key","lead_clamp_base","lead_clamp_top","retainers"]
 
 /* [Wall thicknesses] */
 wall_t = 3;
@@ -265,107 +283,77 @@ os_pocket_margin = 3;
 os_center_y  = 21;
 os_center_z  = 22;
 
-/* [Mains side: Shelly 1PM Gen4 pocket, USB wall] */
-shelly_h = 37; shelly_w = 42; shelly_t = 16;
+/* [Mains side: Shelly 1PM Gen4, USB wall] -- v14.0
+   Case 37 x 42 x 16, terminals along one 42 mm edge. It stands on a 37 mm edge
+   with the terminals facing the rear, straight at the Wagos' wire channel, so
+   its top edge is plain case and one clamp can hold it. */
+shelly_l = 37; shelly_h = 42; shelly_t = 16;     // along Y, up, across
 shelly_clear = 0.6;
-shelly_y0 = 58;
-shelly_rib_t = 2;
-shelly_rib_h = 20;
-shelly_lip_h = 8;
+shelly_front_gap = 0.5;     // case to the pocket wall in front of it
+shelly_stop_h = 2.8;        // rear stop: rests on the 3.1 mm solid corner below the terminals
+shelly_wall_t = 2;
 
-/* [Mains side: junction zone (3 x WAGO 221-415 and the meter's CT), floor]
-   WAGO 221-415 is 30 x 18.6 x 8.4 mm. v13.5: each sits in its own bay of the
-   add-on wago_rack, which stands over the two old tie anchors. The CT has no
-   mount yet: its size is unknown. */
+/* [Mains side: junction zone (the meter's CT), floor] */
 jz_x0 = 36;                 // past the oven socket body
 jz_y1 = ssr_y0 - ssr_wire_zone;   // = 40.1; the SSR's terminal zone starts here
 jz_h  = 37;
-tie_h = 5;                  // cable-tie anchors: a 5 x 3 mm tunnel under a 2 mm bar
+tie_h = 5;                  // wire anchor: a 5 x 3 mm tunnel under a 2 mm bar
 
-/* [Mains side: 5 V supply for the display, floor under the KP200] -- v13.4
+/* [Mains side: 5 V supply for the display, floor under the KP200]
    Mean Well IRM-05-5, 45.7 (L) x 25.4 (W) x 21.5 (H) mm, pins on an L x W
    face. Stands on an L x H side: footprint L (X) x H (Y), W tall, pin face
-   toward the rear wall (-Y), back face 2.5 mm off the pocket wall so a tie
-   fits round it. AC end toward the Shelly (+X), DC end toward the control
-   slot (-X): the 5 V pair stays short and away from the AC leads. */
+   toward the rear wall (-Y), back against the pocket wall. AC end toward the
+   Shelly (+X), DC end toward the control slot (-X). */
 psu_l = 45.7; psu_w = 25.4; psu_h = 21.5;
-psu_clear = 0.3;
-psu_x0 = 108;               // clears the tie anchor at (100, 84) with its end stop
-psu_back_gap = 2.5;         // pocket wall to the module's back face: the tie runs here
-psu_rail_h = 3;             // the tie passes under the module between the rails
-psu_rail_w = 6;
+psu_clear = 0.6;            // Mean Well gives no tolerance: room for +/- 0.5 each way
+psu_x0 = 108;
+psu_back_gap = 0.3;
 psu_stop_t = 2;
-psu_stop_h = 12;            // end stops, from the floor
+psu_stop_h = 12;            // stops, from the floor
 psu_pin_zone = 18;          // pins + soldered, sleeved leads in front of the pin face
 
-/* [Mains-side retainers] -- v13.5
-   Add-on parts. Each screws to the floor from below (M3 x 10 countersunk
-   through the 3 mm floor into a blind pilot), except the heatsink frame, whose
-   tabs sit in two of the front panel's intake slots. What you undo for
-   service is always screwed from above. On a v13.2-v13.4 bottom the floor
-   holes are drilled with docs/drill-template-v13_5.pdf. */
+/* [Built-in mounts] -- v14.0
+   Everything is printed into the bottom except six small clamps. All screws are
+   M3 into 2.7 mm pilots, driven from above (lid off) or the front (panel off). */
 add_pilot = 2.7;
-floor_screws = [[158.9, 66], [158.9, 94], [101.7, 74], [61, 14], [88.6, 14]];
-// heatsink frame + bar
-hf_slot_i = [1, 9];         // intake slots the two uprights stand behind
-hf_w = 8; hf_y0 = 127.8; hf_top_gap = 0.5; hf_bar_t = 3.6; hf_bar_reach = 8;
-// Shelly / 5 V bracket, 5 V clamp
-sb_x0 = 156.3; sb_x1 = 161.5; sb_xa = 153.9;
-pc_t = 2.8; pc_z0_gap = 0.2; pc_x0 = 98; pc_y0 = 69; pc_y1 = 79; pc_tw = 14; pc_tt = 2;
-// Wago rack: 221-415 = 30 x 18.6 x 8.4, 221-413 = 18.8 wide
-wr_x0 = 36.5; wr_y0 = 3.4; wr_z0 = 11; wr_wall = 1.6; wr_shelf = 1.4;
-wr_bay_h = 9.6; wr_lip = 0.9; wr_d = 18.6 + 0.4;
-wr_w5 = 30.6; wr_w3 = 19.4;
+// heatsink bar: two ledges grow sideways out of the front posts above the intake slots
+hb_ledge = 10; hb_t = 3.6; hb_reach = 8; hb_gap = 0.5;
+// clamp for the 5 V module and the Shelly
+pc_t = 3.6; pc_y0 = 86; pc_xa = 116; pc_sx = 157.9; pc_sy = 95; pc_wall = 2.6; pc_reach = 9;
+// Wago bays: each connector stands on its end, wire entries toward the USB wall
+wb_x0 = 146; wb_y0 = 3.3; wb_t = 9; wb_wall = 1.4; wb_d = 19.2; wb_lip = 1; wb_lip_t = 1.2;
+wb_l5 = 30; wb_l3 = 18.7;   // 221-415 and 221-413, along the row of entries
+wb_bar_x0 = 156; wb_bar_w = 9; wb_bar_t = 3.6; wb_sy = 49.4;
+// CT mount. GL-KH16AL split-core CT sold with the KWS-AC301 / DROK meter.
+// From the meter's published drawings: body 30 wide, 46.5 tall, window 15, 36.5
+// over the hinge and latch. Depth along the wire: 31 or 40.6, the drawings
+// disagree, hence the sliding jaw.
+ct_w = 30; ct_h = 46.5; ct_dep = 31; ct_dep_min = 25; ct_dep_max = 42;
+ct_win = 15.2; ct_win_z = 20.8;     // window, and its lowest point above the CT's base (scaled from the drawing)
+ct_yc = 21;
+ct_x0 = 44.5;               // fixed post's face
+ct_z0 = 8.3;                // top of the plinth
+ct_post_top = 25.5;         // with M3 x 16 the bar clamps windows that start 17.4 to 24 above the base
+ct_bar_w = 10; ct_bar_h = 5; ct_bar_r = 7;
+ct_bar_z = ct_z0 + ct_win_z;
+ct_jaw_l = 8.5; ct_jaw_s = 4.2;     // jaw length; its face to its screws
+ct_foot_y = 31.8; ct_foot_h = 5;    // jaw's floor screw, and its foot
+ct_slot_w = 2.4;            // the screw cuts its thread into both sides of a slot
 
-/* [Low-voltage pocket: MAX6675 stand] -- v13.2
-   Common modules are 25..32.5 mm long and 15..16 mm wide, with one hole or
-   none, a 5-pin header at one end and the thermocouple screw block at the
-   other. Pre-soldered modules usually have the header pins pointing DOWN.
-   The board sits on ONE pad under its middle, raised max_stand_h above the
-   floor, its terminal end at max_end_x (toward the USB wall), held by a cable
-   tie through a tunnel in the pad. The header end overhangs the pad, so the
-   DuPont plugs fit under the board (pins down) or on top (pins up). */
-max_len = 32.5;             // longest common module
-max_len_min = 25;           // shortest common module
-max_wid = 16;
-max_pad_w = 16.4;           // clear width between the lips
-max_pad_len = 10;
-max_stand_h = 24;           // board underside above the floor: header pin (8.5) + DuPont housing + wire bend
-max_lip_t = 1.2;
-max_lip_h = 2;
-max_hdr_band = 4;           // header row + its solder joints, from the board's header end
-max_tblock_band = 8;        // screw block + its solder tails, from the terminal end
-max_end_x = 166;            // the board's terminal end
-max_pad_x0 = max_end_x - max_tblock_band - max_pad_len;   // = 148
-max_tie_w = 5;              // tie tunnel through the pad (along Y), 5 x 3 mm under a 2 mm roof
-max_tie_h = 3;
-max_dupont = 22;            // plugs + wire bend, above (pins up) or below (pins down) the board
-
-/* [MAX6675 screw adapter] -- v13.5
-   Add-on for the v13.2-v13.4 stand: a saddle drops over the column, one M3
-   screw through its front strap runs into the column's old tie tunnel and
-   locks it. It carries the board UPRIGHT, parts facing the front panel, so the
-   mounting screw and both terminal screws are driven straight from the front.
+/* [Low-voltage pocket: MAX6675 board] -- v14.0
+   Upright on a pedestal on the pocket's rear wall, parts facing the front panel.
    Board (GODIYMODULES "V328", from the product photo, rectified and scaled by
    its 2.54 mm header): 15 wide, about 32 long, one 3.2 hole on the centreline
-   17.5 from the terminal end. The screw sets the position, so the length does
-   not have to be exact; the lips take a 15-16 wide board. */
+   17.5 from the terminal end. The screw cuts into a slot, so the hole may sit
+   ma_adj either side of that; the shelf under the board stops it turning. */
 ma_brd_l = 32; ma_brd_w = 15; ma_brd_t = 1.6;
 ma_brd_h = 13;              // board + terminal block
 ma_hole_from_end = 17.5;    // hole to the terminal end
 ma_end_x = 160;             // terminal end: 21 mm to the USB wall for the fork lugs
-ma_lip_gap = 16.2;          // between the lips above and below the board
-ma_lip_h = 1.4;             // lips stay below the board's front face
-ma_back_y = 106.3;          // 0.3 off the pocket's rear wall
-ma_plate_t = 3;
-ma_ped_h = 2;               // pedestal: solder tails hang free around it (and into the windows)
-ma_skirt_t = 3;
-ma_gap = 0.25;              // saddle to column, each side
-ma_skirt_z0 = 19;
-ma_strap_t = 3.2;           // front strap; the display's tallest part in front of it is 4 mm off
-ma_strap_z0 = 22.7;         // just above the display's speaker jack (z 17.9-22.2)
-ma_lock_z = 23.45;          // lock screw axis, in the 3 mm tunnel (z 22-25)
-ma_board_pilot = 2.7;
+ma_hole_z = 40.9;
+ma_ped = 5.4;               // pedestal, from the wall to the board's back face
+ma_shelf = 8.1;             // shelf below the hole's axis
+ma_slot_w = 2.4; ma_adj = [5, 2.5];
 
 /* [Low-voltage pocket: thermocouple hole, USB wall] */
 tc_gland_dia = 8;
@@ -500,7 +488,7 @@ lid_corbels = [
     [cx_l, ssr_wire_band[1] + 6.4, -1, 0],   // socket wall, just in front of the SSR's AC wire band
     [82, cy_r, 0, -1],                       // rear wall, over the junction zone
     [cx_r, cy_r, 1, -1],                     // rear corner at the USB wall
-    [cx_r, shelly_y0 - shelly_rib_t - boss_outer_dia / 2 - 2, 1, 0]   // USB wall, just behind the Shelly (it drops in past this boss)
+    [cx_r, 50, 1, 0]                         // USB wall, behind the Shelly (fixed by the printed lid)
 ];
 // One boss in the corner of the USB wall and the pocket's upper wall; it
 // grows out of the sloped part of that wall.
@@ -523,25 +511,30 @@ kp_screw_positions = [
 ];
 kp_front_reach = kp_center_y + kp_screw_spacing / 2 + kp_capscrew_offset + kp_capscrew_clear_dia / 2;   // front captive screw
 
-max_y0 = lv_y_low + 0.5 + max_lip_t;         // board edge nearest the pocket's rear wall
-max_board_z = floor_t + max_stand_h;          // board underside
+// Wire anchor for the SSR control and 5 V wires, beside the control slot
+tie_anchors = [[lv_x0 + 8, 84, 90]];
+tc_anchor_x = dc_x_max - 5;
 
-// Cable-tie anchors: [x, y, rotation]. Three on the mains floor; v13.1 adds a
-// fourth in the display pocket, in line with the thermocouple hole, as the
-// thermocouple lead's strain relief (a tug on the lead from outside the box
-// lands on the anchor, not on the MAX6675's screw terminals).
-tc_anchor_x = dc_x_max - 5;          // tunnel along Y, 1 mm from the USB wall
-tie_anchors = [[jz_x0 + 12, 20, 0], [jz_x0 + 44, 20, 0], [lv_x0 + 8, 84, 90], [tc_anchor_x, tc_gland_y, 0]];
-
-// v13.4: 5 V module placement
+// 5 V module and Shelly placement
 psu_y1 = lv_ac_y_low - psu_back_gap;          // back face (pocket-wall side)
 psu_y0 = psu_y1 - psu_h;                      // pin face
-psu_z0 = floor_t + psu_rail_h;
+psu_z0 = floor_t;
 psu_z1 = psu_z0 + psu_w;
+shelly_y1 = lv_ac_y_low - shelly_front_gap;
+shelly_y0 = shelly_y1 - shelly_l;             // terminal face
+shelly_x1 = dc_x_max - shelly_clear;
+shelly_x0 = shelly_x1 - shelly_t;
+sw_x1 = shelly_x0 - shelly_clear;             // wall between the 5 V module and the Shelly
+pc_z0 = psu_z1 + 0.6;                         // clamp underside
+wb_top = floor_t + wb_l5;                     // tops of all four Wagos
+wb_x1 = wb_x0 + wb_d;
+function wb_y(k) = wb_y0 + k * (wb_t + wb_wall);
+ma_hole_x = ma_end_x - ma_hole_from_end;
+ma_ped_y = lv_y_low + ma_ped;                 // the board's back face
 
 vent_rear_edge = vent_center_y - (vent_slot_count - 1) * vent_slot_gap / 2 - vent_slot_w / 2;
 
-echo("=== Compact bench enclosure v13.5 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
+echo("=== Compact bench enclosure v14.0 / X1C / NM-CYD-C5 2.8 front panel + KP200 and DROK meter in the lid + FILSHU inlet + 5-15R socket ===");
 echo(str("Box: ", box_w, " x ", box_d, " x ", box_h, " mm; shell ", shell_h, "; DC bay interior ", dc_w, " mm"));
 echo(str("CrowPanel centre X/Z ", crow_cx, "/", crow_cz, "; PCB X ", bx(-crow_pcb_w / 2), "-", bx(crow_pcb_w / 2),
          " Z ", bz(crow_pcb_h / 2), "-", bz(-crow_pcb_h / 2), "; PCB front Y ", crow_pcb_front_y));
@@ -564,14 +557,13 @@ assert(lv_top_d >= crow_standoff_h + crow_pcb_t + crow_back_depth + 4, "pocket t
 assert(floor_t + fp_post_dc_h <= bz(crow_pcb_h / 2) - 2, "pocket post hits board");
 assert(bz(-crow_pcb_h / 2) + crow_cable_zone <= shell_h, "no cable room above the board");
 assert(crow_hole_w / 2 - crow_boss_dia / 2 < crow_boss_inner && crow_boss_inner >= crow_lcm_x1 + 0.2 && crow_boss_inner >= -crow_lcm_x0 + 0.2, "standoff trim vs LCD module");
-assert(max_y0 + max_pad_w + max_lip_t <= crow_pcb_back_y - crow_back_depth, "MAX6675 stand reaches under the display's cable zone");
+assert(ma_ped_y + ma_brd_h <= crow_pcb_back_y - crow_back_depth, "MAX6675 terminal block reaches the back of the display");
+assert(ma_hole_z + 9 <= lv_step_z0 - lv_slope_drop - 1, "MAX6675 board hits the sloped wall");
+assert(dc_x_max - ma_end_x >= 20, "no room for the thermocouple's fork lugs");
 assert(ctrl_slot_z1 + ctrl_slot_w / 2 <= lv_step_z0 - lv_slope_drop - 3, "control slot runs into the sloped wall");
-assert(psu_z1 + 1.5 <= kp_bottom_z, "5 V module + tie strap hits the KP200 body");
-assert(psu_x0 - psu_clear - psu_stop_t >= lv_x0 + 8 + 2.5 + 1, "5 V module end stop hits the tie anchor");
-assert(psu_x0 + psu_l + psu_clear + psu_stop_t <= dc_x_max - shelly_t - 2 * shelly_clear - shelly_rib_t - 3, "5 V module end stop crowds the Shelly pocket");
+assert(pc_z0 + pc_t + 1 <= kp_bottom_z, "5 V clamp hits the KP200 body");
+assert(psu_x0 + psu_l + psu_clear <= pc_sx - 3.3, "clamp screw too close to the 5 V module");
 assert(psu_y0 - psu_pin_zone >= wall_t + inlet_body_depth + inlet_wire_clearance_depth, "5 V module leads reach the inlet zone");
-assert(tc_anchor_x + 4.5 <= dc_x_max && floor_t + tie_h <= tc_gland_z - tc_gland_dia / 2 - 1, "thermocouple anchor hits the USB wall or the hole");
-assert(tc_gland_y + 2.5 <= fp_in - post_d - 1, "thermocouple anchor hits the pocket post");
 // --- KP200 against the pocket walls and the lid edge
 assert(kp_front_reach + 1 <= lv_ac_y_top, "KP200 front captive screw hits the pocket's upper wall");
 assert(kp_center_y + kp_body_y / 2 + 2 <= lv_ac_y_low, "KP200 body hits the pocket's lower wall");
@@ -581,7 +573,7 @@ assert(kp_center_x + kp_wid_x / 2 <= cx_r - lid_screw_csk_dia / 2 - 1,
 assert(norm([max(0, kp_center_x - kp_wid_x / 2 - lid_post_sx[1]), max(0, lid_post_y - (kp_center_y + kp_len_y / 2))]) >= lid_screw_csk_dia / 2 + 0.4,
        "the middle-post lid screw would be under the KP200 faceplate corner");
 assert(kp_center_x - kp_wid_x / 2 >= lid_corbels[2][0] + lid_screw_csk_dia / 2 + 0.5, "the rear-middle lid screw would be under the KP200 faceplate");
-assert(lid_corbels[4][1] + boss_outer_dia / 2 <= shelly_y0 - shelly_rib_t, "a lid-screw boss blocks the Shelly's drop-in path");
+assert(lid_corbels[4][1] + boss_outer_dia / 2 + 8 <= shelly_y0, "no wire room behind the Shelly's terminals");
 assert(lid_post_sx[1] - boss_pilot_dia / 2 - fp_post_ac[1][0] >= 2.2, "middle post: lid screw hole too close to the post's edge");
 assert(shell_h - 15 + fp_pilot_dia / 2 + 3 <= shell_h - 0.2 - boss_pilot_depth, "front post: panel-screw hole runs into the lid-screw hole");
 assert(kp_center_y - kp_len_y / 2 >= 2 && kp_center_y + kp_len_y / 2 <= fp_in, "KP200 faceplate overhangs the lid");
@@ -589,10 +581,8 @@ assert(kp_bottom_z >= inlet_center_z + inlet_cutout_h / 2 + 2, "KP200 body sits 
 // --- inlet, socket, Shelly
 assert(inlet_center_z - inlet_cutout_h / 2 - inlet_clip_relief_extra_h >= floor_t + 0.2, "inlet clip relief cuts into the floor");
 assert(inlet_center_x - inlet_face_w / 2 >= jz_x0 + 55, "junction zone narrower than 55 mm");
-assert(inlet_center_x + inlet_face_w / 2 + 2 <= dc_x_max - shelly_t - 2 * shelly_clear - shelly_rib_t || wall_t + inlet_body_depth + inlet_wire_clearance_depth <= shelly_y0 - shelly_rib_t,
-       "inlet wiring runs into the Shelly pocket");
+assert(wb_x0 - wb_wall >= inlet_center_x + inlet_cutout_w / 2 + 0.5, "Wago bays hit the inlet");
 assert(os_center_y + os_face / 2 + os_pocket_margin <= ssr_wire_band[0] - 2, "oven socket pocket runs into the SSR's AC wire band");
-assert(shelly_y0 + shelly_w + 2 * shelly_clear + shelly_rib_t <= lv_ac_y_low - 0.5, "Shelly pocket hits the pocket's rear wall");
 // --- heatsink, vents, posts
 assert(hs_x0 - hs_clear >= wall_t + 3, "no room for the socket-side fence strip");
 assert(hs_x0 + hs_len_x + hs_clear + fence_t <= lv_x0 - lv_wall_t + 0.5, "heatsink fence hits the pocket side wall");
@@ -638,15 +628,13 @@ else if (part == "oven_socket_coupon") oven_socket_coupon();
 else if (part == "iec_trim_plate") iec_trim_plate();
 else if (part == "drok_meter_coupon") drok_meter_coupon();
 else if (part == "pilot_hole_coupon") pilot_hole_coupon();
-else if (part == "max_adapter") max_adapter_print();
-else if (part == "heatsink_frame") on_back(hf_y0) heatsink_frame();
 else if (part == "heatsink_bar") translate([0, 0, -heatsink_top_z]) heatsink_bar();
-else if (part == "side_bracket") translate([0, 0, -floor_t]) side_bracket();
-else if (part == "shelly_tabs") translate([0, 0, -sb_top]) { shelly_tab(0); shelly_tab(1); }
-else if (part == "psu_post") translate([0, 0, -floor_t]) psu_post();
-else if (part == "psu_clamp") translate([0, 0, pc_z0 + pc_t]) rotate([180, 0, 0]) psu_clamp();
-else if (part == "wago_rack") on_back(wr_y0) wago_rack();
-else if (part == "retainers") retainers();   // all add-ons, installed (used by verify_enclosure.py)
+else if (part == "side_clamp") translate([-pc_xa, 0, lv_ac_y_low - 0.3]) rotate([-90, 0, 0]) side_clamp();
+else if (part == "wago_bar") translate([-wb_bar_x0, 0, -wb_top]) wago_bar();
+else if (part == "ct_jaw") translate([-ct_x0 - ct_dep, 0, -ct_z0]) ct_jaw();
+else if (part == "ct_bar") translate([-ct_bx0, 0, ct_bar_z + ct_bar_h]) rotate([180, 0, 0]) ct_bar();
+else if (part == "lead_clamp") translate([0, 0, tl_x1]) rotate([0, 90, 0]) lead_clamp();
+else if (part == "retainers") retainers();   // the six clamps, installed (used by verify_enclosure.py)
 
 // ============================================================================
 //  Bottom shell — floor, rear and side walls, pocket walls, posts. Open front.
@@ -674,9 +662,12 @@ module bottom_shell() {
             lid_slope_boss_solid(lid_slope_boss[0], lid_slope_boss[1]);
 
             heatsink_fence();
-            shelly_pocket();
-            psu_cradle();
-            max_stand();
+            heatsink_ledges();
+            side_cradle();
+            wago_bays();
+            ct_seat();
+            max_pedestal();
+            lead_clamp_base();
             for (a = tie_anchors) translate([a[0], a[1], floor_t - eps]) rotate([0, 0, a[2]]) tie_anchor();
         }
 
@@ -689,6 +680,8 @@ module bottom_shell() {
         for (s = fp_screws)
             translate([s[0], fp_in + eps, s[1]])
                 rotate([90, 0, 0]) cylinder(d = fp_pilot_dia, h = fp_pilot_depth + eps);
+
+        mount_cuts();
 
         // FILSHU inlet cutout + clip reliefs, rear wall
         translate([inlet_center_x, 0, inlet_center_z]) inlet_cut(wall_t);
@@ -706,12 +699,6 @@ module bottom_shell() {
 
         // SSR control pass-through
         ctrl_slot();
-
-        // v13.5: screws for the add-on retainers, from below
-        for (p = floor_screws) translate([p[0], p[1], 0]) {
-            translate([0, 0, -eps]) cylinder(d = 3.4, h = floor_t + 2 * eps);
-            translate([0, 0, -eps]) cylinder(d1 = 6.6, d2 = 3.4, h = 1.7);
-        }
 
         // Rubber-foot recesses
         for (x = [foot_inset, box_w - foot_inset])
@@ -778,18 +765,7 @@ module lid_slope_boss_solid(x, y) {
     }
 }
 
-// v13.4: cradle for the 5 V module. Two rails under its ends (the tie runs
-// under the module between them) and an end stop at each end. The rails stop
-// short of the pin face so a solder joint can't rest on them.
-module psu_cradle() {
-    xa = psu_x0 - psu_clear; xb = psu_x0 + psu_l + psu_clear;
-    for (x = [xa + 2, xb - 2 - psu_rail_w])
-        translate([x, psu_y0 + 2, floor_t - eps]) cube([psu_rail_w, psu_h - 2, psu_rail_h + eps]);
-    for (x = [xa - psu_stop_t, xb])
-        translate([x, psu_y0 + 3, floor_t - eps]) cube([psu_stop_t, psu_h - 3, psu_stop_h + eps]);
-}
-
-// Cable-tie anchor: a 5 x 3 mm tunnel under a 2 mm bar.
+// Wire anchor: a 5 x 3 mm tunnel under a 2 mm bar.
 module tie_anchor() {
     translate([-4.5, -2.5, 0]) difference() {
         cube([9, 5, tie_h + eps]);
@@ -797,219 +773,179 @@ module tie_anchor() {
     }
 }
 
-// MAX6675 stand (v13.2): one column under the board's middle, side lips on
-// top, and a tunnel for the cable tie just under the top (a 5 mm bridge).
-// Fits modules 25..32.5 mm long and up to 16 mm wide, header pins up or down.
-module max_stand() {
-    yo = max_y0 - max_lip_t;                     // outer edge
-    wo = max_pad_w + 2 * max_lip_t;
-    difference() {
-        union() {
-            translate([max_pad_x0, yo, floor_t - eps]) cube([max_pad_len, wo, max_stand_h + eps]);
-            for (y = [yo, yo + wo - max_lip_t])
-                translate([max_pad_x0, y, floor_t]) cube([max_pad_len, max_lip_t, max_stand_h + max_lip_h]);
-        }
-        translate([max_pad_x0 + (max_pad_len - max_tie_w) / 2, yo - 1, max_board_z - 2 - max_tie_h])
-            cube([max_tie_w, wo + 2, max_tie_h]);
-    }
-}
-
 // ============================================================================
-//  MAX6675 screw adapter (v13.5), installed coordinates. Prints on its back
-//  (the face toward the pocket's rear wall); the front strap is a 10.5 mm bridge.
+//  Built-in mounts and their six clamps (v14.0), installed coordinates
 // ============================================================================
-ma_hole_x = ma_end_x - ma_hole_from_end;
-ma_x0 = ma_end_x - ma_brd_l - 0.5;                       // free end, under the header
-ma_col_x0 = max_pad_x0; ma_col_x1 = max_pad_x0 + max_pad_len;
-ma_x1 = ma_col_x1 + ma_gap + ma_skirt_t;
-ma_slab_z0 = max_board_z + max_lip_h + 0.3;              // over the stand's lips
-ma_slab_z1 = ma_slab_z0 + 3.5;
-ma_hole_z = ma_slab_z1 + ma_lip_gap / 2;
-ma_top_z = ma_hole_z + ma_lip_gap / 2 + 1.6;
-ma_ped_y = ma_back_y + ma_plate_t + ma_ped_h;            // the board's back face
-ma_col_yo = max_y0 - max_lip_t; ma_col_y1 = max_y0 + max_pad_w + max_lip_t;   // column depth
-ma_strap_y0 = ma_col_y1 + 0.2;
-ma_front_y = ma_strap_y0 + ma_strap_t;
-
-assert(ma_ped_y + ma_brd_h <= crow_pcb_back_y - crow_back_depth, "MAX6675 terminal block reaches the back of the display");
-assert(ma_top_z <= lv_step_z0 - lv_slope_drop - 1, "MAX6675 adapter hits the sloped wall");
-assert(ma_front_y <= 129.5 - 0.5, "MAX6675 adapter strap hits the display's buttons");
-assert(dc_x_max - ma_end_x >= 20, "no room for the thermocouple's fork lugs");
-
-module max_adapter() {
-    difference() {
-        union() {
-            // back plate
-            translate([ma_x0, ma_back_y, ma_slab_z0]) cube([ma_x1 - ma_x0, ma_plate_t, ma_top_z - ma_slab_z0]);
-            // lower lip = shelf, full length; upper lip
-            translate([ma_x0, ma_back_y, ma_slab_z0]) cube([ma_x1 - ma_x0, ma_plate_t + ma_ped_h + ma_lip_h, ma_slab_z1 - ma_slab_z0]);
-            translate([ma_x0, ma_back_y, ma_hole_z + ma_lip_gap / 2]) cube([ma_x1 - ma_x0, ma_plate_t + ma_ped_h + ma_lip_h, 1.6]);
-            // pedestal round the hole, between the chip side and the terminal block's solder tails
-            translate([ma_hole_x - 9, ma_back_y, ma_slab_z0]) cube([13, ma_plate_t + ma_ped_h, ma_top_z - ma_slab_z0]);
-            // edge strips behind the terminal block: take the screwdriver's push
-            for (z = [ma_slab_z1, ma_hole_z + 6.7])
-                translate([ma_hole_x, ma_back_y, z]) cube([ma_x1 - ma_hole_x, ma_plate_t + ma_ped_h, ma_lip_gap / 2 - 6.7]);
-            // saddle: roof, plug between the stand's lips, side skirts, front strap
-            translate([ma_col_x0 - ma_gap - ma_skirt_t, ma_back_y, ma_slab_z0])
-                cube([max_pad_len + 2 * (ma_gap + ma_skirt_t), ma_front_y - ma_back_y, ma_slab_z1 - ma_slab_z0]);
-            translate([ma_col_x0, max_y0 + 0.2, max_board_z]) cube([max_pad_len, max_pad_w - 0.4, ma_slab_z0 - max_board_z + eps]);
-            for (x = [ma_col_x0 - ma_gap - ma_skirt_t, ma_col_x1 + ma_gap]) {
-                translate([x, ma_back_y, ma_skirt_z0]) cube([ma_skirt_t, ma_col_y1 - ma_back_y, ma_slab_z0 - ma_skirt_z0 + eps]);
-                translate([x, ma_back_y, ma_strap_z0]) cube([ma_skirt_t, ma_front_y - ma_back_y, ma_slab_z0 - ma_strap_z0 + eps]);
-            }
-            translate([ma_col_x0 - ma_gap - eps, ma_strap_y0, ma_strap_z0])
-                cube([max_pad_len + 2 * ma_gap + 2 * eps, ma_strap_t, ma_slab_z0 - ma_strap_z0 + eps]);
-            // thin foot under the strap: closes the ring round the lock screw, 0.4 behind the speaker jack
-            translate([ma_col_x0 - ma_gap - eps, ma_strap_y0, 20.6])
-                cube([max_pad_len + 2 * ma_gap + 2 * eps, 126.25 - ma_strap_y0, ma_strap_z0 - 20.6 + eps]);
-        }
-        // windows behind the terminal block's and the header's solder tails
-        translate([ma_hole_x + 6, ma_back_y - eps, ma_hole_z - 6.4]) cube([10, ma_plate_t + 2 * eps, 12.8]);
-        translate([ma_x0 - eps, ma_back_y - eps, ma_hole_z - 6.8]) cube([5, ma_plate_t + ma_ped_h + eps, 13.6]);
-        // board screw pilot (M3 x 6 pan head)
-        translate([ma_hole_x, ma_back_y - eps, ma_hole_z]) rotate([-90, 0, 0]) cylinder(d = ma_board_pilot, h = 10);
-        // lock screw: M3 x 10 countersunk through the strap into the stand's tunnel.
-        // The strap is a bridge, so the hole starts above a one-layer skin the screw pierces.
-        translate([(ma_col_x0 + ma_col_x1) / 2, ma_strap_y0 + 0.2, ma_lock_z]) rotate([-90, 0, 0]) cylinder(d = 2.7, h = 10);
-        translate([(ma_col_x0 + ma_col_x1) / 2, ma_front_y - 1.7, ma_lock_z]) rotate([-90, 0, 0]) cylinder(d1 = 3, d2 = 6.4, h = 1.7 + eps);
-    }
-}
-module max_adapter_print() { translate([-ma_x0, ma_top_z, -ma_back_y]) rotate([90, 0, 0]) max_adapter(); }
-
-// ============================================================================
-//  Mains-side retainers (v13.5), installed coordinates
-// ============================================================================
-function hf_x(i) = vent_center_x - (intake_slot_count - 1) * intake_slot_gap / 2 + i * intake_slot_gap;
-hf_top = heatsink_top_z - hf_top_gap;
-hf_y1 = fp_in - 0.3;
-hf_sy = (hf_y0 + hf_y1) / 2;
-
-// Frame in the intake gap in front of the heatsink. Its tabs reach into the
-// front panel's intake slots, so it cannot rise; its uprights stop the
-// heatsink tipping forward. Prints on its rear face, tabs up.
-module heatsink_frame() {
-    xa = hf_x(hf_slot_i[0]) - hf_w / 2; xb = hf_x(hf_slot_i[1]) + hf_w / 2;
-    difference() {
-        union() {
-            for (i = hf_slot_i) {
-                translate([hf_x(i) - hf_w / 2, hf_y0, floor_t + 0.1]) cube([hf_w, hf_y1 - hf_y0, hf_top - floor_t - 0.1]);
-                translate([hf_x(i) - 1.25, hf_y1 - eps, intake_z1 - 5.3]) cube([2.5, 2.8, 5]);
-            }
-            translate([xa, hf_y0, floor_t + 0.1]) cube([xb - xa, hf_y1 - hf_y0, 2.7]);          // below the slots
-            translate([xa, hf_y0, hf_top - 8]) cube([xb - xa, 5, 8]);                             // above them
-        }
-        for (i = hf_slot_i) translate([hf_x(i), hf_sy, hf_top - 9]) cylinder(d = add_pilot, h = 9 + eps);
-    }
-}
-module heatsink_bar() {
-    xa = hf_x(hf_slot_i[0]) - hf_w / 2; xb = hf_x(hf_slot_i[1]) + hf_w / 2;
-    difference() {
-        translate([xa, hf_y0 - 0.8 - hf_bar_reach, heatsink_top_z]) cube([xb - xa, hf_y1 - hf_y0 + 0.8 + hf_bar_reach, hf_bar_t]);
-        for (i = hf_slot_i) translate([hf_x(i), hf_sy, heatsink_top_z]) csk_hole(hf_bar_t);
-    }
-}
 // M3 countersunk clearance hole through a plate of thickness t, head at the top
 module csk_hole(t) {
     translate([0, 0, -eps]) cylinder(d = 3.4, h = t + 2 * eps);
     translate([0, 0, t - 1.7]) cylinder(d1 = 3.4, d2 = 6.6, h = 1.7 + eps);
 }
 
-pc_z0 = psu_z1 + pc_z0_gap;
-sh_top = floor_t + shelly_h;
-sb_top = sh_top + 0.2;
-sb_a = [shelly_y0 + 0.5, 68]; sb_b = [91, shelly_y0 + shelly_w + 2 * shelly_clear - 0.5];
-
-// Bracket between the 5 V module's end stop and the Shelly's pocket
-module side_bracket() {
-    difference() {
-        union() {
-            translate([sb_x0, sb_a[0], floor_t]) cube([sb_x1 - sb_x0, sb_b[1] - sb_a[0], 8]);
-            translate([sb_xa, sb_a[0], floor_t]) cube([sb_x1 - sb_xa, pc_y1 - sb_a[0], pc_z0 - floor_t]);
-            for (c = [sb_a, sb_b]) {
-                translate([sb_x0, c[0], floor_t]) cube([sb_x1 - sb_x0, c[1] - c[0], sb_top - floor_t]);
-                // above the pocket's lip the column widens toward the Shelly
-                hull() {
-                    translate([sb_x1 - 0.1, c[0], 12]) cube([0.1, c[1] - c[0], sb_top - 12]);
-                    translate([sb_x1 - 0.1, c[0], 14.6]) cube([2.4, c[1] - c[0], sb_top - 14.6]);
-                }
-            }
-        }
-        for (p = [floor_screws[0], floor_screws[1]]) translate([p[0], p[1], floor_t - eps]) cylinder(d = add_pilot, h = 9);
-        for (c = [sb_a, sb_b]) translate([sb_tab_x, (c[0] + c[1]) / 2, sb_top - 9]) cylinder(d = add_pilot, h = 9 + eps);
-        translate([158, (pc_y0 + pc_y1) / 2, pc_z0 - 9]) cylinder(d = add_pilot, h = 9 + eps);
+// --- Heatsink: a bar over its front edge, screwed to two ledges on the front posts
+hb_xl = fp_post_ac[0][0] + fp_post_ac[0][1];     // inner faces of the two posts
+hb_xr = fp_post_ac[1][0];
+hb_sx = [hb_xl + hb_ledge / 2, hb_xr - hb_ledge / 2];
+hb_sy = post_ac_y0 + post_ac_d / 2;
+hb_top = heatsink_top_z - hb_gap;                // the bar meets the heatsink first
+module heatsink_ledges() {
+    zb = hb_top - 11;
+    translate([0, fp_in, 0]) rotate([90, 0, 0]) linear_extrude(post_ac_d) {
+        polygon([[hb_xl - 1, zb - hb_ledge - 1], [hb_xl + hb_ledge, zb], [hb_xl + hb_ledge, hb_top], [hb_xl - 1, hb_top]]);
+        polygon([[hb_xr + 1, zb - hb_ledge - 1], [hb_xr - hb_ledge, zb], [hb_xr - hb_ledge, hb_top], [hb_xr + 1, hb_top]]);
     }
 }
-sb_tab_x = 160;
-// Retainer over one end of the Shelly; side = 0 (rear end) or 1 (front end)
-module shelly_tab(side) {
-    c = side == 0 ? sb_a : sb_b;
-    y = side == 0 ? c[0] : c[1] - 3.6;
+module heatsink_bar() {
+    y0 = hs_y0 + hs_dep_y - hb_reach;
     difference() {
-        union() {
-            translate([sb_x0, c[0], sb_top]) cube([sb_x1 + 2.3 - sb_x0, c[1] - c[0], 3.2]);
-            translate([sb_x0, y, sb_top]) cube([dc_x_max - 4 - sb_x0, 3.6, 3.2]);
-        }
-        translate([sb_tab_x, (c[0] + c[1]) / 2, sb_top]) csk_hole(3.2);
-    }
-}
-module psu_post() {
-    difference() {
-        translate([pc_x0, pc_y0, floor_t]) cube([psu_x0 - psu_clear - psu_stop_t - 0.3 - pc_x0, pc_y1 - pc_y0, pc_z0 - floor_t]);
-        translate([floor_screws[2][0], floor_screws[2][1], floor_t - eps]) cylinder(d = add_pilot, h = 9);
-        translate([floor_screws[2][0], floor_screws[2][1], pc_z0 - 9]) cylinder(d = add_pilot, h = 9 + eps);
-    }
-}
-// Clamp over the 5 V module: a bar from the post to the bracket, and two
-// tongues down the middle of the module's front and back faces (its pins are
-// 3.6 mm from its ends). Prints upside down.
-module psu_clamp() {
-    xm = psu_x0 + psu_l / 2;
-    difference() {
-        union() {
-            translate([pc_x0, pc_y0, pc_z0]) cube([sb_x1 - pc_x0, pc_y1 - pc_y0, pc_t]);
-            translate([xm - pc_tw / 2, pc_y0, pc_z0]) cube([pc_tw, lv_ac_y_low - 0.3 - pc_y0, pc_t]);
-            translate([xm - pc_tw / 2, psu_y0 - 0.3 - pc_tt, floor_t + 4]) cube([pc_tw, pc_tt, pc_z0 - floor_t - 4 + eps]);
-            translate([xm - pc_tw / 2, psu_y1 + 0.3, floor_t + 4]) cube([pc_tw, pc_tt - 0.1, pc_z0 - floor_t - 4 + eps]);
-        }
-        translate([floor_screws[2][0], floor_screws[2][1], pc_z0]) csk_hole(pc_t);
-        translate([158, (pc_y0 + pc_y1) / 2, pc_z0]) csk_hole(pc_t);
+        translate([hb_xl + 0.3, y0, heatsink_top_z]) cube([hb_xr - hb_xl - 0.6, fp_in - 0.4 - y0, hb_t]);
+        for (x = hb_sx) translate([x, hb_sy, heatsink_top_z]) csk_hole(hb_t);
     }
 }
 
-// Wago rack: three 221-415 stacked flat, one 221-413 beside them, wire entries
-// toward the SSR. Each sits behind a lip: lift the front edge to pull it out.
-// Stands over the two cable-tie anchors. Prints on its back.
-wr_x1 = wr_x0 + 2 * wr_wall + wr_w5;                 // right side of the tall column's inner wall
-wr_x2 = wr_x1 + wr_w3 + wr_wall;
-wr_y1 = wr_y0 + wr_wall + wr_d + 1.6;
-wr_top = wr_z0 + 3 * wr_bay_h + 3 * wr_shelf;
-module wago_bay(x, w, k) {
-    z = wr_z0 + k * (wr_bay_h + wr_shelf);
-    translate([x, wr_y0 + wr_wall, z]) cube([w, wr_d, wr_bay_h]);
-    hull() {      // mouth, above the lip; the lip's back is a 45-degree ramp
-        translate([x, wr_y0 + wr_wall + wr_d - eps, z]) cube([w, eps, wr_bay_h]);
-        translate([x, wr_y0 + wr_wall + wr_d + wr_lip * 0.7, z + wr_lip]) cube([w, 3, wr_bay_h - wr_lip]);
+// --- 5 V module and Shelly: stops on the floor, one block between them, one clamp
+module side_cradle() {
+    xb = psu_x0 + psu_l + psu_clear;
+    // block between the two: end stop for the module, side wall for the Shelly, screw post
+    translate([xb, 87, floor_t - eps]) cube([sw_x1 - xb, lv_ac_y_low + eps - 87, pc_z0 - 0.2 - floor_t + eps]);
+    translate([sw_x1 - shelly_wall_t, shelly_y0 + 14, floor_t - eps]) cube([shelly_wall_t, lv_ac_y_low + eps - shelly_y0 - 14, pc_z0 - 0.2 - floor_t + eps]);
+    // Shelly: rear stop under its terminals
+    translate([sw_x1 - shelly_wall_t, shelly_y0 - 0.5 - 3, floor_t - eps]) cube([dc_x_max + eps - sw_x1 + shelly_wall_t, 3, shelly_stop_h + eps]);
+    // module: stop at the DC end, and one between its pin groups
+    translate([psu_x0 - psu_clear - psu_stop_t, psu_y0 + 3, floor_t - eps]) cube([psu_stop_t, lv_ac_y_low + eps - psu_y0 - 3, psu_stop_h + eps]);
+    translate([psu_x0 + psu_l / 2 - 7, psu_y0 - 0.4 - 2.4, floor_t - eps]) cube([14, 2.4, psu_stop_h + eps]);
+}
+// Reaches past the module's middle, so neither end can lift; its long edge runs
+// along the pocket wall, so one screw is enough. Same outline all the way
+// through: prints standing on that edge.
+module side_clamp() {
+    zs = floor_t + shelly_h + 0.6;               // case is +/- 0.5
+    y1 = lv_ac_y_low - 0.3;
+    difference() {
+        translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - pc_y0)
+            polygon([[pc_xa, pc_z0], [sw_x1 - 0.1, pc_z0], [sw_x1 - 0.1, zs], [shelly_x0 + pc_reach, zs], [shelly_x0 + pc_reach, zs + 3],
+                     [sw_x1 - 0.1 - pc_wall, zs + 3], [sw_x1 - 0.1 - pc_wall, pc_z0 + pc_t], [pc_xa, pc_z0 + pc_t]]);
+        translate([pc_sx, pc_sy, pc_z0]) csk_hole(pc_t);
     }
 }
-module wago_rack() {
+
+// --- Wagos: four open-topped bays, one bar over all of them
+module wago_bays() {
+    zw = wb_top - 1;
+    difference() {
+        translate([wb_x0 - wb_wall, wall_t - eps, floor_t - eps])
+            cube([wb_d + wb_wall + wb_lip_t, wb_y(3) + wb_t + wb_wall - wall_t + eps, zw - floor_t + eps]);
+        for (k = [0 : 3]) let (z = k == 3 ? wb_top - wb_l3 : floor_t) {
+            translate([wb_x0, wb_y(k), z]) cube([wb_d, wb_t, 40]);
+            translate([wb_x0, wb_y(k) + wb_lip, z]) cube([wb_d + 5, wb_t - 2 * wb_lip, 40]);
+        }
+    }
+    translate([wb_bar_x0, wb_y(3) + wb_t + wb_wall - eps, floor_t - eps]) cube([wb_bar_w, wb_sy + 4.2 - wb_y(3) - wb_t - wb_wall, wb_top - 0.3 - floor_t]);
+}
+// Its rear end tucks into a pocket in the rear wall, one screw holds the other end.
+module wago_bar() {
+    difference() {
+        translate([wb_bar_x0 + 0.2, wall_t - 1.3, wb_top]) cube([wb_bar_w - 0.4, wb_sy + 4.2 - wall_t + 1.3, wb_bar_t]);
+        translate([wb_bar_x0 + wb_bar_w / 2, wb_sy, wb_top]) csk_hole(wb_bar_t);
+    }
+}
+
+// --- CT: plinth and post built in; a sliding jaw and a bar through the CT's window
+ct_bx0 = 37; ct_bx1 = 95; ct_by0 = 7.5; ct_by1 = 36.5;
+module ct_seat() {
+    translate([ct_bx0, ct_by0, floor_t - eps]) cube([ct_bx1 - ct_bx0, ct_by1 - ct_by0, ct_z0 - floor_t + eps]);
+    translate([ct_bx0, ct_by0, floor_t - eps]) cube([ct_x0 - ct_bx0, ct_by1 - ct_by0, ct_post_top - floor_t + eps]);
+}
+module ct_jaw(dep = ct_dep) {
+    x = ct_x0 + dep;
     difference() {
         union() {
-            translate([wr_x0, wr_y0, wr_z0 - wr_shelf]) cube([wr_x1 - wr_x0, wr_y1 - wr_y0, wr_top - wr_z0 + wr_shelf]);
-            translate([wr_x1 - wr_wall, wr_y0, wr_z0 - wr_shelf]) cube([wr_x2 - wr_x1 + wr_wall, wr_y1 - wr_y0, wr_bay_h + 2 * wr_shelf]);
-            translate([wr_x0, wr_y0, floor_t]) cube([wr_wall + 3, wr_y1 - wr_y0, wr_z0 - floor_t]);
-            translate([floor_screws[3][0] - 5, wr_y0, floor_t]) cube([10, wr_y1 - wr_y0, wr_z0 - floor_t]);
-            translate([85.2, wr_y0, floor_t]) cube([wr_x2 - 85.2, wr_y1 - wr_y0, wr_z0 - floor_t]);
+            translate([x, 16, ct_z0]) cube([ct_jaw_l, 12, ct_post_top - ct_z0]);
+            translate([x, 16, ct_z0]) cube([ct_jaw_l, 20.2, ct_foot_h]);
         }
-        for (k = [0 : 2]) wago_bay(wr_x0 + wr_wall, wr_w5, k);
-        wago_bay(wr_x1, wr_w3, 0);
-        for (p = [floor_screws[3], floor_screws[4]]) translate([p[0], p[1], floor_t - eps]) cylinder(d = add_pilot, h = 7.2);
+        translate([x + ct_jaw_s, ct_foot_y, ct_z0]) csk_hole(ct_foot_h);
+        translate([x + ct_jaw_s, ct_yc, ct_post_top - 11]) cylinder(d = add_pilot, h = 11 + eps);
     }
 }
-module retainers() {
-    max_adapter(); heatsink_frame(); heatsink_bar(); side_bracket(); shelly_tab(0); shelly_tab(1);
-    psu_post(); psu_clamp(); wago_rack();
+module ct_bar() {
+    difference() {
+        translate([ct_bx0, ct_yc, ct_bar_z]) rotate([90, 0, 90]) linear_extrude(ct_bx1 - ct_bx0) intersection() {
+            translate([0, ct_bar_r]) circle(ct_bar_r, $fn = 96);
+            translate([-ct_bar_w / 2, 0]) square([ct_bar_w, ct_bar_h]);
+        }
+        translate([ct_bx0 + 3.75, ct_yc, ct_bar_z]) csk_hole(ct_bar_h);
+        for (k = [0, 1]) hull() for (d = [ct_dep_min, ct_dep_max]) translate([ct_x0 + d + ct_jaw_s, ct_yc, ct_bar_z]) {
+            if (k == 0) translate([0, 0, -eps]) cylinder(d = 3.4, h = ct_bar_h + 2 * eps);
+            else translate([0, 0, ct_bar_h - 1.7]) cylinder(d1 = 3.4, d2 = 6.6, h = 1.7 + eps);
+        }
+    }
 }
-module on_back(y) { translate([0, 0, -y]) rotate([90, 0, 0]) children(); }
+
+// --- MAX6675: pedestal, shelf and edge strips on the pocket's rear wall
+module max_pedestal() {
+    x0 = ma_end_x - ma_brd_l - 0.5;
+    zs = ma_hole_z - ma_shelf;
+    w = lv_y_low - eps;
+    // shelf under the board, 45 degrees below
+    yz_extrude(x0, ma_end_x) polygon([[w, zs - 1.4 - ma_ped - 1.4], [ma_ped_y + 1.4, zs - 1], [ma_ped_y + 1.4, zs], [w, zs]]);
+    // round the hole
+    translate([ma_hole_x - 9, w, zs - eps]) cube([14, ma_ped + eps, 2 * ma_shelf]);
+    // behind the terminal block's two edges: takes the screwdriver's push, free of the solder tails
+    translate([ma_hole_x, w, zs - eps]) cube([ma_end_x - ma_hole_x, ma_ped + eps, 1.4]);
+    yz_extrude(ma_hole_x, ma_end_x) polygon([[w, ma_hole_z + 6.7 - ma_ped - 0.3], [ma_ped_y, ma_hole_z + 6.7], [ma_ped_y, ma_hole_z + ma_shelf], [w, ma_hole_z + ma_shelf]]);
+}
+
+// --- Probe lead clamp inside the thermocouple hole: one screw squeezes the
+// braided lead, 3 to 5 mm, between two V grooves; the top's heel stands on the floor
+tl_x0 = 170; tl_x1 = 180.6; tl_y0 = 113.3; tl_y1 = 123.7;
+tl_z = 13; tl_v = 2.2; tl_g = 0.55; tl_t = 4.2; tl_sx = 175.3; tl_sy = 121.2;
+module tl_groove() { yz_extrude(tl_x0 - 1, tl_x1 + 1) translate([tc_gland_y, 0]) rotate(45) square(tl_v * sqrt(2), center = true); }
+module lead_clamp_base() {
+    difference() {
+        translate([tl_x0, tl_y0, floor_t - eps]) cube([dc_x_max + eps - tl_x0, tl_y1 - tl_y0, tl_z - floor_t + eps]);
+        translate([0, 0, tl_z]) tl_groove();
+    }
+}
+module lead_clamp() {
+    difference() {
+        union() {
+            translate([tl_x0, 109.8, tl_z + tl_g]) cube([tl_x1 - tl_x0, 124.6 - 109.8, tl_t]);
+            translate([tl_x0, 109.8, floor_t + 0.1]) cube([tl_x1 - tl_x0, 3.2, tl_z + tl_g - floor_t]);
+        }
+        translate([0, 0, tl_z + tl_g]) tl_groove();
+        translate([tl_sx, tl_sy, tl_z + tl_g]) csk_hole(tl_t);
+    }
+}
+
+// Pilots, slots and notches cut into the shell. None goes through the floor or a wall.
+module mount_cuts() {
+    for (x = hb_sx) translate([x, hb_sy, hb_top - 9]) cylinder(d = add_pilot, h = 9 + eps);
+    translate([pc_sx, pc_sy, pc_z0 - 9.2]) cylinder(d = add_pilot, h = 9 + 1);
+    translate([wb_bar_x0 + wb_bar_w / 2, wb_sy, wb_top - 10]) cylinder(d = add_pilot, h = 11);
+    translate([wb_bar_x0 - 0.1, wall_t - 1.6, wb_top - 0.2]) cube([wb_bar_w + 0.2, 1.6 + eps, wb_bar_t + 0.7]);
+    // CT: bar screw, jaw slot, and the CT's own leads out through the post
+    translate([ct_bx0 + 3.75, ct_yc, ct_post_top - 11]) cylinder(d = add_pilot, h = 11 + eps);
+    hull() for (d = [ct_dep_min, ct_dep_max]) translate([ct_x0 + d + ct_jaw_s, ct_foot_y, ct_z0 - 6]) cylinder(d = ct_slot_w, h = 6 + eps);
+    translate([ct_bx0 - 1, ct_yc - 6, ct_z0]) cube([ct_x0 - ct_bx0 + 1 + eps, 12, 5]);
+    // MAX6675 screw slot, blind: the pocket wall stays whole
+    hull() for (d = [-ma_adj[0], ma_adj[1]]) translate([ma_hole_x + d, lv_y_low + 0.2, ma_hole_z]) rotate([-90, 0, 0]) cylinder(d = ma_slot_w, h = 10);
+    translate([tl_sx, tl_sy, tl_z - 9]) cylinder(d = add_pilot, h = 9 + eps);
+}
+
+// Every mount screw: head position, driver from "up" or "front". Read by verify_enclosure.py
+for (d = [
+    ["CT bar into the post", ct_bx0 + 3.75, ct_yc, ct_bar_z + ct_bar_h, "up", "M3x16 csk"],
+    ["CT bar into the jaw", ct_x0 + ct_dep + ct_jaw_s, ct_yc, ct_bar_z + ct_bar_h, "up", "M3x16 csk"],
+    ["CT jaw into the plinth", ct_x0 + ct_dep + ct_jaw_s, ct_foot_y, ct_z0 + ct_foot_h, "up", "M3x10 csk"],
+    ["Wago bar", wb_bar_x0 + wb_bar_w / 2, wb_sy, wb_top + wb_bar_t, "up", "M3x10 csk"],
+    ["5 V and Shelly clamp", pc_sx, pc_sy, pc_z0 + pc_t, "up", "M3x10 csk"],
+    ["heatsink bar 1", hb_sx[0], hb_sy, heatsink_top_z + hb_t, "up", "M3x10 csk"],
+    ["heatsink bar 2", hb_sx[1], hb_sy, heatsink_top_z + hb_t, "up", "M3x10 csk"],
+    ["probe lead clamp", tl_sx, tl_sy, tl_z + tl_g + tl_t, "up5", "M3x10 csk"],
+    ["MAX6675 board", ma_hole_x, ma_ped_y + ma_brd_t + 2.6, ma_hole_z, "front", "M3x6 pan"],
+]) echo(str("DRV|", d[0], "|", d[1], "|", d[2], "|", d[3], "|", d[4], "|", d[5]));
+module retainers() { heatsink_bar(); side_clamp(); wago_bar(); ct_jaw(); ct_bar(); lead_clamp(); }
+
 
 // ============================================================================
 //  Front panel — modelled in PRINT coordinates: u = box X, v = box Z,
@@ -1348,17 +1284,6 @@ module heatsink_fence() {
     }
 }
 
-// Shelly pocket against the USB wall: two ribs and a low lip.
-module shelly_pocket() {
-    iw = shelly_w + 2 * shelly_clear;
-    it = shelly_t + 2 * shelly_clear;
-    for (y = [shelly_y0 - shelly_rib_t, shelly_y0 + iw])
-        translate([dc_x_max - it - shelly_rib_t, y, floor_t - eps])
-            cube([it + shelly_rib_t + eps, shelly_rib_t, shelly_rib_h + eps]);
-    translate([dc_x_max - it - shelly_rib_t, shelly_y0 - shelly_rib_t, floor_t - eps])
-        cube([shelly_rib_t, iw + 2 * shelly_rib_t, shelly_lip_h + eps]);
-}
-
 os_coupon_cuts   = [24.5, 24.75, 25.0];
 os_coupon_panels = [os_panel_t - 0.5, os_panel_t, os_panel_t + 0.5];
 module oven_socket_coupon() {
@@ -1422,26 +1347,32 @@ keepouts = [
               [inlet_center_x + inlet_cutout_w / 2, wall_t + inlet_body_depth + inlet_wire_clearance_depth, inlet_center_z + inlet_cutout_h / 2]],
     ["oven_socket", [os_panel_t, os_center_y - os_face / 2, os_center_z - os_face / 2],
                     [os_depth, os_center_y + os_face / 2, os_center_z + os_face / 2]],
-    ["shelly", [dc_x_max - shelly_clear - shelly_t, shelly_y0 + shelly_clear, floor_t],
-               [dc_x_max - shelly_clear, shelly_y0 + shelly_clear + shelly_w, floor_t + shelly_h]],
-    // v13.4: 5 V module on its cradle, and its pins and sleeved leads in front of it
+    ["shelly", [shelly_x0, shelly_y0, floor_t], [shelly_x1, shelly_y1, floor_t + shelly_h]],
+    // wires straight out of the Shelly's terminals (its two ends are solid case)
+    ["shelly_wires", [shelly_x0 + 2, shelly_y0 - 12, floor_t + 3.4], [shelly_x1 - 2, shelly_y0, floor_t + shelly_h - 3.4]],
     ["psu_5v", [psu_x0, psu_y0, psu_z0], [psu_x0 + psu_l, psu_y1, psu_z1]],
-    // (v13.5: at the module's two ends; the clamp's front tongue stands between them)
+    // its pins sit near the two ends; the front stop stands between them
     ["psu_5v_leads_dc", [psu_x0, psu_y0 - psu_pin_zone, psu_z0], [psu_x0 + 12, psu_y0, psu_z1]],
     ["psu_5v_leads_ac", [psu_x0 + psu_l - 12, psu_y0 - psu_pin_zone, psu_z0], [psu_x0 + psu_l, psu_y0, psu_z1]],
     ["kp200_body", [kp_center_x - kp_body_x / 2, kp_center_y - kp_body_y / 2, kp_bottom_z],
                    [kp_center_x + kp_body_x / 2, kp_center_y + kp_body_y / 2, shell_h]],
-    // v13.5: Wagos in their rack, the space in front of their wire entries, and what is left for the meter's CT
-    for (k = [0 : 2]) [str("wago_415_", k + 1), [wr_x0 + wr_wall + 0.3, wr_y0 + wr_wall + 0.1, wr_z0 + 0.05 + k * (wr_bay_h + wr_shelf)],
-                       [wr_x0 + wr_wall + 30.3, wr_y0 + wr_wall + 18.7, wr_z0 + 8.45 + k * (wr_bay_h + wr_shelf)]],
-    ["wago_413", [wr_x1 + 0.3, wr_y0 + wr_wall + 0.1, wr_z0 + 0.05], [wr_x1 + 19.1, wr_y0 + wr_wall + 18.7, wr_z0 + 8.45]],
-    ["wago_wires", [jz_x0, wr_y1 + 0.1, floor_t + tie_h + 0.1], [inlet_center_x - inlet_face_w / 2 - 1, jz_y1, wr_top]],
-    ["ct_space", [wr_x1 + 0.1, wall_t + 0.4, wr_z0 + wr_bay_h + wr_shelf + 0.1], [inlet_center_x - inlet_face_w / 2 - 1, wr_y1, wr_top]],
+    // Wagos on their ends, and the channel in front of their wire entries
+    for (k = [0 : 2]) [str("wago_415_", k + 1), [wb_x0 + 0.2, wb_y(k) + 0.2, floor_t], [wb_x0 + 18.8, wb_y(k) + 8.6, wb_top - 0.02]],
+    ["wago_413", [wb_x0 + 0.2, wb_y(3) + 0.2, wb_top - wb_l3], [wb_x0 + 18.8, wb_y(3) + 8.6, wb_top - 0.04]],
+    ["wago_wires", [wb_x1 + wb_lip_t + 0.1, wall_t, floor_t], [dc_x_max, wb_y(3) + wb_t, 42]],
+    // v13.6: the meter's CT (body with its window left open, hinge and latch) and the oven wire through it
+    ["ct_lower", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_z0 + 0.02], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_bar_z - 0.02]],
+    ["ct_side_r", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_bar_z], [ct_x0 + ct_dep - 0.02, ct_yc - ct_win / 2, ct_bar_z + ct_win]],
+    ["ct_side_f", [ct_x0 + 0.02, ct_yc + ct_win / 2, ct_bar_z], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_bar_z + ct_win]],
+    ["ct_cap", [ct_x0 + 0.02, ct_yc - ct_w / 2, ct_bar_z + ct_win + 0.02], [ct_x0 + ct_dep - 0.02, ct_yc + ct_w / 2, ct_z0 + ct_h]],
+    ["ct_ear_r", [ct_x0 + 3, wall_t + 0.2, ct_z0 + 16], [ct_x0 + ct_dep - 3, ct_yc - ct_w / 2, ct_z0 + 34]],
+    ["ct_ear_f", [ct_x0 + 3, ct_yc + ct_w / 2, ct_z0 + 16], [ct_x0 + ct_dep - 3, jz_y1, ct_z0 + 34]],
+    ["ct_wire", [jz_x0, ct_yc - 4, ct_bar_z + ct_bar_h + 0.1], [94, ct_yc + 4, ct_bar_z + ct_win - 0.1]],
     // Display board (NM-CYD-C5) — LCM, PCB + back-side parts, cable plugs above, speaker plug below, USB-C plug
     ["crow_lcm", [bx(crow_lcm_x0), crow_pcb_front_y, crow_cz - crow_lcm_h / 2],
                  [bx(crow_lcm_x1), crow_pcb_front_y + crow_lcm_t, crow_cz + crow_lcm_h / 2]],
     // PCB + back-side parts. v13.5: the 5.55 mm depth allowance is for the tallest parts; in the
-    // window where the MAX6675 adapter's strap stands the STEP's tallest part reaches back to Y 129.79
+    // window beside the MAX6675 board the STEP's tallest part reaches back to Y 129.79
     // (a button), and below that window to Y 126.65 (the speaker jack).
     ["crow_pcb", [bx(-crow_pcb_w / 2), crow_y_back, bz(crow_pcb_h / 2)], [crow_win_a[0], crow_pcb_front_y, bz(-crow_pcb_h / 2)]],
     ["crow_pcb_2", [crow_win_a[1], crow_y_back, bz(crow_pcb_h / 2)], [bx(crow_pcb_w / 2), crow_pcb_front_y, bz(-crow_pcb_h / 2)]],
@@ -1455,7 +1386,7 @@ keepouts = [
                       [bx(crow_spk_x1) + 1, crow_pcb_back_y, bz(crow_pcb_h / 2)]],
     ["usb_plug", [bx(crow_pcb_w / 2), crow_usb_cy - usb_plug_t / 2, crow_usb_cz - usb_plug_w / 2],
                  [box_w + 25, crow_usb_cy + usb_plug_t / 2, crow_usb_cz + usb_plug_w / 2]],
-    // v13.5: MAX6675 board upright on its adapter, terminal block, plugs on its bent header, thermocouple fork lugs
+    // v13.5: MAX6675 board upright on its pedestal, terminal block, plugs on its bent header, thermocouple fork lugs
     ["max6675", [ma_end_x - ma_brd_l, ma_ped_y + 0.02, ma_hole_z - ma_brd_w / 2], [ma_end_x, ma_ped_y + ma_brd_t + 2.5, ma_hole_z + ma_brd_w / 2]],
     ["max6675_terminals", [ma_end_x - 11.5, ma_ped_y + ma_brd_t + 2.5, ma_hole_z - ma_brd_w / 2], [ma_end_x, ma_ped_y + ma_brd_h, ma_hole_z + ma_brd_w / 2]],
     ["max6675_plugs", [ma_end_x - ma_brd_l - 27, ma_ped_y, ma_hole_z - 6.6], [ma_end_x - ma_brd_l - 0.6, ma_ped_y + 9, ma_hole_z + 6.6]],
@@ -1463,8 +1394,9 @@ keepouts = [
     // DROK meter body under the lid, and its terminal/wire zone below it
     ["drok_meter", [drok_center_x - drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d],
                    [drok_center_x + drok_body_l / 2, drok_center_y + drok_body_w / 2, shell_h]],
-    ["drok_terminals", [drok_center_x - drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d - drok_wire_zone],
-                       [drok_center_x + drok_body_l / 2, drok_center_y + drok_body_w / 2, shell_h - drok_body_d]]
+    // KWS-AC301 photos: one green block recessed in the short end left of the text (+X here), wires leave sideways
+    ["drok_terminals", [drok_center_x + drok_body_l / 2, drok_center_y - drok_body_w / 2, shell_h - drok_body_d - drok_wire_zone],
+                       [drok_center_x + drok_body_l / 2 + 12, drok_center_y + drok_body_w / 2, shell_h]]
 ];
 for (k = keepouts) echo(str("KO|", k[0], "|", k[1][0], "|", k[1][1], "|", k[1][2], "|", k[2][0], "|", k[2][1], "|", k[2][2]));
 
