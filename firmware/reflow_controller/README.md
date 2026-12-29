@@ -2,7 +2,7 @@
 
 Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of the SSR, safety aborts, and a heartbeat to the Shelly 1PM Gen4 so the Shelly cuts the oven if this board hangs.
 
-> ⚠️ Not yet run on hardware. It compiles with the real toolchains (NM-CYD-C5: Arduino-ESP32 core 3.3.x and 4.0 with LovyanGFX 1.3.1; CrowPanel: core 3.x with TFT_eSPI 2.5.43), and it runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 27 scenarios for each board). That tests the build and the logic, not the hardware. The first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 5).
+> ⚠️ Not yet run on hardware. It compiles with the real toolchains (NM-CYD-C5: Arduino-ESP32 core 3.3.x and 4.0 with LovyanGFX 1.3.1; CrowPanel: core 3.x with TFT_eSPI 2.5.43), and it runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 31 scenarios for each board). That tests the build and the logic, not the hardware. The first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 5).
 
 ## Files
 

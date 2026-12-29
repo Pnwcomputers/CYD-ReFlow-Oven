@@ -281,6 +281,75 @@ void heater_dead() {
   checkSafeAfterAbort();
 }
 
+// Probe reads over HARD_MAX_C while the SSR is on: loop() must cut the heat on
+// that same reading, not wait for the once-a-second safety check.
+void over_max_ssr_on() {
+  boot();
+  CHECK(startRun_(0));
+  run(20);
+  // Start right after a safety check, with the SSR on for the whole PWM window.
+  CHECK(until([] { return sim::ssrConducting() && duty >= 1 && millis() - lastControlMs <= 1; }, 10));
+  uint32_t lastCheck = lastControlMs;
+  sim::oven.tempC = 700;
+  CHECK(until([] { return mode == Mode::Aborted; }, 5));
+  CHECK(aborted("Over max temperature"));
+  CHECK(lastControlMs == lastCheck);                        // before the next safety check
+  checkSafeAfterAbort();
+}
+
+// The oven drifts over HARD_MAX_C with the SSR already off, still less than
+// OVERSHOOT_ABORT_C above the profile: the once-a-second safety check ends the
+// run. This is the end of the SAC305 peak, where the PID, looking ahead to the
+// cooling, asks for no heat.
+void over_max_ssr_off() {
+  boot();
+  CHECK(startRun_(2));
+  CHECK(until([] { return mode != Mode::Running || profT >= prof().cool_start_s - 8; }, 15 * 60));
+  CHECK(mode == Mode::Running);
+  sim::oven.tempC = HARD_MAX_C - 4;
+  sim::oven.elementW = 0;
+  run(3);
+  CHECK(mode == Mode::Running && !sim::ssrConducting());    // hot, but under the limit
+  sim::oven.tempC = HARD_MAX_C + 4;
+  bool heated = false;
+  CHECK(until([&] { heated = heated || sim::ssrConducting(); return mode == Mode::Aborted; }, 3));
+  CHECK(!heated);
+  CHECK(aborted("Over max temperature"));
+  checkSafeAfterAbort();
+}
+
+// Hotter than the profile by more than OVERSHOOT_ABORT_C, far below HARD_MAX_C.
+void too_far_above_profile() {
+  boot();
+  CHECK(startRun_(1));
+  run(60);
+  sim::oven.elementW = 0;
+  sim::oven.tempC = profileSetpoint(prof(), profT) + OVERSHOOT_ABORT_C - 8;
+  run(3);
+  CHECK(mode == Mode::Running);                             // a smaller overshoot must carry on
+  sim::oven.tempC = profileSetpoint(prof(), profT) + OVERSHOOT_ABORT_C + 10;
+  CHECK(sim::oven.tempC < HARD_MAX_C - 50);
+  CHECK(until([] { return mode == Mode::Aborted; }, 4));
+  CHECK(aborted("Too far above profile"));
+  checkSafeAfterAbort();
+}
+
+// A very weak oven: it warms just fast enough to pass the no-rise check, so the
+// profile clock keeps holding and only the run limit can end the run.
+void max_run_time() {
+  sim::oven.powerW = 90;
+  sim::oven.lossWperC = 0;
+  boot();
+  CHECK(startRun_(1));
+  double t0 = sim::seconds();
+  CHECK(until([] { return mode != Mode::Running; }, MAX_RUN_MS / 1000.0 + 60));
+  CHECK(aborted("Max run time exceeded"));
+  double after = sim::seconds() - t0;
+  printf("    aborted %.0f s after heating started, oven at %.0f C\n", after, sim::oven.tempC);
+  CHECK(after >= MAX_RUN_MS / 1000.0 && after <= MAX_RUN_MS / 1000.0 + 2);
+  checkSafeAfterAbort();
+}
+
 // SSR already failed closed: the check before heating must refuse to run.
 void ssr_stuck_before_start() {
   sim::oven.ssrShorted = true;
@@ -489,6 +558,10 @@ const Scenario SCENARIOS[] = {
   {"Shelly silent for 6 s during a run (must carry on)", shelly_slow_for_6s},
   {"Shelly lost for good during a run", shelly_lost_mid_run},
   {"heating element dead", heater_dead},
+  {"over 260 C with the SSR on", over_max_ssr_on},
+  {"over 260 C with the SSR off", over_max_ssr_off},
+  {"too far above the profile", too_far_above_profile},
+  {"run longer than 15 minutes", max_run_time},
   {"SSR already stuck on at START", ssr_stuck_before_start},
   {"SSR fails closed during a run", ssr_fails_closed_mid_run},
   {"Shelly refuses to close (script lockout)", shelly_refuses_to_close},

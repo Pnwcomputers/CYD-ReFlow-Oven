@@ -18,6 +18,9 @@ Needs `g++` with C++17 (Linux, macOS, or WSL on Windows). Node.js is optional: w
 | Thermocouple unplugged (before or during a run), data wire shorted | Abort within about 2 s |
 | START with the oven hot, the Shelly unreachable, or Wi-Fi down | Refuse to heat |
 | Wi-Fi drops for 8 s, or the Shelly is silent for 6 s | Carry on |
+| Oven over 260 °C | Cut the heat on the same reading if the SSR is on, and end the run within a second if it is off |
+| Oven more than 30 °C above the profile | Abort ("Too far above profile"); a smaller overshoot carries on |
+| A run that never catches up with its profile | Abort after 15 minutes ("Max run time exceeded") |
 | Shelly lost for good | Abort before the Shelly's own 30 s timeout |
 | Heating element dead | Abort ("No temp rise") |
 | SSR already failed closed | Refuse to start ("SSR stuck on") |

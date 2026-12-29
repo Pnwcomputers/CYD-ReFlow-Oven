@@ -35,7 +35,7 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 | **Controller board** | 🟡 Ported, not yet on the bench | The Amazon "NerdMiner 2.8" 2-pack (2026-11) arrived as RockBase **NM-CYD-C5** boards (ESP32-C5, CYD footprint), not the Elecrow CrowPanel 2.8 this repo was written for. v13.3 refits the enclosure to it; the pin map, wiring sheets, firmware and bench test are now for it too (CN1 + P1, two 1.25 mm cables). Screen orientation and colours are to be confirmed on the bench |
 | **AC distribution** | ✅ Validated | Inlet → Shelly → KP200 branch energized and confirmed on the earlier build. Shelly joins Wi-Fi and reports metering; since v13.4 the display is powered inside the box by a Mean Well IRM-05-5 5 V module (the KP200 is an accessory outlet only) |
 | **Oven load path** | ⬜ Not yet wired | Shelly `O` → CT clamp → SSR → oven socket |
-| **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. Compiles with the real ESP32-C5 toolchain (no warnings). The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 27 scenarios, each of the three boards) |
+| **Reflow firmware** | 🟡 Written and PC-tested, not yet run on hardware | `firmware/reflow_controller/`: four profiles, PID with slow-PWM, safety aborts, touch UI, Shelly heartbeat, stuck-SSR check. Compiles with the real ESP32-C5 toolchain (no warnings). The real sketch runs on a PC against a simulated oven and Shelly ([`firmware/host_test/`](firmware/host_test/README.md): 31 scenarios, each of the three boards) |
 | **Shelly supervisor script** | 🟡 Written and PC-tested, not yet installed | `firmware/shelly/reflow_supervisor.js`: max on-time, over-temperature, power-while-idle, and a 5-minute lockout after any trip |
 | **Metering** | 🟡 Designed in | DROK AC multimeter ([B0B3WVG2V9](https://www.amazon.com/dp/B0B3WVG2V9)) snaps into the lid; its split-core CT goes on the wire feeding the SSR and oven, in its own screwed mount |
 | **Enclosure** | 🟡 v14.0 modelled, checked in CAD and a slicer only | OpenSCAD parametric design, **184 × 140 × 83 mm, ASA** (v12 was 250 × 155: a third less bench area with the same parts), prints on a Bambu X1C without supports. Checked by surface scan, interference test, retention test and probe-ray test (see [Slicer Configurations](#slicer-configurations)). **Open:** the CT and MAX6675 mounts are sized from drawings and a photo, with adjustment |
@@ -139,7 +139,7 @@ CYD-ReFlow-Oven/
 │   │   └── README.md                               #    Setup, run flow, aborts, bench order, tuning
 │   ├── shelly/reflow_supervisor.js                 # Supervisor script that runs on the Shelly itself
 │   └── host_test/                                  # ✅ Runs the real firmware on a PC against a simulated oven and Shelly
-│       ├── run.sh                                  #    Build + run: Arduino-prototype check, 27 scenarios per board, Shelly script tests
+│       ├── run.sh                                  #    Build + run: Arduino-prototype check, 31 scenarios per board, Shelly script tests
 │       ├── host_test.cpp                           #    The scenarios
 │       ├── stubs/                                  #    Simulated clock, pins, MAX6675, oven, Shelly; Arduino stand-ins
 │       ├── shelly_script_test.js                   #    Tests reflow_supervisor.js under Node.js
@@ -355,7 +355,7 @@ The CrowPanel 2.8 is still supported by the firmware (`BOARD_CROWPANEL_28`); its
 
 ### Reflow controller (`firmware/reflow_controller/`)
 
-> ⚠️ **Not yet run on hardware.** It compiles with the real ESP32 toolchain (Arduino-ESP32 3.3.13 and 4.0.0 for the NM-CYD-C5, 3.3.13 for the CrowPanel, no warnings), and the sketch runs on a PC against a simulated oven, thermocouple chip and Shelly ([`firmware/host_test/`](firmware/host_test/README.md), 27 scenarios for each supported board). That tests the logic, not the hardware: the display, touch and the real Shelly are untested until the first runs, which belong on the bench with a lamp as the load.
+> ⚠️ **Not yet run on hardware.** It compiles with the real ESP32 toolchain (Arduino-ESP32 3.3.13 and 4.0.0 for the NM-CYD-C5, 3.3.13 for the CrowPanel, no warnings), and the sketch runs on a PC against a simulated oven, thermocouple chip and Shelly ([`firmware/host_test/`](firmware/host_test/README.md), 31 scenarios for each supported board). That tests the logic, not the hardware: the display, touch and the real Shelly are untested until the first runs, which belong on the bench with a lamp as the load.
 
 Setup, in short (the [firmware README](firmware/reflow_controller/README.md) has every step):
 

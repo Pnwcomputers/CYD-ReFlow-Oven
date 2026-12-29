@@ -17,16 +17,6 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 
 ## Open
 
-### OVEN-01: Every abort in the firmware README has a PC test
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** The README says the PC test runs every abort. Three have no scenario: "Over max temperature", "Too far above profile" and "Max run time exceeded". All three fired correctly in throwaway scenarios on Dec 29, so this adds tests and changes no firmware.
-- **Where:** firmware/host_test/host_test.cpp, firmware/host_test/README.md, README.md (the "27 scenarios" counts)
-- **Done when:** `run.sh` has a scenario for each of the three on all three boards, and taking any one of those checks out of `safetyChecks()` makes its scenario fail. For "Over max temperature" the test has to cover both places that raise it.
-- **Issue:** none yet
-
 ### OVEN-02: The guides agree with each other and with v14.0
 
 - **Milestone:** M1
@@ -110,3 +100,4 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 ## Done
 
 - OVEN-00: Firmware tests, tool checks and this roadmap run on GitHub for every pull request (Dec 29, 2026)
+- OVEN-01: Every abort in the firmware README has a PC test on all three boards, and taking out any one of the last three checks makes its scenario fail (Dec 29, 2026)
