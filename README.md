@@ -8,7 +8,7 @@ This is a custom-built, cost-conscious reflow toaster oven controller for solder
 
 The controller is housed in a standalone, 3D-printed bench enclosure next to the toaster oven. The touchscreen sits in **landscape on the front panel** (the long side). A panel meter in the lid shows what the oven is drawing.
 
-**Current version: v14.0** (compact enclosure, wiring sheets and firmware all in this repo). Not yet assembled or run as a complete unit.
+**Current version: v14.0** (compact enclosure, wiring sheets and firmware all in this repo). Not yet assembled or run as a complete unit. Plans are in [ROADMAP.md](ROADMAP.md) and the next steps in [TODO.md](TODO.md).
 
 | If you want to… | Go to |
 | :--- | :--- |
@@ -503,7 +503,11 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 
 ## 🚧 Roadmap & Known Issues
 
-### Completed Milestones ✅
+What is proven, what is not, and the milestones are in [ROADMAP.md](ROADMAP.md). The open items, in order, are in [TODO.md](TODO.md). Background for several of them: the [Oct 2026 design review](docs/DESIGN-REVIEW-2026-10.md).
+
+<details>
+<summary>Completed milestones up to v14.0</summary>
+
 * [x] Enclosure dimensions coupon-validated against physical AC components.
 * [x] Successfully printed and verified structural bottom shell (v9.6).
 * [x] Smart shutoff device selected: Shelly 1PM Gen4.
@@ -523,36 +527,7 @@ Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md]
 * [x] Compact enclosure: 184 × 140 × 83 mm, display in a pocket behind the front panel (v13.0).
 * [x] Parts on hand, including the 14 AWG / 15 A C13 cord and a 15 A time-delay inlet fuse. Display boards ordered (2026-11).
 
-### Open Action Items 🛠️
-
-**Print:**
-* [ ] Print the coupons (ASA, unchanged since v12); set `os_cut` / `os_panel_t`; confirm the inlet snaps in.
-* [ ] Print the DROK meter coupon; note which cell fits; re-export the lid if it isn't the middle 3.0 mm cell.
-* [ ] Slice the three parts in Bambu Studio and confirm there is no support warning.
-* [ ] Print the pilot-hole coupon and the v13.3 display coupon (NM-CYD-C5).
-* [ ] Print the v14.0 bottom and its clamps kit, in ASA.
-* [x] v13.3 front panel and v13.2 lid: a lid and a panel are printed (2026-12-27; versions to be confirmed).
-* [ ] Fit the Mean Well IRM-05-5 and solder its 5 V pair to the board's S3 / S1 pads.
-* [ ] Check the meter's CT against its mount (three measurements, build guide step 4.6); check the MAX6675 board against its pedestal.
-
-**Bench (USB power only, no mains):**
-* [ ] NM-CYD-C5 bench checks (build guide section 3): colour bars and orientation, SSR drive voltage, SSR off through reset, thermocouple reading.
-* [ ] First flash of `firmware/reflow_controller/` from the Arduino IDE; confirm `TFT_ROTATION` and touch calibration.
-* [ ] SSR wired, no mains, `SHELLY_REQUIRED false`: START, watch the SSR LED pulse and the CSV output; pull the thermocouple plug and confirm it aborts. Set `SHELLY_REQUIRED true` again afterwards.
-
-**Wire:**
-* [ ] Check there is a third 5-port Wago (221-415) for the hot junction.
-* [ ] Wire Shelly `O` through the CT clamp to SSR `T1`, and SSR `T2` to the oven socket hot (narrow slot); neutral and ground via Wagos; meter leads.
-* [ ] Confirm the inlet fuse body is ceramic, and record the rating molded on the FILSHU module.
-* [ ] Open the oven and choose the probe's hole ([build guide, section 5](docs/BUILD-GUIDE.md#5-probe-in-the-oven)).
-
-**First power and tuning:**
-* [ ] Configure the Shelly (table above) and install the supervisor script.
-* [ ] Lamp-load test from the build guide, section 6, then with the firmware and `SHELLY_REQUIRED true`. This is the first time the firmware talks to the real Shelly: confirm the serial log shows `# SSR off, Shelly reads 0.0 W` (or close to it) and no `Shelly status not understood` line.
-* [ ] Dummy-load thermal run: log the Shelly's own temperature (`temperature.tC`) during 10 min at 100 % and 30 min at 50 % with the lid closed. The SSR can dissipate up to 15.4 W (9.6 A × 1.6 V max drop); the Shelly is rated to 40 °C ambient.
-* [ ] First oven run empty, on the low-temp or bake profile; then tune the PID from the CSV log.
-
-Background for several of these: the [Oct 2026 design review](docs/DESIGN-REVIEW-2026-10.md).
+</details>
 
 ---
 

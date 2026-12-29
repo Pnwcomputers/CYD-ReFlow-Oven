@@ -1,0 +1,44 @@
+name: Checks
+
+# Software checks on a PC. Nothing here touches a real board, Shelly or oven:
+# a green run says the logic behaves in the simulator, not that the hardware does.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 13 * * 1"   # Mondays, 13:23 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Firmware against the simulated oven and Shelly, all three boards
+        run: ./firmware/host_test/run.sh
+
+      # run.sh skips this one without a word of failure if Node.js is missing, so ask for it by name.
+      - name: Shelly supervisor script
+        if: ${{ !cancelled() }}
+        run: node firmware/host_test/shelly_script_test.js
+
+      - name: Tools have no syntax errors
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m compileall -q -f tools
+          node --check tools/render_diagrams.js
+
+      - name: Wiring sheets (SVG) match the script that draws them
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/make_wiring_diagrams.py
+          git diff --exit-code --stat -- docs/wiring
+
+      - name: ROADMAP.md and TODO.md keep the shared layout
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/check_roadmap.py
