@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the real firmware for the PC and runs it against a simulated oven and
-# Shelly, once per supported board (NM-CYD-C5, CrowPanel 2.8, Freenove 3.5"), then tests the Shelly script with Node.js.
+# Shelly, once per supported board (NM-CYD-C5, CrowPanel 2.8, Freenove 3.5"), checks that the bench sketch uses the
+# same pins and screen settings, then tests the Shelly script with Node.js.
 # Needs g++ (C++17). Node.js is optional: without it the Shelly script test is skipped.
 #   ./run.sh              all scenarios
 #   ./run.sh "Wi-Fi"      only scenarios whose name contains "Wi-Fi"
@@ -37,6 +38,13 @@ else
 fi
 echo
 
+# Selects one board in a copy of config.h or bench_test.ino.
+select_board() {
+  sed -i -E -e 's|^(// )?#define BOARD_([A-Z0-9_]+)|// #define BOARD_\2|' \
+            -e "s|^// #define BOARD_$1\\b|#define BOARD_$1|" "$2"
+  [ "$(grep -c '^#define BOARD_' "$2")" = 1 ]
+}
+
 # Every supported board: the same sources with that board selected in a copy of
 # config.h (the repo's own choice is one of them).
 for board in NM_CYD_C5 CROWPANEL_28 FREENOVE_S3_35; do
@@ -44,15 +52,43 @@ for board in NM_CYD_C5 CROWPANEL_28 FREENOVE_S3_35; do
   mkdir -p "$dir"
   cp "$fw"/*.h "$fw"/*.ino "$dir/"
   rm -f "$dir/secrets.h"
-  sed -i -E -e 's|^(// )?#define BOARD_([A-Z0-9_]+)|// #define BOARD_\2|' \
-            -e "s|^// #define BOARD_${board}\\b|#define BOARD_${board}|" "$dir/config.h"
-  if [ "$(grep -c '^#define BOARD_' "$dir/config.h")" != 1 ]; then
+  if ! select_board "$board" "$dir/config.h"; then
     echo "FAILED: could not select BOARD_$board in a copy of config.h"; status=1; continue
   fi
   echo
   g++ "${flags[@]}" -I "$here/stubs" -I "$dir" "$here/host_test.cpp" -o "$build/host_test_$board"
   "$build/host_test_$board" "$@" || status=1
 done
+
+# The bench sketch keeps its own copy of the pins and the display setup. Both
+# copies must hold the same values (it does not support the Freenove board).
+echo
+for board in NM_CYD_C5 CROWPANEL_28; do
+  dir="$build/bench_$board"
+  mkdir -p "$dir"
+  cp "$fw"/*.h "$here/../bench_test/bench_test.ino" "$dir/"
+  if select_board "$board" "$dir/config.h" && select_board "$board" "$dir/bench_test.ino" \
+      && g++ "${flags[@]}" -I "$here/stubs" -I "$dir" "$here/print_pins.cpp" -o "$dir/firmware_pins" \
+      && g++ "${flags[@]}" -DBENCH -I "$here/stubs" -I "$dir" "$here/print_pins.cpp" -o "$dir/bench_pins" \
+      && diff <("$dir/firmware_pins") <("$dir/bench_pins"); then
+    echo "Bench sketch, $board: same pins as config.h"
+  else
+    echo "FAILED: for $board, bench_test.ino does not build or differs from config.h (< config.h, > bench sketch)"
+    status=1
+  fi
+done
+# Every "c.name = value;" of the display class, one per line, comments left out.
+display_setup() {
+  sed -n -e 's|//.*||' -e '/^class LGFX_NmCydC5/,/^};/p' "$1" | tr ';' '\n' \
+    | sed -n -E 's/^[ ]*[a-z]\.([a-z0-9_]+)[ ]*=[ ]*(.*)$/\1 = \2/p'
+}
+if [ "$(display_setup "$fw/board.h" | wc -l)" -ge 40 ] \
+    && diff <(display_setup "$fw/board.h") <(display_setup "$here/../bench_test/bench_test.ino"); then
+  echo "Bench sketch, NM_CYD_C5: same display setup as board.h"
+else
+  echo "FAILED: the display setup in bench_test.ino and board.h differs (< board.h, > bench sketch)"
+  status=1
+fi
 
 echo
 if command -v node >/dev/null 2>&1; then

@@ -37,16 +37,6 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 - **Done when:** a job of its own builds `reflow_controller` and `bench_test` for the ESP32C5 Dev Module with pinned core and library versions in under 10 minutes, a deliberate mistake makes it fail, and both READMEs name a version that was built.
 - **Issue:** none yet
 
-### OVEN-04: The bench sketch can't drift from the real firmware
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** `bench_test.ino` keeps its own copy of the pins and display setup. The pins match `config.h` today, but on line 70 two display settings (`dlen_16bit`, `bus_shared`) sit behind a `//` and never run. LovyanGFX's own defaults are the same values, so it should change nothing on screen.
-- **Where:** firmware/bench_test/bench_test.ino, firmware/reflow_controller/config.h, firmware/reflow_controller/board.h, firmware/host_test/run.sh
-- **Done when:** the two settings are real code, and `run.sh` fails when a pin or `TFT_ROTATION` in the bench sketch differs from `config.h` for the same board. The screen itself is checked in OVEN-07.
-- **Issue:** none yet
-
 ### OVEN-05: One 15-minute limit ends a run, not two at once
 
 - **Milestone:** M3
@@ -100,4 +90,5 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 ## Done
 
 - OVEN-00: Firmware tests, tool checks and this roadmap run on GitHub for every pull request (Dec 29, 2026)
-- OVEN-01: Every abort in the firmware README has a PC test on all three boards, and taking out any one of the last three checks makes its scenario fail (Dec 29, 2026)
+- OVEN-01: Every abort in the firmware README has a PC test on all three boards, and removing any one of the three newly tested checks makes its scenario fail (Dec 29, 2026)
+- OVEN-04: The two display settings in the bench sketch are real code, and the PC test fails when its pins, rotation or display setup differ from the firmware (Dec 29, 2026)

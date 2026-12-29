@@ -139,8 +139,9 @@ CYD-ReFlow-Oven/
 │   │   └── README.md                               #    Setup, run flow, aborts, bench order, tuning
 │   ├── shelly/reflow_supervisor.js                 # Supervisor script that runs on the Shelly itself
 │   └── host_test/                                  # ✅ Runs the real firmware on a PC against a simulated oven and Shelly
-│       ├── run.sh                                  #    Build + run: Arduino-prototype check, 31 scenarios per board, Shelly script tests
+│       ├── run.sh                                  #    Build + run: Arduino-prototype check, 31 scenarios per board, bench sketch comparison, Shelly script tests
 │       ├── host_test.cpp                           #    The scenarios
+│       ├── print_pins.cpp                          #    Prints a sketch's pins, to compare the bench sketch with the firmware
 │       ├── stubs/                                  #    Simulated clock, pins, MAX6675, oven, Shelly; Arduino stand-ins
 │       ├── shelly_script_test.js                   #    Tests reflow_supervisor.js under Node.js
 │       └── README.md                               #    What is and is not covered

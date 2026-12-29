@@ -1,5 +1,5 @@
 // LovyanGFX stub for the NM-CYD-C5 build: just the classes and config fields that
-// board.h uses, on top of the TFT_eSPI stub (same text-box recording, same font
+// board.h and the bench sketch use, on top of the TFT_eSPI stub (same text-box recording, same font
 // widths: LovyanGFX's Font0/Font2/Font4 are TFT_eSPI's fonts 1, 2 and 4).
 #pragma once
 #include "TFT_eSPI.h"
@@ -57,6 +57,7 @@ struct LGFX_Device : TFT_eSPI {
   using TFT_eSPI::textWidth;
   void setPanel(Panel_ST7789*) {}
   void setBrightness(uint8_t) {}
+  void fillCircle(int, int, int, uint16_t) {}
   void drawString(const char* s, int x, int y, const IFont* f) { TFT_eSPI::drawString(s, x, y, f->id); }
   int textWidth(const char* s, const IFont* f) { return TFT_eSPI::textWidth(s, f->id); }
   void drawNumber(long, int, int, const IFont*) {}

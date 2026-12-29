@@ -35,6 +35,8 @@ In every scenario the SSR may only be driven during the heating phase of a run.
 
 Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that plain g++ does not: it writes a prototype for every function in the `.ino` and puts them right under the `#include` lines. A function that takes a struct defined further down the sketch then fails to compile. That is why the sketch's types live in `types.h`.
 
+After the scenarios it builds the bench sketch (`../bench_test/bench_test.ino`) with the same stand-ins and compares its pins, SSR polarity, screen rotation and panel colour settings with `config.h`, and its display setup with `board.h`. Any difference is a failure.
+
 ## What it does not check
 
 * **That the sketch compiles for an ESP32.** The Arduino core, TFT_eSPI, LovyanGFX, Wi-Fi and HTTP are replaced by the small stand-ins in `stubs/`, which only promise that the calls the sketch makes exist. Compile it for the board separately (the firmware README has the IDE settings).
@@ -48,6 +50,7 @@ Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that
 | --- | --- |
 | `run.sh` | Builds and runs everything |
 | `host_test.cpp` | The scenarios |
+| `print_pins.cpp` | Prints one sketch's pins and screen settings, for the comparison between the bench sketch and the firmware |
 | `stubs/sim.h` | The simulated clock, pins, thermocouple chip, oven and Shelly |
 | `stubs/*.h` | Stand-ins for the Arduino, TFT_eSPI, LovyanGFX, Wi-Fi, HTTP and flash-storage headers |
 | `shelly_script_test.js` | Runs `../shelly/reflow_supervisor.js` against a stand-in for the Shelly scripting API |
