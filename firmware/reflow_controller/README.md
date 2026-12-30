@@ -2,7 +2,7 @@
 
 Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of the SSR, safety aborts, and a heartbeat to the Shelly 1PM Gen4 so the Shelly cuts the oven if this board hangs.
 
-> ⚠️ Not yet run on hardware. It compiles with the real toolchains (NM-CYD-C5: Arduino-ESP32 core 3.3.x and 4.0 with LovyanGFX 1.3.1; CrowPanel: core 3.x with TFT_eSPI 2.5.43), and it runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 31 scenarios for each board). That tests the build and the logic, not the hardware. The first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 5).
+> ⚠️ Not yet run on hardware. It compiles with the real toolchains (NM-CYD-C5: Arduino-ESP32 core 3.3.x and 4.0 with LovyanGFX 1.3.1; CrowPanel: core 3.x with TFT_eSPI 2.5.43), and it runs on a PC against a simulated oven, thermocouple chip and Shelly ([`../host_test/`](../host_test/README.md): 31 scenarios for each board). That tests the build and the logic, not the hardware. The first runs must be on the bench with a lamp as the load ([BUILD-GUIDE](../../docs/BUILD-GUIDE.md) section 7, step 3).
 
 ## Files
 
@@ -20,7 +20,7 @@ Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of 
 
 ## Supported boards
 
-**RockBase NM-CYD-C5 2.8" (default).** ESP32-C5, ST7789 240 × 320, XPT2046 resistive touch. This is what the Amazon "NerdMiner 2.8" 2-pack (B0H11B33ZK) actually ships, and what the v13.3 enclosure is drawn for. Pinout and 3D model: [RockBase-lab/NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5). Wiring: [sheet 2 of the wiring diagrams](../../docs/wiring/reflow-wiring-low-voltage.png).
+**RockBase NM-CYD-C5 2.8" (default).** ESP32-C5, ST7789 240 × 320, XPT2046 resistive touch. This is what the Amazon "NerdMiner 2.8" 2-pack (B0H11B33ZK) actually ships, and what the enclosure is drawn for from v13.3 on. Pinout and 3D model: [RockBase-lab/NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5). Wiring: [sheet 2 of the wiring diagrams](../../docs/wiring/reflow-wiring-low-voltage.png).
 
 | Connector | Pin | To |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Touchscreen reflow controller for the CYD reflow oven: profiles, PID control of 
 
 Why these pins: the board has only IO4, IO5, IO8, IO9 and IO26 free on connectors. IO26 is the only one on the same connector as a GND that isn't shared with the MAX6675. CN1's IO8/IO9 are also the I2C lines of the on-board AHT20 sensor (with 4.7 k pull-ups); the MAX6675 only drives SO while CS (= SCL) is low, so the AHT20 never sees a START condition. IO26 is a boot-strapping pin, but only when IO28 (BOOT) is low, and the SSR's input loads it low at reset, so the SSR stays off through boot and reset. The pin is driven at full drive strength (40 mA rated, ≥ 2.64 V); the bench test checks that the SSR sees ≥ 3.0 V. No buzzer is wired (the on-board speaker amp shares IO26).
 
-**Elecrow CrowPanel 2.8" ESP32 HMI.** Uncomment `BOARD_CROWPANEL_28` in `config.h`. The board the v12 to v13.2 enclosures were drawn for (holes 78.7 × 47, so it doesn't fit the v13.3 front panel). SSR active-low on J7 IO32 (J7 pin 2 → `T4`, pin 3 3V3 → `T3`); MAX6675 CS IO21 / SCK IO22 on J6, SO IO16 on J10 pin 1.
+**Elecrow CrowPanel 2.8" ESP32 HMI.** Uncomment `BOARD_CROWPANEL_28` in `config.h`. The board the v12 to v13.2 enclosures were drawn for (holes 78.7 × 47, so it doesn't fit the current front panel, v13.3). SSR active-low on J7 IO32 (J7 pin 2 → `T4`, pin 3 3V3 → `T3`); MAX6675 CS IO21 / SCK IO22 on J6, SO IO16 on J10 pin 1.
 
 **Freenove ESP32-S3 Display 3.5" (FNK0104N), backup option.** Uncomment `BOARD_FREENOVE_S3_35` in `config.h`. It needs a new front panel. Wiring, from Freenove's schematic (only these four lines are free):
 
@@ -127,9 +127,9 @@ Plus, independent of this board:
 ## Test order
 
 0. On a PC, any time the firmware changes: `../host_test/run.sh` (needs g++; a few seconds).
-1. Flash `firmware/bench_test/bench_test.ino` first and do the build guide's bench checks.
+1. Flash `firmware/bench_test/bench_test.ino` first and do the build guide's bench checks (section 3).
 2. Flash this sketch with `SHELLY_REQUIRED false`, the SSR wired, and no mains: press START and watch the SSR LED pulse and the CSV output. Pull the thermocouple plug: it must abort.
-3. Install the Shelly script, set `SHELLY_REQUIRED true`, and repeat with the incandescent lamp in the oven socket (BUILD-GUIDE section 6). This is the first time the sketch talks to the real Shelly. In the serial log, look for `# SSR off, Shelly reads 0.0 W` (or a watt or two) before `# running`, and no `Shelly status not understood` line.
+3. Set up the Shelly and its script (BUILD-GUIDE section 6, step 2), set `SHELLY_REQUIRED true`, and repeat with the incandescent lamp in the oven socket (section 7, step 3). This is the first time the sketch talks to the real Shelly. In the serial log, look for `# SSR off, Shelly reads 0.0 W` (or a watt or two) before `# running`, and no `Shelly status not understood` line.
 4. First oven run: an empty oven with the probe in the middle, using the low-temp or bake profile. Watch the whole time.
 
 ## Tuning

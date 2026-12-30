@@ -17,16 +17,6 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 
 ## Open
 
-### OVEN-02: The guides agree with each other and with v14.0
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** Some text is left over from earlier versions. The README still counts the KP200 as a way to cut the controller's power (it stopped feeding the display in v13.4), says the hot junction carries 4 wires (the build guide says 5), captions the wiring sheets A1–A15 and D1–D7 (they go to A18 and D9), says the display boards are on order, and says to choose a hole for the probe (the build guide says no drilling). The firmware README sends the lamp test to build guide section 5, which is now the probe. SECURITY.md lists neither the NM-CYD-C5 nor v14.
-- **Where:** README.md, firmware/reflow_controller/README.md, SECURITY.md
-- **Done when:** each statement above matches docs/BUILD-GUIDE.md and the current files, and every section number and link points at the right section.
-- **Issue:** none yet
-
 ### OVEN-03: GitHub compiles both sketches for the ESP32-C5
 
 - **Milestone:** M1
@@ -92,3 +82,4 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 - OVEN-00: Firmware tests, tool checks and this roadmap run on GitHub for every pull request (Dec 29, 2026)
 - OVEN-01: Every abort in the firmware README has a PC test on all three boards, and removing any one of the three newly tested checks makes its scenario fail (Dec 29, 2026)
 - OVEN-04: The two display settings in the bench sketch are real code, and the PC test fails when its pins, rotation or display setup differ from the firmware (Dec 29, 2026)
+- OVEN-02: The README, firmware README and SECURITY.md match the build guide and v14.0: junctions, terminal map, wire tags, 5 V power, section numbers and supported boards (Dec 29, 2026)

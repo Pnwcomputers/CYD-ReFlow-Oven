@@ -13,7 +13,7 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 | If you want to… | Go to |
 | :--- | :--- |
 | Build one, step by step | [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md) |
-| Hook up the wires | [Wiring sheets](#wiring-diagrams-v130) ([printable PDF](docs/wiring/reflow-wiring-all-sheets.pdf)) |
+| Hook up the wires | [Wiring sheets](#wiring-diagrams-v140) ([printable PDF](docs/wiring/reflow-wiring-all-sheets.pdf)) |
 | Flash and run the controller | [firmware/reflow_controller/README.md](firmware/reflow_controller/README.md) |
 | Print the enclosure | [Print advisory](#print-advisory) and [slicer settings](#slicer-configurations) |
 | See why it is built this way | [docs/DESIGN-REVIEW-2026-10.md](docs/DESIGN-REVIEW-2026-10.md) |
@@ -44,8 +44,8 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 **Carried forward from the CYD era (validated on the CYD):** resistive touch UI, MAX6675 reading with a live graph, SSR switching at 3.3 V drive.
 
 **Safety design:**
-* **Isolation:** The display, its cables and the thermocouple amplifier sit in their own pocket behind the front panel, walled off from the mains bay. One slot for the SSR control pair is the only crossing.
-* **Fail-safes:** Fused rocker inlet, a Shelly 1PM Gen4 in the oven's hot path (survives a shorted SSR), SSR drive that is **off whenever the ESP32 is not actively driving it**, a KP200 that can cut the controller's power, and the oven's own thermostat left in circuit at maximum.
+* **Isolation:** The display, its cables and the thermocouple amplifier sit in their own pocket behind the front panel, walled off from the mains bay. One slot, for the SSR control pair and the 5 V pair, is the only crossing.
+* **Fail-safes:** Fused rocker inlet, a Shelly 1PM Gen4 in the oven's hot path (survives a shorted SSR), SSR drive that is **off whenever the ESP32 is not actively driving it**, and the oven's own thermostat left in circuit at maximum.
 * **Firmware aborts:** open thermocouple, 260 °C hard limit, 30 °C overshoot, heating hard with no temperature rise, 15-minute run limit, lost Shelly heartbeat, relay opened by the Shelly, SSR stuck on, stalled control loop, STOP button.
 * **Two watchers:** the control loop and the Shelly link run as separate tasks. If the Shelly stops answering, the control loop aborts; if the control loop stops running, the Shelly task releases the SSR and opens the relay.
 
@@ -53,14 +53,14 @@ The controller is housed in a standalone, 3D-printed bench enclosure next to the
 
 ## 🛠️ Bill of Materials (BOM)
 
-Everything in this table is on hand for the reference build as of 2026-11 (the display boards are on order). The full shopping list with terminals, sleeving and fasteners is in [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
+For the reference build, the parts were on hand as of 2026-11, the display boards have arrived since, and the 5 V module was ordered on 2026-12-19. The full shopping list with terminals, sleeving and fasteners is in [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
 | Component | Part / Model | Notes |
 | :--- | :--- | :--- |
 | **Microcontroller / UI** | **As delivered: [RockBase NM-CYD-C5](https://github.com/RockBase-lab/NM-CYD-C5)** (ESP32-C5, 2.8" ST7789 / XPT2046 touch, PCB 86 × 50, holes 78 × 42; the enclosure is drawn for this board from v13.3). Originally specified: [Elecrow CrowPanel 2.8" ESP32 HMI](https://www.elecrow.com/esp32-display-2-8-inch-hmi-display-spi-tft-lcd-touch-screen.html) (ESP32-WROOM-32-N4, ILI9341V, resistive touch). On Amazon: Elecrow "ESP32 Display 2.8 Inch (NerdMiner)" 2-pack, [B0H11B33ZK](https://www.amazon.com/dp/B0H11B33ZK) | Replaces the CYD in v12. Mounts on the front panel; its acrylic case is **not** used. **Not** the CrowPanel *Advance*, which is a different board. If it arrives running mining firmware, flashing the reflow sketch replaces it |
 | **Backup board (optional)** | Freenove ESP32-S3 Display 3.5" (FNK0104N) | Supported by the firmware (`BOARD_FREENOVE_S3_35`); different pins, SSR active-high, and it needs its own front panel. See the [firmware README](firmware/reflow_controller/README.md) |
 | **Cables to the display** | 2 × 1.25 mm 4-pin ("Micro JST MX1.25", the CYD cable) to female DuPont, ≥ 20 cm | One for CN1, one for P1. The P1 cable's pins 3 and 4 are cut and stripped for the SSR. Original CYDs (ESP32-2432S028R) usually come with one; otherwise search Amazon for "JST 1.25 4 pin to dupont". **Grove cables do not fit** (2.0 mm pitch) |
-| **Display power (5 V)** | **Mean Well IRM-05-5** (5 V, 1 A, sealed, UL-listed AC-DC module, 45.7 × 25.4 × 21.5 mm). Amazon: search "Mean Well IRM-05-5". **Ordered 2026-12-19** | Inside the box, on a cradle on the mains floor under the KP200. AC pins from the HOT and NEUTRAL junctions (18 AWG); 5 V pair (22–24 AWG, red / black, ~30 cm) to the board's 5 V / GND pads (S3 / S1). PCB pins: 4 wires soldered and heat-shrunk on the bench |
+| **Display power (5 V)** | **Mean Well IRM-05-5** (5 V, 1 A, sealed, UL-listed AC-DC module, 45.7 × 25.4 × 21.5 mm). Amazon: search "Mean Well IRM-05-5". **Ordered 2026-12-19** | Inside the box, standing on the mains floor under the KP200, held by the clamp it shares with the Shelly. AC pins from the HOT and NEUTRAL junctions (18 AWG); 5 V pair (22–24 AWG, red / black, ~30 cm) to the board's 5 V / GND pads (S3 / S1). PCB pins: 4 wires soldered and heat-shrunk on the bench |
 | **Neutral splice for the 5 V module** | 1 × Wago 221-413 (3-port) | The 5-port neutral Wago is full. A short jumper from it feeds the 221-413, which takes the meter's and the module's neutrals |
 | **USB cable (flashing only)** | USB-A or USB-C to USB-C data cable | Not needed in normal use. Plugs into the board's USB-UART port through the left-wall slot (15 × 9 mm) for flashing and the serial log; its overmold must be ≤ 13.5 × 7.5 mm |
 | **Toaster Oven** | [Black & Decker TO1313SBD](https://a.co/d/00ZCCpC5) | 1150 W @ 120 V = **9.6 A continuous** |
@@ -74,7 +74,7 @@ Everything in this table is on hand for the reference build as of 2026-11 (the d
 | **Power Cord (wall → inlet)** | NEMA 5-15P to IEC C13, **14 AWG SJT, rated 15 A** | **Required.** Typical PC cords are 18 AWG (10 A); 9.6 A would load one to 96 % |
 | **Accessory Outlet** | [KP200 Smart Outlet Module](https://a.co/d/0it13pHO) | **Always-live** accessory outlet. No longer powers the display (v13.4: the display has its own 5 V module inside the box) |
 | **Oven Feed** | FILSHU 15A 125V NEMA 5-15R panel-mount socket, 14 AWG leads | Snaps into the right side wall (as you face the front), toward the rear. 27 × 27 mm face, ~35 mm deep, cutout spec 24.5–25.0 mm square. 9.6 A is 64 % of its 15 A rating |
-| **Splices** | [Wago](https://a.co/d/0g3QaYkX) 221-series lever nuts: **3 × 221-415** (5-port) | Hot, neutral and ground junctions (UL 486C: 600 V, 20 A, 24–12 AWG). The hot junction carries 4 wires since the meter was added, so the 3-port 221-413 used before v12.1 is too small |
+| **Splices** | [Wago](https://a.co/d/0g3QaYkX) 221-series lever nuts: **3 × 221-415** (5-port) | Hot, neutral and ground junctions (UL 486C: 600 V, 20 A, 24–12 AWG). The hot and neutral junctions carry 5 wires each since the 5 V module was added (v13.4), so all five ports are used |
 | **Internal AC wire** | 14 AWG stranded UL 1015 (600 V, 105 °C), black / white / green, ~1 m each | Plus a 14 AWG ring terminal for the heatsink ground bond |
 | **Sleeving** | 600 V heat-shrink over the SSR control cable, small heat-shrink for unused DuPont ends | The control cable runs a short way through the mains bay |
 | **Screw holes** | No heat-set inserts | Every screw threads straight into a pilot hole in the plastic: M3 2.7 mm, KP200 2.8 mm. Snug by hand; refit a screw by turning it backwards into its old thread first |
@@ -232,9 +232,10 @@ The Wago lever nuts are the junctions. The Shelly's manual says not to use its `
 | From | To |
 | :--- | :--- |
 | Inlet **switched, fused hot** | WAGO 221-415 (hot) |
-| Hot Wago | Shelly `L`; KP200 **Line**; DROK meter **L** (18 AWG) |
+| Hot Wago | Shelly `L`; KP200 **Line**; DROK meter **L** (18 AWG); 5 V module `AC/L` (18 AWG) |
 | Inlet **neutral** | WAGO 221-415 (neutral) |
-| Neutral Wago | Shelly `N`; KP200 **Neutral**; oven socket **neutral** (wide slot); DROK meter **N** (18 AWG) |
+| Neutral Wago | Shelly `N`; KP200 **Neutral**; oven socket **neutral** (wide slot); jumper to the neutral 2 Wago (18 AWG) |
+| Neutral 2 Wago (221-413) | jumper; DROK meter **N** (18 AWG); 5 V module `AC/N` (18 AWG) |
 | Inlet **ground** | WAGO 221-415 (ground) |
 | Ground Wago | KP200 **Ground**; SSR heatsink bond (ring terminal); oven socket **ground** (round) |
 | Shelly `O` | SSR `T1`, **through the DROK CT clamp** |
@@ -252,7 +253,7 @@ The Shelly has **no ground terminal** — it is double-insulated. The SSR has **
 
 ### DROK panel meter
 
-* **Voltage leads:** two thin wires from the hot and neutral Wagos to the meter's 50–300 V input. They carry almost no current but sit behind the 15 A fuse, so use 600 V rated wire and keep them short.
+* **Voltage leads:** two thin wires from the hot Wago and the neutral 2 Wago to the meter's 50–300 V input. They carry almost no current but sit behind the 15 A fuse, so use 600 V rated wire and keep them short.
 * **CT clamp:** open it and close it around the Shelly `O` → SSR `T1` wire **only**; the same current flows on to the oven. Around hot and neutral together it reads zero. It is clamped in its own screwed mount (build guide, step 4.6).
 * **What it shows:** line voltage whenever the rocker is on, and the oven's own draw: about 9.6 A / 1150 W while the SSR is on, pulsing during a run. If the watts read wrong or negative, turn the clamp around.
 * **Terminals:** the drawings show the rear terminals generically. Use the labels printed on the back of your meter for which two screws are the voltage input and which two take the CT.
@@ -301,14 +302,14 @@ The controller tells the Shelly whether a run is active by writing the key `refl
 
 **After a trip the script holds the relay open for 5 minutes.** If anything closes it in that time, it is opened again at once, and a run started then aborts with "Shelly opened its relay". The reason is in the Shelly's script log. To clear the lockout sooner, stop and start the script.
 
-### Wiring Diagrams (v13.0)
+### Wiring Diagrams (v14.0)
 
 Three illustrated sheets in [`docs/wiring/`](docs/wiring/) (SVG, PNG, and one [PDF](docs/wiring/reflow-wiring-all-sheets.pdf) for printing). Every wire carries a tag that matches the wire list on its sheet. The devices are drawn as simplified likenesses and terminal positions are schematic: go by the labels printed on each part.
 
-**Sheet 1 — AC mains** (wires A1–A15, colours and gauges)
+**Sheet 1 — AC mains** (wires A1–A18, colours and gauges)
 ![AC mains wiring](docs/wiring/reflow-wiring-ac-mains.png)
 
-**Sheet 2 — Low-voltage and signals** (wires D1–D7, connector pins, USB, Wi-Fi link)
+**Sheet 2 — Low-voltage and signals** (wires D1–D9, connector pins, 5 V power, USB, Wi-Fi link)
 ![Low-voltage wiring](docs/wiring/reflow-wiring-low-voltage.png)
 
 **Sheet 3 — Layout, clearances and service access** (to scale, from the CAD model)
@@ -346,7 +347,7 @@ On-board peripherals use IO6 / IO7 / IO2 (shared SPI bus: display, touch and mic
 
 **Bench checks** (USB power only, no mains): [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md) section 3. In short: meter CN1 pin 1 → pin 4 (3.3 V); flash `firmware/bench_test/bench_test.ino`; check the screen's colour bars; the SSR LED lights on `1` with ≥ 3.0 V across `T3`–`T4`, and stays off through power-up, RESET and flashing; the thermocouple reads room temperature.
 
-**Pocket crossing.** One closed slot (`ctrl_slot`, 6 × 18 mm, 9 mm above the floor) in the display pocket's rear wall, at the end nearest the SSR's DC terminals, for the SSR pair (P1 pins 3 and 4) only. Thread the bare ends through from the pocket side. Low-voltage wiring never runs in the mains bay otherwise. USB and the thermocouple enter the pocket from outside.
+**Pocket crossing.** One closed slot (`ctrl_slot`, 6 × 18 mm, 9 mm above the floor) in the display pocket's rear wall, at the end nearest the SSR's DC terminals, for the SSR pair (P1 pins 3 and 4) and the 5 V pair (D8 / D9) only. Thread the bare ends through from the pocket side. Low-voltage wiring never runs in the mains bay otherwise. USB and the thermocouple enter the pocket from outside.
 
 The CrowPanel 2.8 is still supported by the firmware (`BOARD_CROWPANEL_28`); its pin map (J7 / J6 / J10, SSR active-low on IO32) is in the [firmware README](firmware/reflow_controller/README.md).
 
@@ -454,12 +455,12 @@ v12 gave the display a full-depth bay of its own, 89 mm wide, for a board stack 
 Full version with parts, checks and first-power procedure: [docs/BUILD-GUIDE.md](docs/BUILD-GUIDE.md).
 
 1. No inserts: every screw threads into a pilot hole. Pierce the four thin skins in the lid's KP200 holes.
-2. Plug the two 1.25 mm cables into CN1 and P1, then screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall.
+2. Solder the red and black 5 V leads to the display board's `S3` and `S1` pads, plug the two 1.25 mm cables into CN1 and P1, then screw the display board to the front panel (4 × M3 × 6 pan head), CN1 / P1 / microSD edge toward the lid, USB-C ports toward the left side wall.
 3. Bench-wire the SSR (see SSR wiring), the Shelly and the 5 V module. Fit the inlet and the socket, then the CT, the 5 V module and the Shelly with their clamp, and the heatsink with its bar. Screw the MAX6675 board to its pedestal. Snap the DROK meter into the lid.
 4. AC wiring per sheet 1, including the CT clamp on the Shelly `O` → SSR `T1` wire and the meter's leads. The wired Wagos go into their bays, one bar over all four.
-5. Thread the P1 cable's two bare ends (pins 3 and 4) through the slot in the pocket wall: pin 3 (IO26) to `T3`, pin 4 (GND) to `T4`. The CN1 cable and P1 pin 1 go to the MAX6675; P1 pin 2 is capped.
+5. Thread the P1 cable's two bare ends (pins 3 and 4) through the slot in the pocket wall: pin 3 (IO26) to `T3`, pin 4 (GND) to `T4`. The CN1 cable and P1 pin 1 go to the MAX6675; P1 pin 2 is capped. The 5 V pair goes through the same slot to the 5 V module, red to `+V`, black to `−V`.
 6. Fit the front panel (6 × M3 × 10 countersunk).
-7. Fit the lid. Its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink and its front rib into the top of the display pocket. Check that the meter's leads fold down behind the SSR and nothing is pinched. Plug the USB-C cable in through the side wall.
+7. Fit the lid. Its front bead drops over the panel's chamfered top edge, its L-shaped rib over the heatsink and its front rib into the top of the display pocket. Check that the meter's leads fold down behind the SSR and nothing is pinched. No outside cable is needed: the USB-C slot is only for flashing and the serial log.
 
 ### Service access
 * Everything in the mains bay is reached by taking the lid off (8 screws, all visible). The meter and KP200 lift with it; with the slack left on their wires the lid lies on its back beside the box.
@@ -545,7 +546,7 @@ Do not connect the device to wall power until every item below is explicitly che
 - [ ] **Firmware Safety Setting:** `SHELLY_REQUIRED` is `true` in `config.h` (it is only set `false` for the no-mains bench test).
 - [ ] **SSR Drive:** `T3` on P1 pin 3 (IO26), `T4` on P1 pin 4 (GND). SSR LED stays off through power-up, RESET and flashing.
 - [ ] **Ground Path Bonding:** Confirm solid earth ground continuity from the inlet ground pin to the KP200, the SSR heatsink, and the oven socket ground.
-- [ ] **Isolation Separation:** Low-voltage lines leave the display pocket only through the control slot and are sleeved in 600 V heat-shrink from there to the SSR.
+- [ ] **Isolation Separation:** Low-voltage lines leave the display pocket only through the control slot and are sleeved in 600 V heat-shrink from there to the SSR and the 5 V module.
 - [ ] **Panel Meter:** The CT clamp is around the Shelly `O` → SSR `T1` wire only and screwed down in its mount; the meter's voltage leads are 600 V rated, fully under their screws, and routed clear of the heatsink and vent slots. Nothing is pinched under the lid.
 - [ ] **Touch Protection:** No exposed live AC terminals or loose strands. `T1` and `T2` are live whenever the Shelly relay is closed; every strand must be under its clamp plate.
 - [ ] **Thermal Clearance:** Front intake slots and lid outlet slots unblocked.
