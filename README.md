@@ -361,8 +361,8 @@ The CrowPanel 2.8 is still supported by the firmware (`BOARD_CROWPANEL_28`); its
 
 Setup, in short (the [firmware README](firmware/reflow_controller/README.md) has every step):
 
-1. Arduino IDE, Boards Manager: **esp32 by Espressif, 3.3.5 or later** (built here with 3.3.13 and 4.0.0). Board: **ESP32C5 Dev Module**. Tools: **Flash Size 16MB**, **Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)"** (the sketch is 1.35 MB, too big for the default 1.2 MB app partition), **USB CDC On Boot: Disabled**.
-2. Library Manager: **LovyanGFX** (1.3.1 or later). Nothing to copy into the library: the display setup is in `board.h`.
+1. Arduino IDE, Boards Manager: **esp32 by Espressif, version 3.3.13**, the one the Checks workflow compiles with (3.3.0 is the first with this board). Board: **ESP32C5 Dev Module**. Tools: **Flash Size 16MB**, **Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)"** (the sketch is 1.35 MB, too big for the default 1.2 MB app partition), **USB CDC On Boot: Disabled**.
+2. Library Manager: **LovyanGFX** 1.3.2, also as in the Checks workflow. Nothing to copy into the library: the display setup is in `board.h`.
 3. Copy `secrets.example.h` to `secrets.h` in the same folder and set `WIFI_SSID`, `WIFI_PASSWORD` and `SHELLY_HOST` there, then upload through the board's **USB-UART** port. `secrets.h` is git-ignored, so the password stays out of this public repository.
 4. First boot runs touch calibration. Hold a finger on the screen during boot to redo it later.
 

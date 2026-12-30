@@ -52,9 +52,9 @@ IO45/IO46 have weak pull-downs at reset, so the SSR stays off through boot. Here
 ## Arduino IDE setup
 
 ### NM-CYD-C5 (default)
-1. Boards Manager: **esp32 by Espressif, 3.3.0 or later** (the ESP32-C5 arrived in 3.3; 3.3.x and 4.0 both build this sketch). Board: **ESP32C5 Dev Module**.
+1. Boards Manager: **esp32 by Espressif, version 3.3.13**, the one the Checks workflow compiles with (3.3.0 is the first with this board). Board: **ESP32C5 Dev Module**.
 2. Tools: **Flash Size: 16MB**, **Partition Scheme: 16M Flash (3MB APP/9.9MB FATFS)**, **USB CDC On Boot: Disabled**. The sketch is about 1.35 MB, so the default 1.2 MB app partition is too small ("Sketch too big").
-3. Library Manager: **LovyanGFX** (1.3.1 tested). TFT_eSPI isn't needed for this board: the stock TFT_eSPI doesn't support the ESP32-C5.
+3. Library Manager: **LovyanGFX** 1.3.2, also as in the Checks workflow. TFT_eSPI isn't needed for this board: the stock TFT_eSPI doesn't support the ESP32-C5.
 4. Copy `secrets.example.h` to `secrets.h` (same folder) and put your Wi-Fi name, password and the Shelly's IP address in it.
 5. Plug the USB cable into the **USB-UART** port (the one wired to the CH340), pick its serial port, and upload. If the upload doesn't start, hold BOOT, tap RESET, release BOOT. In the enclosure the board runs from the internal 5 V module (soldered to its S3 / S1 pads); the USB cable through the side-wall slot is only for flashing and the serial log, and it's fine to plug it in with the rocker on.
 6. On first boot it runs touch calibration (tap each corner marker). To recalibrate later, hold a finger on the screen while it boots.

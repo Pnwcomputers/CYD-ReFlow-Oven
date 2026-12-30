@@ -17,14 +17,14 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 
 ## Open
 
-### OVEN-03: GitHub compiles both sketches for the ESP32-C5
+### OVEN-03: The ESP32-C5 compile job has passed on GitHub
 
 - **Milestone:** M1
 - **Needs:** nothing
 - **From:** firmware/host_test/README.md ("What it does not check")
-- **Why:** The PC test uses stand-ins for the Arduino core and LovyanGFX, so it can't catch a sketch that no longer builds for the real chip. The two READMEs also disagree on the oldest usable core: 3.3.5 in one, 3.3.0 in the other.
-- **Where:** .github/workflows/, README.md, firmware/reflow_controller/README.md
-- **Done when:** a job of its own builds `reflow_controller` and `bench_test` for the ESP32C5 Dev Module with pinned core and library versions in under 10 minutes, a deliberate mistake makes it fail, and both READMEs name a version that was built.
+- **Why:** The PC test uses stand-ins for the Arduino core and LovyanGFX, so it can't catch a sketch that no longer builds for the real chip. The Checks workflow now has a job for that, with the ESP32 core 3.3.13 and LovyanGFX 1.3.2, and both READMEs name those versions. The job was written without running it.
+- **Where:** .github/workflows/checks.yml (job `compile`)
+- **Done when:** the job is green on GitHub in under 10 minutes, and a deliberate mistake in a sketch, on a branch that is not merged, makes it fail.
 - **Issue:** none yet
 
 ### OVEN-05: One 15-minute limit ends a run, not two at once
