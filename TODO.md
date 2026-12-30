@@ -17,44 +17,14 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 
 ## Open
 
-### OVEN-01: Every abort in the firmware README has a PC test
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** The README says the PC test runs every abort. Three have no scenario: "Over max temperature", "Too far above profile" and "Max run time exceeded". All three fired correctly in throwaway scenarios on Dec 29, so this adds tests and changes no firmware.
-- **Where:** firmware/host_test/host_test.cpp, firmware/host_test/README.md, README.md (the "27 scenarios" counts)
-- **Done when:** `run.sh` has a scenario for each of the three on all three boards, and taking any one of those checks out of `safetyChecks()` makes its scenario fail. For "Over max temperature" the test has to cover both places that raise it.
-- **Issue:** none yet
-
-### OVEN-02: The guides agree with each other and with v14.0
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** Some text is left over from earlier versions. The README still counts the KP200 as a way to cut the controller's power (it stopped feeding the display in v13.4), says the hot junction carries 4 wires (the build guide says 5), captions the wiring sheets A1–A15 and D1–D7 (they go to A18 and D9), says the display boards are on order, and says to choose a hole for the probe (the build guide says no drilling). The firmware README sends the lamp test to build guide section 5, which is now the probe. SECURITY.md lists neither the NM-CYD-C5 nor v14.
-- **Where:** README.md, firmware/reflow_controller/README.md, SECURITY.md
-- **Done when:** each statement above matches docs/BUILD-GUIDE.md and the current files, and every section number and link points at the right section.
-- **Issue:** none yet
-
-### OVEN-03: GitHub compiles both sketches for the ESP32-C5
+### OVEN-03: The ESP32-C5 compile job has passed on GitHub
 
 - **Milestone:** M1
 - **Needs:** nothing
 - **From:** firmware/host_test/README.md ("What it does not check")
-- **Why:** The PC test uses stand-ins for the Arduino core and LovyanGFX, so it can't catch a sketch that no longer builds for the real chip. The two READMEs also disagree on the oldest usable core: 3.3.5 in one, 3.3.0 in the other.
-- **Where:** .github/workflows/, README.md, firmware/reflow_controller/README.md
-- **Done when:** a job of its own builds `reflow_controller` and `bench_test` for the ESP32C5 Dev Module with pinned core and library versions in under 10 minutes, a deliberate mistake makes it fail, and both READMEs name a version that was built.
-- **Issue:** none yet
-
-### OVEN-04: The bench sketch can't drift from the real firmware
-
-- **Milestone:** M1
-- **Needs:** nothing
-- **From:** review of Dec 29
-- **Why:** `bench_test.ino` keeps its own copy of the pins and display setup. The pins match `config.h` today, but on line 70 two display settings (`dlen_16bit`, `bus_shared`) sit behind a `//` and never run. LovyanGFX's own defaults are the same values, so it should change nothing on screen.
-- **Where:** firmware/bench_test/bench_test.ino, firmware/reflow_controller/config.h, firmware/reflow_controller/board.h, firmware/host_test/run.sh
-- **Done when:** the two settings are real code, and `run.sh` fails when a pin or `TFT_ROTATION` in the bench sketch differs from `config.h` for the same board. The screen itself is checked in OVEN-07.
+- **Why:** The PC test uses stand-ins for the Arduino core and LovyanGFX, so it can't catch a sketch that no longer builds for the real chip. The Checks workflow now has a job for that, with the ESP32 core 3.3.13 and LovyanGFX 1.3.2, and both READMEs name those versions. The job was written without running it.
+- **Where:** .github/workflows/checks.yml (job `compile`)
+- **Done when:** the job is green on GitHub in under 10 minutes, and a deliberate mistake in a sketch, on a branch that is not merged, makes it fail.
 - **Issue:** none yet
 
 ### OVEN-05: One 15-minute limit ends a run, not two at once
@@ -97,6 +67,16 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 - **Done when:** the README's final safety checklist is ticked, the Shelly is set up with its script, every lamp test in the build guide passes, and the serial log shows `# SSR off, Shelly reads` near 0 W with no `Shelly status not understood` line.
 - **Issue:** none yet
 
+### OVEN-10: The updated Shelly script is loaded and passes with a lamp
+
+- **Milestone:** M3
+- **Needs:** Jon, hardware
+- **From:** review of Dec 29
+- **Why:** The script now counts `reflow_active` for one run only, so its idle-power trip is on again as soon as a run's relay has opened. The PC tests pass, but they use a stand-in for the Shelly. On the real one the script relies on two status fields, `kvs_rev` and `timer_duration`.
+- **Where:** firmware/shelly/reflow_supervisor.js, docs/BUILD-GUIDE.md section 6 step 2 and section 7 step 3
+- **Done when:** the current script is on the Shelly (pasted, saved, restarted, "Run on startup" on); `/rpc/Sys.GetStatus` shows `kvs_rev` going up between two runs; `/rpc/Switch.GetStatus?id=0` shows `timer_duration` during a run; and two lamp runs in a row, the second started right after STOP, end without a "REFLOW SUPERVISOR TRIP" line in the script log.
+- **Issue:** none yet
+
 ### OVEN-09: The oven runs a profile and is tuned from its own log
 
 - **Milestone:** M4
@@ -110,3 +90,6 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 ## Done
 
 - OVEN-00: Firmware tests, tool checks and this roadmap run on GitHub for every pull request (Dec 29, 2026)
+- OVEN-01: Every abort in the firmware README has a PC test on all three boards, and removing any one of the three newly tested checks makes its scenario fail (Dec 29, 2026)
+- OVEN-04: The two display settings in the bench sketch are real code, and the PC test fails when its pins, rotation or display setup differ from the firmware (Dec 29, 2026)
+- OVEN-02: The README, firmware README and SECURITY.md match the build guide and v14.0: junctions, terminal map, wire tags, 5 V power, section numbers and supported boards (Dec 29, 2026)

@@ -18,6 +18,9 @@ Needs `g++` with C++17 (Linux, macOS, or WSL on Windows). Node.js is optional: w
 | Thermocouple unplugged (before or during a run), data wire shorted | Abort within about 2 s |
 | START with the oven hot, the Shelly unreachable, or Wi-Fi down | Refuse to heat |
 | Wi-Fi drops for 8 s, or the Shelly is silent for 6 s | Carry on |
+| Oven over 260 °C | Cut the heat on the same reading if the SSR is on, and end the run within a second if it is off |
+| Oven more than 30 °C above the profile | Abort ("Too far above profile"); a smaller overshoot carries on |
+| A run that never catches up with its profile | Abort after 15 minutes ("Max run time exceeded") |
 | Shelly lost for good | Abort before the Shelly's own 30 s timeout |
 | Heating element dead | Abort ("No temp rise") |
 | SSR already failed closed | Refuse to start ("SSR stuck on") |
@@ -32,9 +35,11 @@ In every scenario the SSR may only be driven during the heating phase of a run.
 
 Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that plain g++ does not: it writes a prototype for every function in the `.ino` and puts them right under the `#include` lines. A function that takes a struct defined further down the sketch then fails to compile. That is why the sketch's types live in `types.h`.
 
+After the scenarios it builds the bench sketch (`../bench_test/bench_test.ino`) with the same stand-ins and compares its pins, SSR polarity, screen rotation and panel colour settings with `config.h`, and its display setup with `board.h`. Any difference is a failure.
+
 ## What it does not check
 
-* **That the sketch compiles for an ESP32.** The Arduino core, TFT_eSPI, LovyanGFX, Wi-Fi and HTTP are replaced by the small stand-ins in `stubs/`, which only promise that the calls the sketch makes exist. Compile it for the board separately (the firmware README has the IDE settings).
+* **That the sketch compiles for an ESP32.** The Arduino core, TFT_eSPI, LovyanGFX, Wi-Fi and HTTP are replaced by the small stand-ins in `stubs/`, which only promise that the calls the sketch makes exist. The Checks workflow has a separate job that compiles both sketches for the ESP32-C5; for the other boards, compile them yourself (the firmware README has the IDE settings).
 * **The real oven.** The oven in `stubs/sim.h` is a guess (1150 W into a thermal mass with a lagging element). The peak temperatures it prints are there to catch a change in the control loop, not to predict your oven. Tune on real runs.
 * **The real Shelly.** The test Shelly answers the way Shelly's Gen2+ API documentation says (`Switch.Set`, `Switch.GetStatus`, `KVS.Set`). The lamp test in the build guide is where that meets the real device.
 * **Real task timing.** The Shelly task and the control loop run in turns here. On the CrowPanel and Freenove they run on two cores; on the single-core ESP32-C5 they are time-sliced, closer to this test.
@@ -45,6 +50,7 @@ Before the scenarios, `run.sh` also imitates one thing the Arduino IDE does that
 | --- | --- |
 | `run.sh` | Builds and runs everything |
 | `host_test.cpp` | The scenarios |
+| `print_pins.cpp` | Prints one sketch's pins and screen settings, for the comparison between the bench sketch and the firmware |
 | `stubs/sim.h` | The simulated clock, pins, thermocouple chip, oven and Shelly |
 | `stubs/*.h` | Stand-ins for the Arduino, TFT_eSPI, LovyanGFX, Wi-Fi, HTTP and flash-storage headers |
 | `shelly_script_test.js` | Runs `../shelly/reflow_supervisor.js` against a stand-in for the Shelly scripting API |

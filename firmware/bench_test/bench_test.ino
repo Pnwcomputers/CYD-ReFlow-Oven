@@ -45,10 +45,13 @@ static const bool SSR_ACTIVE_LOW = false;
 static const int TC_CS = 8;
 static const int TC_SCK = 4;
 static const int TC_SO = 9;
-static const uint8_t TFT_ROTATION = 1;   // keep in step with config.h
+// The pins above and these three: keep in step with config.h (host_test/run.sh compares them).
+static const uint8_t TFT_ROTATION = 1;
+#define C5_PANEL_INVERT false
+#define C5_PANEL_BGR    false
 #define HAVE_SCREEN_CHECK 1
 
-// Same display setup as firmware/reflow_controller/board.h (keep the two in step).
+// Same display setup as firmware/reflow_controller/board.h, in the same order (run.sh compares the two).
 #include <LovyanGFX.hpp>
 class LGFX_NmCydC5 : public lgfx::LGFX_Device {
   lgfx::Panel_ST7789 panel_;
@@ -67,7 +70,8 @@ class LGFX_NmCydC5 : public lgfx::LGFX_Device {
     auto p = panel_.config();
     p.pin_cs = 23; p.pin_rst = -1; p.pin_busy = -1;
     p.panel_width = 240; p.panel_height = 320; p.offset_x = 0; p.offset_y = 0; p.offset_rotation = 0;
-    p.readable = true; p.invert = false; p.rgb_order = false;  // = C5_PANEL_INVERT / C5_PANEL_BGR p.dlen_16bit = false; p.bus_shared = true;
+    p.readable = true; p.invert = C5_PANEL_INVERT; p.rgb_order = C5_PANEL_BGR;
+    p.dlen_16bit = false; p.bus_shared = true;
     panel_.config(p);
     auto l = light_.config();
     l.pin_bl = 25; l.invert = false; l.freq = 12000; l.pwm_channel = 0;

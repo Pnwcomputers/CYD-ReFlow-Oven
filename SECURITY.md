@@ -8,8 +8,8 @@ There are no tagged releases yet.
 
 | Version | Supported |
 | --- | --- |
-| `main` branch: v13.x enclosure and current firmware | Yes |
-| `legacy-v11_0` / `legacy-v12_1` files and older commits | No |
+| `main` branch: v14.0 enclosure (with the v13.2 lid and v13.3 front panel) and current firmware | Yes |
+| Files in the `legacy-*` folders and older commits | No |
 | Forks, modified firmware or different wiring | No |
 
 ## How to report
@@ -24,7 +24,7 @@ This project is maintained by one person at Pacific Northwest Computers. Reports
 
 ### What to include
 
-- The commit you used and the board (CrowPanel 2.8 or Freenove ESP32-S3 3.5)
+- The commit you used and the board (NM-CYD-C5, CrowPanel 2.8 or Freenove ESP32-S3 3.5)
 - Which part: `firmware/reflow_controller`, `firmware/shelly/reflow_supervisor.js`, the wiring sheets, or the enclosure files
 - Steps to reproduce, ideally with the PC host tests in `firmware/host_test/` or on the bench with the oven load disconnected
 - Shelly firmware version, if relevant
@@ -45,7 +45,7 @@ Please do not send your `secrets.h`, Wi-Fi password, or your network's addresses
 
 ## Out of scope
 
-- Bugs in ESP32 Arduino core, TFT_eSPI, Shelly firmware or other third-party code. Please report those to their maintainers.
+- Bugs in ESP32 Arduino core, LovyanGFX, TFT_eSPI, Shelly firmware or other third-party code. Please report those to their maintainers.
 - Builds that change the parts, wiring or safety chain from what the repository documents
 - Print quality, fit and non-safety firmware bugs. Please use [Issues](https://github.com/Pnwcomputers/CYD-ReFlow-Oven/issues) for those.
 
