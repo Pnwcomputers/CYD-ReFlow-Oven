@@ -8,7 +8,7 @@ Last checked against the code: Dec 29, 2026. The next steps, in order, are in [T
 
 **Works, with proof:**
 
-- The firmware's logic in the PC simulator: 31 scenarios on each of the three supported boards, plus 9 tests of the Shelly script. Run on Dec 29, 2026 with `firmware/host_test/run.sh`; the Checks workflow repeats it on every pull request.
+- The firmware's logic in the PC simulator: 31 scenarios on each of the three supported boards, plus 15 tests of the Shelly script. Run on Dec 29, 2026 with `firmware/host_test/run.sh`; the Checks workflow repeats it on every pull request.
 - The v14.0 enclosure in CAD and in PrusaSlicer only: [docs/VERIFY-v14_0.txt](docs/VERIFY-v14_0.txt) and [docs/AUDIT-v14_0.md](docs/AUDIT-v14_0.md) (Dec 27, 2026).
 
 **Not proven yet:**

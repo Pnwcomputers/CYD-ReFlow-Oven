@@ -298,7 +298,7 @@ Each call re-arms a 30-second auto-off. If the firmware hangs or the controller 
 | Shelly's own temperature | above 70 °C |
 | **Power drawn while the controller says it is idle** (the relay closed outside a run, from the app for example, and the SSR conducting) | more than 40 W for 6 s |
 
-The controller tells the Shelly whether a run is active by writing the key `reflow_active` to the Shelly's KVS store.
+The controller tells the Shelly whether a run is active by writing the key `reflow_active` to the Shelly's KVS store. The script counts it for one run: once that run's relay has opened, the idle-power trip is on again until the controller publishes a new state or closes the relay itself.
 
 **After a trip the script holds the relay open for 5 minutes.** If anything closes it in that time, it is opened again at once, and a run started then aborts with "Shelly opened its relay". The reason is in the Shelly's script log. To clear the lockout sooner, stop and start the script.
 

@@ -97,7 +97,7 @@ The Shelly calls run in their own task (on the other CPU core on the CrowPanel a
 * **The relay is closed once per run.** After that the board only keeps a closed relay closed. If the status call shows the relay open (the Shelly's power, current or temperature limit, the supervisor script, the timeout, or someone in the app), the board leaves it open and aborts with "Shelly opened its relay".
 * **Stuck-SSR check.** SSRs fail shorted, and then only the Shelly relay switches the oven. The board checks before every run, and again at any heartbeat that finds the SSR off for 5 s or more: power above `SSR_STUCK_POWER_W` (40 W) with the SSR off aborts with "SSR stuck on: replace it". If a healthy SSR is ever flagged, look at the Shelly's power reading in its web page with the oven idle, and raise `SSR_CHECK_SETTLE_MS` or `SSR_STUCK_POWER_W` in `config.h`.
 * **Each task watches the other.** If the control loop stops running for 5 s, the Shelly task releases the SSR pin, opens the relay and stops the heartbeat ("Controller stalled").
-* **Run state.** The board writes `reflow_active` to the Shelly's KVS store for the supervisor script.
+* **Run state.** The board writes `reflow_active` to the Shelly's KVS store for the supervisor script, which counts each `true` for one run only.
 * If the Shelly's answer can't be read (a firmware change on its side, say), the serial log prints `# Shelly status not understood` once, and the relay and stuck-SSR checks are skipped. The run still works; the heartbeat, the script and the other aborts still apply.
 
 `SHELLY_REQUIRED false` in `config.h` lets a run start without the Shelly. Use it only for the no-mains bench test below.

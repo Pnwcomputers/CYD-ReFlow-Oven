@@ -67,6 +67,16 @@ This project switches mains heat. A change to the firmware, the Shelly script or
 - **Done when:** the README's final safety checklist is ticked, the Shelly is set up with its script, every lamp test in the build guide passes, and the serial log shows `# SSR off, Shelly reads` near 0 W with no `Shelly status not understood` line.
 - **Issue:** none yet
 
+### OVEN-10: The updated Shelly script is loaded and passes with a lamp
+
+- **Milestone:** M3
+- **Needs:** Jon, hardware
+- **From:** review of Dec 29
+- **Why:** The script now counts `reflow_active` for one run only, so its idle-power trip is on again as soon as a run's relay has opened. The PC tests pass, but they use a stand-in for the Shelly. On the real one the script relies on two status fields, `kvs_rev` and `timer_duration`.
+- **Where:** firmware/shelly/reflow_supervisor.js, docs/BUILD-GUIDE.md section 6 step 2 and section 7 step 3
+- **Done when:** the current script is on the Shelly (pasted, saved, restarted, "Run on startup" on); `/rpc/Sys.GetStatus` shows `kvs_rev` going up between two runs; `/rpc/Switch.GetStatus?id=0` shows `timer_duration` during a run; and two lamp runs in a row, the second started right after STOP, end without a "REFLOW SUPERVISOR TRIP" line in the script log.
+- **Issue:** none yet
+
 ### OVEN-09: The oven runs a profile and is tuned from its own log
 
 - **Milestone:** M4
